@@ -334,6 +334,10 @@ const hkCards=['za','bochk','red','gba','pulse','elephant'].map((id,i)=>{
 for(const [id] of hkCards.slice(2))findGuide(id).keys+=' 10w+ 10万 10w资产 HSBC'.replace(' HSBC',['red','pulse'].includes(id)?' HSBC':'')
 for(const id of routesUS[3])findGuide(id).keys+=' 非ITIN 不办ITIN 远程见证'
 
+note('blue','hk','hsbc','开户申请','汇丰香港万事达扣账卡 · 蓝狮子','汇丰 One 多币种借记卡，原帖展示经典银标卡面。','HSBC HK One Mastercard World Debit 蓝狮子 银标 蓝狮 万事达 扣账卡 借记卡',[
+['申领前核对','查看汇丰香港 App 内的账户资格与可申请卡种。原帖展示的是 Ray 持有的旧版银标卡，实际发卡样式以银行为准。']],[],['hkapp','pulse','red'],'原帖记录')
+findGuide('blue').badges=['Mastercard','多币种借记卡']
+hkCards.splice(2,0,['blue','汇丰香港万事达扣账卡','无门槛','蓝狮子'])
 hkCards.push(['hangseng','恒生银行','优进理财','多币种借记卡'])
 findGuide('hangseng').badges=['Mastercard','借记卡']
 findGuide('hangseng').keys+=' Preferred Global Transfer 恒生优进理财'
@@ -422,7 +426,7 @@ marks.revolut='<img alt="" width="46" height="46" src="guide-assets/c131eb0c436d
 marks.paypal='<img alt="" width="46" height="46" src="guide-assets/f7d0f6c53f8aba37.jpeg">';
 marks.wise='<img alt="" width="46" height="46" src="guide-assets/23a356b440ebab84.jpeg">';
 marks.tello='<img alt="" width="46" height="46" src="guide-assets/80bcf4e47a8c6c5e.jpeg">';
-const officialImages={hangseng:'guide-assets/hang-seng-cards.png',"nu":"guide-assets/dc685e8de3c7824d.png","pulse":"guide-assets/e9bc5836ea9aff80.png","platinum":"guide-assets/a57a79e7a1b15a38.png","discover":"guide-assets/e80b1ce4ed403f4e.png","hilton":"guide-assets/13f65ffb523501e9.png","gba":"guide-assets/0fd5f3e7c5065422.png","revolut":"guide-assets/a2a32cf1b74d913d.png","za":"guide-assets/d7dcf516cf89bf2b.png"}
+const officialImages={blue:'guide-assets/hsbc-blue.png',hangseng:'guide-assets/hang-seng-cards.png',"nu":"guide-assets/dc685e8de3c7824d.png","pulse":"guide-assets/e9bc5836ea9aff80.png","platinum":"guide-assets/a57a79e7a1b15a38.png","discover":"guide-assets/e80b1ce4ed403f4e.png","hilton":"guide-assets/13f65ffb523501e9.png","gba":"guide-assets/0fd5f3e7c5065422.png","revolut":"guide-assets/a2a32cf1b74d913d.png","za":"guide-assets/d7dcf516cf89bf2b.png"}
 for(const [id] of additions)officialImages[id]='guide-assets/'+id+'.png'
 for(const ids of routesUS.slice(0,3))for(const id of ids)findGuide(id).keys+=' ITIN 美国云居民'
 findGuide('hilton').keys+=' Amex'
@@ -443,6 +447,7 @@ Object.assign(revisions,{
 findGuide('onepay').answer='原帖为定向邀请活动。按截图，受邀人达标可获 5,000 积分，折合 50 美元。额外 100 美元由邀请人返还，申请前请确认邀请仍有效，并核对直接存款（DD）要求。'
 findGuide('onepay').keys+=' 奖励 DD 直存 500 150'
 findGuide('nu').keys+=' ChatGPT OpenAI AI订阅'
+revisions.blue=['2131594441165271194','2026-12-12']
 revisions.paypal=['2130953152132448607','2026-12-10']
 findGuide('paypal').keys+=' Debit Mastercard 实体借记卡 AI 支付'
 for(const id of saved)if(/^pay[0-8]$/.test(id))saved.delete(id)
@@ -556,6 +561,8 @@ postImages['2130953152132448607']='guide-assets/paypal-post.png'
 snippets.paypal='美区 PayPal 如何用于海外支付？聊聊账户注册、身份验证和实体借记卡。'
 revisions.nuChat=['2131560381038674296','2026-12-12']
 snippets.nuChat='Nu Bank 订阅 ChatGPT 实测与返现记录'
+postImages['2131594441165271194']='guide-assets/blue-post.png'
+snippets.blue='我人生中的第一张万事达卡——汇丰蓝狮子银标🦁'
 function postPreview(g){
  if(g.id==='nu')return singlePreview({id:'nuChat',updated:'2026-12-12'})+singlePreview(g)
  return singlePreview(g)
