@@ -55,6 +55,19 @@ dialog{border-radius:15px}dialog::backdrop{background:#0a100db0}.article p{color
 .matrix{overflow:auto;border:1px solid var(--line);border-radius:14px;background:white}.matrix table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}.matrix th{background:#20372f;color:#faf3df}.matrix :is(th,td){padding:16px 13px;border-bottom:1px solid var(--line)}.matrix a{color:#73521d;text-decoration:underline;text-underline-offset:4px}.matrix td:last-child{white-space:nowrap}.state{display:inline-block;white-space:nowrap;border-radius:6px;padding:3px 8px;background:#efefed}.s1{background:#e6f5ea;color:#226141}.s2{background:#fff2dc;color:#874c16}
 @media(max-width:1060px){.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:6px 0}.tabs button{height:38px;font-size:14px;padding:0;gap:4px}.tabs button.active{background:#eeeae0;border-radius:7px}}
 @media(max-width:800px){.matrix table,.matrix tbody{display:block}.matrix thead{display:none}.matrix tr{display:grid;grid-template-columns:1fr auto;align-items:center;gap:9px;padding:15px;border-bottom:1px solid var(--line)}.matrix td{border:0;padding:0}.matrix td:first-child{font-weight:700}.matrix td:nth-child(3){grid-column:2;grid-row:1}.matrix td:nth-child(2),.matrix td:nth-child(n+4){grid-column:1/-1}.matrix td:last-child{font-size:12px}.tabs svg{display:none}.tabs button{font-size:13px}#tabs{grid-template-columns:repeat(4,minmax(0,1fr))}#tabs button{font-size:13px;padding:0;gap:0}.pathHeading{font-size:16px}}
+#decision{margin:0 0 26px}#decision[hidden],#grid[hidden],#refinement[hidden],#topline[hidden]{display:none}
+.readfirst,.pick button{border:1px solid var(--line);border-radius:15px;background:white;transition:border-color .2s}
+.readfirst{display:flex;align-items:center;gap:4%;padding:22px;background:#172820;color:#fffaf0}
+.readfirst img{width:40%;border-radius:9px}.readfirst small,.readfirst strong{color:#efdaa9}.readfirst h2{text-wrap:balance;font-size:clamp(20px,2.1vw,29px);margin:7px 0}.readfirst p{color:#d3dbd4;font-size:15px;margin:0 0 12px}.readfirst strong{font-size:15px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0 10px}
+.pick button{padding:22px;text-align:left;display:flex;flex-direction:column;gap:9px;white-space:normal}
+.pick b{font-size:19px}.pick span,.smallprint{color:var(--m);font-size:15px;line-height:1.7}.pick em{color:#815d29;font-size:14px;font-style:normal;font-weight:600;margin-top:auto}
+.pick button:hover,.readfirst:hover{border-color:#b49a64}.smallprint{font-size:13px}
+#decision.chosen{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.chosen .readfirst{background:none;border:0;padding:0;order:2;margin-left:auto}
+.chosen .readfirst strong{color:#785622}.chosen :is(img,small,h2,p,span,em,.smallprint){display:none}.chosen .pick{margin:0;display:flex;gap:6px}.chosen .pick button{padding:10px 15px;border-radius:9px}.chosen .pick b{font-size:15px}
+.chosen button[aria-pressed=true]{background:#192a21;color:#f4deac}
+@media(max-width:740px){.readfirst{display:block;padding:15px}.readfirst img{width:100%;margin-bottom:9px}.readfirst p,.pick span{font-size:14px}.pick{grid-template-columns:1fr;gap:10px}.pick button{padding:15px}.pick b{font-size:17px}.chosen .pick{width:100%}.chosen .pick button{flex:1;align-items:center;padding:10px 2px}.chosen .pick b{font-size:13px}.chosen .readfirst{margin-left:0}#tabs button[data-cat=payment]{font-size:12px;white-space:nowrap}}
 </style>
 <link rel="icon" type="image/png" href="ray-collie.png"></head>
 <body>
@@ -72,9 +85,18 @@ dialog{border-radius:15px}dialog::backdrop{background:#0a100db0}.article p{color
 </div></section>
 <div class="bar"><div class="wrap tabs" id="tabs" aria-label="教程分类"></div></div>
 <main class="wrap" id="results">
-<div class="top"><h2 id="heading">全部教程</h2><span class="count" id="count" aria-live="polite"></span>
+<section id="decision" hidden aria-label="选择美卡路径">
+<a class="readfirst" href="https://x.com/RayAlwaysDay1/status/2132660420620218878" target="_blank" rel="noopener noreferrer">
+<img src="guide-assets/itin-start.jpg" alt="美卡系列 Vol.00 原文封面">
+<div><small>美卡系列　VOL.00　·　2026.12.15</small><h2>办不办 ITIN？先算首年成本</h2>
+<p>从美国手机号、收件地址到开户费用，看看两条路线各要花多少钱和时间。</p><strong>先读 Ray 的 X 长文 ↗</strong></div></a>
+<div class="pick"><button id="withTax" onclick="selectUS('itin')"><b>办 ITIN · 美国云居民</b><span>想逐步建立信用记录，愿意自己准备税号、手机号和地址。原文估算首年约 ¥819–5,739。</span><em>按信用阶段选卡 →</em></button>
+<button id="noTax" onclick="selectUS('remote')"><b>不办 ITIN · 远程开户</b><span>想先开美国银行账户，了解华美或汇丰的远程见证流程。重点比较资产要求、服务费和办理时间。</span><em>查看远程开户 →</em></button></div>
+<div class="smallprint">费用来自原文的个人估算。办理前请核对银行最新资格和费用。</div>
+</section>
+<div class="top" id="topline"><h2 id="heading">全部教程</h2><span class="count" id="count" aria-live="polite"></span>
 <div id="filters"></div><label class="select"><i data-i="filter"></i><select id="stage" aria-label="按办理阶段筛选"><option>全部阶段</option><option>准备材料</option><option>开户申请</option><option>审核补件</option><option>激活使用</option></select><i data-i="down"></i></label></div>
-<div class="refine" role="group" aria-label="筛选当前目录">
+<div id="refinement" class="refine" role="group" aria-label="筛选当前目录">
 <label class="term"><i data-i="search"></i><input id="term" type="search" aria-label="当前目录关键词" placeholder="在当前目录中筛选关键词" autocomplete="off"></label>
 <select id="period" aria-label="按更新时间筛选"><option value="">全部 X 日期</option><option value="7">近 7 天</option><option value="30">近 30 天</option><option value="90">近 90 天</option><option value="custom">自定义日期</option></select>
 <select id="sortBy" aria-label="排序"><option value="">默认排序</option><option value="desc">最新发布优先</option><option value="asc">最早发布优先</option></select>
@@ -89,7 +111,7 @@ const $=id=>document.getElementById(id)
 const paths={bookmark:'M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4Z',search:'M17 10.5a6.8 6.8 0 1 1-13.6 0 6.8 6.8 0 1 1 13.6 0ZM15.4 15.4 21 21',filter:'M3 7h3m5 0h10M3 17h9m5 0h4M6 7a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M12 17a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0',down:'M6 9l6 6 6-6',close:'M6 6l12 12M6 18 18 6',all:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',us:'M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2ZM2 10h20M5 15h4',hk:'M2 9l10-6 10 6ZM5 12v6m5-6v6m4-6v6m5-6v6M2 21h20',sim:'M5 3h9l5 5v13H5ZM9 11h6v6H9zM12 11v6M9 14h6',uk:'M17 7a4.5 4.5 0 0 0-9 0v7q0 4-3 6h14M5 12h10',broker:'M3 3v18h18M7 16l4-5 3 2 7-8',real:'M12 2l8 3v6q0 7-8 11-8-4-8-11V5ZM8 11l3 3 5-6',doc:'M5 3h10l4 4v14H5ZM14 3v5h5M9 12h6m-6 4h6',link:'M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2m3 4a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2'}
 function icon(n,s=20){return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" aria-hidden="true"><path d="'+paths[n]+'"/></svg>'}
 document.querySelectorAll('[data-i]').forEach(i=>i.outerHTML=icon(i.dataset.i,({search:24,down:16,filter:17})[i.dataset.i]))
-const cats={payment:'绑卡实测',all:'全部教程',us:'美卡',hk:'港卡',sim:'eSIM',uk:'英卡',cn:'内地银行',broker:'美股券商'}
+const cats={payment:'AI 订阅实测',all:'全部教程',us:'美卡',hk:'港卡',sim:'eSIM',uk:'英卡',cn:'内地银行',broker:'美股券商'}
 const X='https://x.com/RayAlwaysDay1/status/'
 const hk='https://www.hsbc.com.hk/zh-cn/ways-to-bank/mobile-apps/banking/account-opening/',cn='https://www.hsbc.com.cn/premier/',uk='https://www.hsbc.co.uk/current-accounts/products/bank-account/',docs='https://www.hsbc.co.uk/help/banking-made-easy/help-us-identify-you/',amex='https://www.americanexpress.com/us/customer-service/faq.card-application-required-information.html',tello='https://tello.com/help_center/esim/how-can-i-activate-my-tello-esim',check='https://tello.com/help_center/esim-install-activate/is-my-phone-esim-compatible',schwab='https://international.schwab.com/open-account-intro'
 const guides=[]
@@ -232,7 +254,7 @@ findGuide('pulse').links.unshift(['汇丰 Pulse 官方页','https://www.hsbc.com
 findGuide('hilton').links.unshift(['Hilton Honors Card 官方页','https://www.americanexpress.com/us/credit-cards/card/hilton-honors/'])
 findGuide('gba').links.push(['信银官方用卡指南（PDF）','https://www.cncbinternational.com/_document/personal/credit-cards/sc/credit-card-service-guide.pdf'])
 function findGuide(id){return guides.find(g=>g.id===id)}
-const sections={cards:'美卡',hkcards:'港卡',payment:'绑卡实测',accounts:'账户',sim:'eSIM',address:'地址转运',dp:'解封 DP',all:'全部教程'}
+const sections={cards:'美卡',hkcards:'港卡',payment:'AI 订阅实测',accounts:'账户',sim:'eSIM',address:'地址转运',dp:'解封 DP',all:'全部教程'}
 const groups={cards:['全部','港卡','美卡'],accounts:['全部','美股券商','香港银行','美国银行','内地银行','收付平台'],sim:['全部','准备材料','激活使用'],address:['全部','美国地址','转运寄送'],dp:['全部','社区案例','官方指引'],all:['全部','准备材料','开户申请','审核补件','激活使用']}
 note('platinum','us','c1','准备材料','Capital One Platinum 申请前怎么核对卡种？','对照产品全名，再看申请页面是否有押金要求。','C1 CapitalOne 美国白金卡 美卡 首卡',[
 ['确认产品全名','在 Capital One 信用卡目录中找到 Platinum，核对名称里是否还有 Secured。记录自己实际申请的版本。'],
@@ -272,6 +294,7 @@ Object.assign(paths,{cards:paths.us,accounts:paths.hk,address:'M2 6h12v12H8m-5 0
 const stageNames=['首卡','1–3 期信用','3–6 期信用','远程开户','其他美卡']
 const routesUS=[['discover','platinum','quickone','savor','opensky'],['revolut','onepay'],['hilton','sofi'],['eastwest','cnprem'],['nu']]
 const additions=[
+['red','汇丰 Red','信用卡','Mastercard','查看网上签账和指定商户的奖赏钱规则。','先核对汇丰香港的申请材料，再确认合资格商户、网上签账定义、每月回赠上限和活动期限。资产分组仅供经验参考。','www.hsbc.com.hk/zh-cn/credit-cards/products/red/'],
 ['quickone','Capital One QuicksilverOne','现金返现','年费 $39','核对名称末尾的 One，避免与 Quicksilver 混淆。','比较首年与续年费用。按预计消费计算回赠，再扣除年费。','www.capitalone.com/credit-cards/quicksilverone/'],
 ['savor','Capital One Savor','现金返现','无年费','先看餐饮和超市回赠适用范围。','核对商户分类、排除项及获批版本，尤其要分清 Savor 和 SavorOne。','www.capitalone.com/credit-cards/cash-back/savor/'],
 ['opensky','OpenSky','担保信用卡','年费依版本','先比较押金和年费，再决定申请哪个版本。','查看押金退还条件、资金来源要求和身份核验清单。押金与每月还款分开计算。','app.openskycc.com/secured/'],
@@ -282,7 +305,7 @@ const additions=[
 ['elephant','大象银行 EleBank','Visa 白金卡','港卡','核对虚拟卡、实体卡及多币种支付设置。','先在银行应用中确认可申领的卡种、实体卡费用和寄送地址，再检查交易币种及境外提款设置。','www.elebank.com/zh-hk/card'],
 ['bochk','中银香港 BOC Card','银联','港卡','中银卡的提款、跨境消费与限额设置。','先确认中银卡关联的账户和扣款币种，再查看境外提款功能、有效期与每日限额。','www.bochk.com/sc/more/boccard/personal.html']]
 for(const [id,name,kind,fee,desc,check,url] of additions){
- let hk=['elephant','bochk'].includes(id)
+ let hk=['red','elephant','bochk'].includes(id)
  note(id,hk?'hk':'us',id,'准备材料',name+' · 申请前核对',desc,name+' '+kind+' '+fee,[['办理前检查',check]],[['查看官方说明','https://'+url]],hk?['hkapp']:id==='cnprem'?['cnapp']:['amex'],'卡片资料')
  const g=findGuide(id);g.badges=[kind,fee];marks[id]=name.slice(0,2)
  if(id==='quickone'||id==='savor')g.keys+=' C1 CapitalOne'
@@ -293,7 +316,13 @@ const usCards=routesUS.flatMap((ids,n)=>ids.map(id=>{
  const r=cards.find(c=>c[0]===id)
  return [id,r[1],stageNames[n],r[3]]
 }))
-const hkCards=['pulse','gba','za','elephant','bochk'].map(id=>cards.find(c=>c[0]===id))
+const hkCards=['za','bochk','red','gba','pulse','elephant'].map((id,i)=>{
+ const [,name,,kind]=cards.find(c=>c[0]===id)
+ return [id,name,i<2?'无门槛':'10 万+资产',kind]
+})
+for(const [id] of hkCards.slice(2))findGuide(id).keys+=' 10w+ 10万 10w资产 HSBC'.replace(' HSBC',['red','pulse'].includes(id)?' HSBC':'')
+for(const id of routesUS[3])findGuide(id).keys+=' 非ITIN 不办ITIN 远程见证'
+
 const checks=[
 ['OpenAI','ChatGPT Plus · 美区 Apple ID','订阅成功','通过 Apple 账户订阅，未验证网页直绑。','2132370510898208955','2026-12-14'],
 ['OpenAI','ChatGPT · 支付宝虚拟卡','订阅成功','单次订阅记录，未确认续费。请使用真实账单信息。','2134646487904919605','2026-12-20'],
@@ -309,7 +338,7 @@ const paymentRows=checks.map(([service,channel,result,detail,url,date],i)=>{
  return [id,channel,service,result]
 })
 const catalogs={cards:usCards,hkcards:hkCards,payment:paymentRows,accounts,...fronts}
-groups.cards=['全部',...stageNames];groups.hkcards=['全部'];groups.payment=['全部',...new Set(checks.map(r=>r[0]))]
+groups.cards=['全部',...stageNames.filter(t=>t!=='远程开户')];groups.hkcards=['全部','无门槛','10 万+资产'];groups.payment=['全部',...new Set(checks.map(r=>r[0]))]
 paths.hkcards=paths.cards;paths.payment=paths.cards;marks.cards='AI'
 
 for(const [section,rows] of Object.entries(catalogs)){
@@ -424,12 +453,24 @@ function creditGrid(rows){
  }).join('')
 }
 
+let pathUS=''
+function selectUS(value){
+ pathUS=value
+ resetFilters()
+ $('tabs').scrollIntoView?.({block:'start'})
+}
 function render(){
 let query=q.value.trim(),catalog=cat!=='all'&&!savedOnly&&!query
+const us=catalog&&cat==='cards',waiting=us&&!pathUS
+$('decision').hidden=!us
+$('decision').classList.toggle('chosen',!!pathUS)
+$('withTax').setAttribute('aria-pressed',pathUS==='itin')
+$('noTax').setAttribute('aria-pressed',pathUS==='remote')
+for(const k of ['refinement','topline','grid'])$(k).hidden=waiting
 $('bounds').hidden=period.value!=='custom'
 const [start,end]=range(),invalid=start&&end&&start>end
 const scoped=term.value.trim()
-const candidates=catalog?catalogs[cat].filter(r=>filter==='全部'||r[2]===filter):guides.filter(g=>(!savedOnly||saved.has(g.id))&&(!stage.selectedIndex||g.stage===stage.value))
+const candidates=catalog?catalogs[cat].filter(r=>(!us||pathUS&&(pathUS==='remote')===(r[2]==='远程开户'))&&(filter==='全部'||r[2]===filter)):guides.filter(g=>(!savedOnly||saved.has(g.id))&&(!stage.selectedIndex||g.stage===stage.value))
 const rows=[]
 for(const item of candidates){
  const docs=catalog?(Array.isArray(item[4])?item[4]:[item[0]]).map(find):[item]
@@ -443,18 +484,20 @@ $('tabs').innerHTML=Object.entries(sections).map(([id,label])=>'<button aria-pre
 $('library').classList.toggle('active',!savedOnly)
 $('favs').classList.toggle('active',savedOnly)
 $('favs').setAttribute('aria-pressed',savedOnly)
-$('heading').textContent=savedOnly?'我的收藏':query?'搜索结果':({cards:'美卡',hkcards:'港卡',address:'美国地址及转运',payment:'绑卡实测表',accounts:'账户目录',dp:'解封 DP 整理'})[cat]||sections[cat]
+$('heading').textContent=savedOnly?'我的收藏':query?'搜索结果':({cards:'美卡',hkcards:'港卡',address:'美国地址及转运',payment:'AI 订阅实测',accounts:'账户目录',dp:'解封 DP 整理'})[cat]||sections[cat]
 $('count').textContent=rows.length+(catalog?((cat==='cards'||cat==='hkcards')?' 张':cat==='accounts'?' 个':cat==='payment'?' 条':' 篇'):' 篇')
 stage.parentElement.style.display=catalog?'none':'flex'
-$('filters').innerHTML=catalog&&groups[cat].length>1?groups[cat].map(s=>'<button class="'+(s===filter?'active':'')+'" aria-pressed="'+(s===filter)+'" onclick="setGroup(this.textContent)">'+s+'</button>').join(''):''
+$('filters').innerHTML=catalog&&(!us||pathUS==='itin')&&groups[cat].length>1?groups[cat].map(s=>'<button class="'+(s===filter?'active':'')+'" aria-pressed="'+(s===filter)+'" onclick="setGroup(this.textContent)">'+s+'</button>').join(''):''
 $('notice').innerHTML=query?'<div class="result" style="overflow-wrap:anywhere">全站搜索「'+safe(query)+'」<button class="reset" onclick="choose(\'all\')">清空搜索</button></div>':savedOnly?'<div class="result">收藏保存在当前浏览器。<button class="reset" onclick="choose(\'all\')">返回教程库</button></div>':cat==='dp'?'<div class="result">DP 为用户分享的个案。共收录 4 条社区自述和 1 篇官方指引，处理时长仅供参考。</div>':''
 if(catalog&&cat==='accounts')$('notice').innerHTML+='<div class="offer-note">'+accountNote+'</div>'
 if(catalog&&(cat==='cards'||cat==='hkcards')&&rows.some(r=>highlights[r.matched]))$('notice').innerHTML+='<div class="offer-note">'+benefitNote+'</div>'
-if(catalog&&cat==='cards')$('notice').innerHTML+='<div class="offer-note">ITIN 路径按信用记录期数整理，供浏览参考。期数不代表获批门槛，借记卡与信用卡分开核对。</div>'
-if(catalog&&cat==='payment')$('notice').innerHTML='<div class="offer-note">海外卡 / 虚拟卡绑 AI 与云服务实测表 · 日期为 X 发帖日。单次成功不代表稳定续费，暂无足够样本比较各卡拒付率。点击渠道查看详情。</div>'
+if(catalog&&cat==='hkcards')$('notice').innerHTML='<div class="offer-note">按 Ray 的资产准备经验分组。「无门槛」仅指未设资产档位，仍须满足银行资格要求。「10 万+」并非银行统一审批标准。</div>'+$('notice').innerHTML
+if(us&&pathUS==='itin')$('notice').innerHTML+='<div class="offer-note">ITIN 路径按信用记录期数整理，供浏览参考。期数不代表获批门槛，借记卡与信用卡分开核对。</div>'
+if(us&&pathUS==='remote')$('notice').innerHTML='<div class="offer-note">先向银行确认能否以现有资料办理远程开户。汇丰中国卓越是了解跨境服务的入口。</div>'
+if(catalog&&cat==='payment')$('notice').innerHTML='<div class="offer-note">AI 订阅、云服务与礼品卡支付记录 · 日期为 X 发帖日。单次成功不代表稳定续费，暂无足够样本比较各卡拒付率。点击渠道查看详情。</div>'
 if(invalid)$('notice').innerHTML='<div class="result" role="alert">开始日期不能晚于结束日期。</div>'
 else if(period.value||sortBy.value)$('notice').innerHTML+='<div class="result">按关联 X 原文的北京时间筛选。多篇教程取最近匹配的一篇，未关联的条目不参与日期范围筛选。</div>'
-$('grid').innerHTML=catalog&&rows.length&&cat==='payment'?payTable(rows):catalog&&cat==='cards'&&rows.length&&!sortBy.value?creditGrid(rows):rows.map(({item:g,date,matched})=>catalog?tile(g,date,matched):'<article class="post"><div class="row"><span class="mark '+g.brand+'" aria-hidden="true">'+(marks[g.brand]||'P')+'</span><span class="cat">'+(g.section==='dp'?'解封 DP':g.section==='address'?'美国地址及转运':cats[g.cat]||g.product||'跨境收款')+' · '+g.stage+'</span>'+bookmark(g.id)+'</div><h3><a href="#'+g.id+'">'+g.title+'</a></h3>'+badges(g)+'<p>'+g.summary+'</p><div class="meta">'+type(g)+stamp(date)+'</div></article>').join('')||'<div class="empty"><b>'+(savedOnly&&!saved.size?'还没有收藏的教程':'没有找到匹配的教程')+'</b><p>'+(savedOnly&&!saved.size?'点右上角的书签，方便下次接着看。':'清除筛选，或试试「地址证明」「嘉信」「Tello」。')+'</p><button class="reset" onclick="resetFilters()">重置筛选</button></div>'
+$('grid').innerHTML=waiting?'':catalog&&rows.length&&cat==='payment'?payTable(rows):catalog&&cat==='cards'&&rows.length&&!sortBy.value?creditGrid(rows):rows.map(({item:g,date,matched})=>catalog?tile(g,date,matched):'<article class="post"><div class="row"><span class="mark '+g.brand+'" aria-hidden="true">'+(marks[g.brand]||'P')+'</span><span class="cat">'+(g.section==='dp'?'解封 DP':g.section==='address'?'美国地址及转运':cats[g.cat]||g.product||'跨境收款')+' · '+g.stage+'</span>'+bookmark(g.id)+'</div><h3><a href="#'+g.id+'">'+g.title+'</a></h3>'+badges(g)+'<p>'+g.summary+'</p><div class="meta">'+type(g)+stamp(date)+'</div></article>').join('')||'<div class="empty"><b>'+(savedOnly&&!saved.size?'还没有收藏的教程':'没有找到匹配的教程')+'</b><p>'+(savedOnly&&!saved.size?'点右上角的书签，方便下次接着看。':'清除筛选，或试试「地址证明」「嘉信」「Tello」。')+'</p><button class="reset" onclick="resetFilters()">重置筛选</button></div>'
 }
 function type(g){if(g.source==='原帖记录')return '<span class="type">原帖记录</span>';if(g.source==='卡片资料')return '<span class="type">卡片资料</span>';let real=g.source!=='官方整理'&&g.source!=='社区自述';return '<span class="type '+(real?'real':'')+'">'+icon(real?'real':'doc',16)+(real?'Ray 实测':g.source==='社区自述'?'社区自述':'官方指南')+'</span>'}
 const covers={"2131961226356003263": ["🇺🇸 想办美卡却没有美国地址？没如何用 GPT 6.3 在5分钟内筛选合适的收件地址？省下900¥｜美卡系列 Vol.01", "guide-assets/f205882d78109323.jpeg"], "2110295236878758390": ["内地居民如何开通嘉信理财？20min线上开户全流程＋高频Q&A｜嘉信入门①", "guide-assets/7e3ad947cd7d8701.jpeg"], "2117446937268134375": ["CRS是什么？不赚钱就不用交了？100万以下不用管？一次讲清楚", "guide-assets/e723f799418ed513.jpeg"],"2105476872884924483": ["PirateShip海盗船折扣打单 最低26刀转运回国 UPS官方3折 ATMB低价转运回国｜美卡系列 Vol.06", "guide-assets/89abe6f927edc2a3.jpeg"], "2131369189193744432": ["🇭🇰 恒生银行收紧后 2026.12 最新开户指南｜内地线上申请＋赴港激活，全程无需到分行！ ", "guide-assets/a6ad03186df2d18b.jpeg"], "2132296559165575648": ["🥜 全推特都在冲的 Peanut，最新开户教程来了！手把手教你拿下美元收款账户 | U卡教程 Vol.01", "guide-assets/0ce4ca049c94d47f.jpeg"], "2130829562041024577": ["2026最新美区Revolut开户教程｜从注册到拿到150🔪开户奖励全流程？Refer没用上怎么补登记？", "guide-assets/97ec7306a7a7033a.jpeg"], "2133178259001229363": ["嘉信理财如何ACH入金｜以最近爆火的低门槛🥜Peanut账户为例｜美股系列 Vol.02", "guide-assets/aead4c92d9676367.jpeg"], "2133774499678204245": ["🇺🇸 ITIN＋三期信报，，被拒后获批？三通电话救回人生第一张 Amex！希尔顿小白卡申请实战｜美卡系列 Vol.04", "guide-assets/a53cb091b806ae8f.jpeg"], "2105860519420936211": ["内地学生申请汇丰Pulse指南｜被拒5—10次后，催了20天终于下卡 ", "guide-assets/c4b683d38d3bcf89.jpeg"], "2134157596152221740": ["富国银行$500开户奖励功率｜从获批、封控、解封到关户完整复盘｜ 美卡系列 Vol.05", "guide-assets/32c8fdeb127fc15c.jpeg"], "2106398937439772987": ["内地学生申请信银GBA｜从失败被卡材料，到成功开户刷满奖励的真实经验", "guide-assets/543a736b692b891a.jpeg"], "2123946166983516626": ["新人友好！美国 PNC 银行开户指南｜400刀开户奖励 + Checking 账户 + 实体借记卡💳", "guide-assets/7038fae251d98cfd.jpeg"]}
@@ -516,6 +559,7 @@ stage.onchange=render
 document.querySelectorAll('.quick button').forEach(b=>b.onclick=()=>{search(b.textContent);jump()})
 addEventListener('keydown',e=>{if(e.key==='/'&&!detail.open&&e.target!==q&&e.target!==term){e.preventDefault();q.focus()}})
 const landing=new URLSearchParams(location.search).get('tab')||find(location.hash.slice(1))?.section
+if(landing==='cards'&&find(location.hash.slice(1))?.section==='cards')pathUS=routesUS[3].includes(location.hash.slice(1))?'remote':'itin'
 if(landing==='saved')favorites()
 else if(Object.hasOwn(sections,landing))choose(landing)
 else render()
