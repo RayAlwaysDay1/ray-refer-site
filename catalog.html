@@ -72,6 +72,8 @@ dialog{border-radius:15px}dialog::backdrop{background:#0a100db0}.article p{color
 #tabs button{padding-inline:6px}
 @media(max-width:1120px){#tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:4px 0}#tabs button{height:36px;font-size:14px;gap:4px;padding:0}#tabs button.active{background:#eeeae0;border-radius:7px}}
 @media(max-width:420px){#tabs button{font-size:13px}}
+#refinement.aiOnly :is(select,#bounds){display:none}
+@media(max-width:800px){.subs.matrix td:nth-child(2){grid-column:2;grid-row:1}.subs.matrix td:nth-child(3){grid-column:1/-1;grid-row:2}}
 </style>
 <link rel="icon" type="image/png" href="ray-collie.png"></head>
 <body>
@@ -327,20 +329,14 @@ const hkCards=['za','bochk','red','gba','pulse','elephant'].map((id,i)=>{
 for(const [id] of hkCards.slice(2))findGuide(id).keys+=' 10w+ 10万 10w资产 HSBC'.replace(' HSBC',['red','pulse'].includes(id)?' HSBC':'')
 for(const id of routesUS[3])findGuide(id).keys+=' 非ITIN 不办ITIN 远程见证'
 
-const checks=[
-['OpenAI','ChatGPT Plus · 美区 Apple ID','订阅成功','通过 Apple 账户订阅，未验证网页直绑。','2132370510898208955','2026-12-14'],
-['OpenAI','ChatGPT · 支付宝虚拟卡','订阅成功','单次订阅记录，未确认续费。请使用真实账单信息。','2134646487904919605','2026-12-20'],
-['OpenAI','API 额度 · 预付卡','官方限制','API 额度不接受预付卡，和 ChatGPT 订阅分开核对。','https://help.openai.com/en/articles/7232916-why-was-my-credit-card-declined'],
-['Apple','美区礼品卡 · 苹果官网','下单失败','原帖记录多次失败，未确认发卡行或拒绝原因。','2134951958997827776','2026-12-21'],
-['Apple','美区礼品卡 · Pockyt Shop','限制变化','原帖显示美国居民及地址限制，购买前复核。','2134247970581442845','2026-12-19'],
-['Claude','Claude 付费订阅','待实测','区分网页付款、应用内订阅和 API 账单。','https://support.claude.com/en/articles/8325618-paid-plan-billing-faqs'],
-['AWS','云服务账单','待实测','按账单主体、地区和实际扣款结果记录。','https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-paymentprofiles.html'],
-['Stripe','商户结账','待实测','记录商户、卡种和拒绝码。支付被拒和扣款后的争议分开统计。','https://docs.stripe.com/declines/card']]
-checks.push(['OpenAI','ChatGPT · Nu Bank','订阅成功','2026-12-11 扣款入账，原帖记录 1.5% 返现。仅代表该笔交易。','2131560381038674296','2026-12-12'])
-const paymentRows=checks.map(([service,channel,result,detail,url,date],i)=>{
- const id='pay'+i
- note(id,'payment','cards','激活使用',channel+' · '+result,channel+' · '+result,service+' AI 云服务 绑卡 实测表 海外卡 虚拟卡 '+channel+' '+result,[['记录范围',detail]],[[date?'查看 X 原帖':'查看官方文档',date?X+url:url]],[],date?'原帖记录':'官方整理')
- return [id,channel,service,result]
+const paymentRows=[
+ ['ai-gift','支付宝礼品卡','现缺货','已实测，当前缺货。补货时间以购买页为准。'],
+ ['ai-paypal','美区 PayPal','已实测','通过美区 PayPal 支付。','paypal'],
+ ['ai-discover','美卡 Discover','已实测','使用美国发行的 Discover 卡支付。','discover'],
+ ['ai-cash','Apple Cash','已实测','通过 Apple Cash 支付。']
+].map(([id,channel,status,detail,related])=>{
+ note(id,'payment','cards','激活使用',channel+' · '+status,detail,'AI 订阅 实测 支付渠道 '+channel+' '+status,[],[],related?[related]:[],'Ray 手记')
+ return [id,channel,status,detail]
 })
 note('kalshi','deals','kalshi','准备材料','Kalshi · $37.50 邀请奖励','活动金额 $37.50，具体资格和奖励形式待核实。','羊毛 Kalshi 37.5 37.50 邀请 奖励 美元 预测市场',[
 ['查看本人活动','在 Kalshi App 的 Explore 页面找到 Offers，查看 Refer a friend 中的活动条款。核对奖励对应邀请人还是新用户，以及身份、所在地和活动期限要求。'],
@@ -357,7 +353,7 @@ const deals=[
 for(const [id,name,tag,desc,amount] of deals)findGuide(id).keys+=' 羊毛 '+tag+' '+amount+' '+desc
 findGuide('kalshi').section='deals'
 const catalogs={cards:usCards,hkcards:hkCards,payment:paymentRows,accounts,...fronts}
-groups.cards=['全部',...stageNames.filter(t=>t!=='远程开户')];groups.hkcards=['全部','无门槛','10 万+资产'];groups.payment=['全部',...new Set(checks.map(r=>r[0]))]
+groups.cards=['全部',...stageNames.filter(t=>t!=='远程开户')];groups.hkcards=['全部','无门槛','10 万+资产'];groups.payment=['全部','已实测','现缺货']
 paths.hkcards=paths.cards;paths.payment=paths.cards;marks.cards='AI'
 
 for(const [section,rows] of Object.entries(catalogs)){
@@ -438,7 +434,7 @@ findGuide('onepay').keys+=' 奖励 DD 直存 500 150'
 findGuide('nu').keys+=' ChatGPT OpenAI AI订阅'
 revisions.paypal=['2130953152132448607','2026-12-10']
 findGuide('paypal').keys+=' Debit Mastercard 实体借记卡 AI 支付'
-checks.forEach((r,i)=>{if(r[5])revisions['pay'+i]=[r[4],r[5]]})
+for(const id of saved)if(/^pay[0-8]$/.test(id))saved.delete(id)
 for(const g of guides){
  const entry=revisions[g.id]
  g.updated=entry?.[1]||''
@@ -466,18 +462,15 @@ function jump(){if($('tabs').getBoundingClientRect().top>innerHeight*.45||$('tab
 function favorites(){if(savedOnly)return home();choose('all');savedOnly=true;render();jump()}
 function search(v){clearLocal();cat='all';filter='全部';savedOnly=false;stage.selectedIndex=0;q.value=v;render()}
 let filter='全部'
-const tested={nu:['2026-12-11','ChatGPT 扣款入账'],pay8:['2026-12-11','ChatGPT 扣款入账'],pay1:['2026-12-20','原帖当日确认订阅成功'],hangseng:['2026-12-11','赴港开户'],hilton:['2026-12-15','获批'],pulse:['2026-07-08','获批']}
+const tested={nu:['2026-12-11','ChatGPT 扣款入账'],hangseng:['2026-12-11','赴港开户'],hilton:['2026-12-15','获批'],pulse:['2026-07-08','获批']}
 function alertBox(g){
  const test=tested[g.id],payment=g.section==='payment'
- let warn=g.id==='kalshi'?'尚未确认 $37.50 的活动期限、领取条件和提现限制。':g.id==='onepay'?'定向邀请的返还条件和活动期限可能变化，请先确认资格。':payment?(g.id==='pay4'?'原帖报告购买资格变化，请在结账前复核。':g.id==='pay3'?'下单失败，原因未知。不要据此推断整家银行禁用。':'订阅、续费及 API 付款分开验证。'):g.section==='dp'?'个案处理方式可能变化，请以本人收到的补件通知为准。':g.section==='address'?'寄送范围、禁运清单和价格可能调整。':g.section==='sim'?'购买前复核设备兼容性、套餐和激活地区。':g.section==='cards'||g.section==='hkcards'?'申请资格、年费及回赠可能调整，提交前核对条款。':'办理入口、地区资格及证明材料可能变化。'
+ let warn=g.id==='kalshi'?'尚未确认 $37.50 的活动期限、领取条件和提现限制。':g.id==='onepay'?'定向邀请的返还条件和活动期限可能变化，请先确认资格。':payment?(g.id==='ai-gift'?'目前缺货，购买前请确认库存。':'支付结果可能随账户和结账渠道变化，续费时请重新确认。'):g.section==='dp'?'个案处理方式可能变化，请以本人收到的补件通知为准。':g.section==='address'?'寄送范围、禁运清单和价格可能调整。':g.section==='sim'?'购买前复核设备兼容性、套餐和激活地区。':g.section==='cards'||g.section==='hkcards'?'申请资格、年费及回赠可能调整，提交前核对条款。':'办理入口、地区资格及证明材料可能变化。'
  const old=(test||g.updated)&&Date.now()-Date.parse(test?.[0]||g.updated)>90*86400000
  return '<div class="fresh"><b>最新实测有效日期　'+(test?test.join(' · '):'待核实')+'</b><div>暗改预警　'+(old?'记录已超过 90 天，建议复核。':'')+warn+'</div>'+(g.updated?'<small>X 发布 '+g.updated+' · 仅记录当时情况</small>':'')+'</div>'
 }
 function payTable(rows){
- return '<div class="matrix"><table><thead><tr><th>平台</th><th>卡种 / 支付渠道</th><th>结果</th><th>样本说明</th><th>来源 / 发布日期</th></tr></thead><tbody>'+rows.map(({matched:id})=>{
- const [service,channel,result,detail,url,date]=checks[+id.slice(3)]
- return '<tr><td>'+service+'</td><td><a href="#'+id+'">'+channel+' ↗</a></td><td><b class="state s'+(result==='订阅成功'?1:result==='待实测'?0:2)+'">'+result+'</b></td><td>'+detail+'</td><td><a target="_blank" rel="noopener" href="'+(date?X+url:url)+'">'+(date||'官方文档')+' ↗</a></td></tr>'
- }).join('')+'</tbody></table></div>'
+ return '<div class="matrix subs"><table><thead><tr><th>支付渠道</th><th>状态</th><th>说明</th></tr></thead><tbody>'+rows.map(({item:[id,name,status,info]})=>'<tr><td><a href="#'+id+'">'+name+' ↗</a></td><td><b class="state '+(id==='ai-gift'?'s2':'s1')+'">'+status+'</b></td><td>'+info+'</td></tr>').join('')+'</tbody></table></div>'
 }
 function creditGrid(rows){
  let title=''
@@ -503,6 +496,7 @@ $('withTax').setAttribute('aria-pressed',pathUS==='itin')
 $('noTax').setAttribute('aria-pressed',pathUS==='remote')
 for(const k of ['refinement','topline','grid'])$(k).hidden=waiting
 $('bounds').hidden=period.value!=='custom'
+$('refinement').classList.toggle('aiOnly',catalog&&cat==='payment')
 const [start,end]=range(),invalid=start&&end&&start>end
 const scoped=term.value.trim()
 const candidates=catalog?catalogs[cat].filter(r=>(!us||pathUS&&(pathUS==='remote')===(r[2]==='远程开户'))&&(filter==='全部'||r[2]===filter)):guides.filter(g=>(!savedOnly||saved.has(g.id))&&(!stage.selectedIndex||g.stage===stage.value))
@@ -530,7 +524,6 @@ if(catalog&&(cat==='cards'||cat==='hkcards')&&rows.some(r=>highlights[r.matched]
 if(catalog&&cat==='hkcards')$('notice').innerHTML='<div class="offer-note">按 Ray 的资产准备经验分组。「无门槛」仅指未设资产档位，仍须满足银行资格要求。「10 万+」并非银行统一审批标准。</div>'+$('notice').innerHTML
 if(us&&pathUS==='itin')$('notice').innerHTML+='<div class="offer-note">ITIN 路径按信用记录期数整理，供浏览参考。期数不代表获批门槛，借记卡与信用卡分开核对。</div>'
 if(us&&pathUS==='remote')$('notice').innerHTML='<div class="offer-note">先向银行确认能否以现有资料办理远程开户。汇丰中国卓越是了解跨境服务的入口。</div>'
-if(catalog&&cat==='payment')$('notice').innerHTML='<div class="offer-note">AI 订阅、云服务与礼品卡支付记录 · 日期为 X 发帖日。单次成功不代表稳定续费，暂无足够样本比较各卡拒付率。点击渠道查看详情。</div>'
 if(invalid)$('notice').innerHTML='<div class="result" role="alert">开始日期不能晚于结束日期。</div>'
 else if(period.value||sortBy.value)$('notice').innerHTML+='<div class="result">按关联 X 原文的北京时间筛选。多篇教程取最近匹配的一篇，未关联的条目不参与日期范围筛选。</div>'
 $('grid').innerHTML=waiting?'':catalog&&rows.length&&cat==='payment'?payTable(rows):catalog&&cat==='cards'&&rows.length&&!sortBy.value?creditGrid(rows):rows.map(({item:g,date,matched})=>catalog?tile(g,date,matched):'<article class="post"><div class="row"><span class="mark '+g.brand+'" aria-hidden="true">'+(marks[g.brand]||'P')+'</span><span class="cat">'+(g.section==='dp'?'解封 DP':g.section==='address'?'美国地址及转运':cats[g.cat]||g.product||'跨境收款')+' · '+g.stage+'</span>'+bookmark(g.id)+'</div><h3><a href="#'+g.id+'">'+g.title+'</a></h3>'+badges(g)+'<p>'+g.summary+'</p><div class="meta">'+type(g)+stamp(date)+'</div></article>').join('')||'<div class="empty"><b>'+(savedOnly&&!saved.size?'还没有收藏的教程':'没有找到匹配的教程')+'</b><p>'+(savedOnly&&!saved.size?'点右上角的书签，方便下次接着看。':'清除筛选，或试试「地址证明」「嘉信」「Tello」。')+'</p><button class="reset" onclick="resetFilters()">重置筛选</button></div>'
@@ -550,8 +543,10 @@ snippets.za='众安银行 ZA Bank · 赴港手机开户与 Visa 扣账卡使用�
 snippets.onepay='OnePay 定向邀请活动 · 直存条件与奖励明细'
 postImages['2130953152132448607']='guide-assets/paypal-post.png'
 snippets.paypal='美区 PayPal 如何用于海外支付？聊聊账户注册、身份验证和实体借记卡。'
+revisions.nuChat=['2131560381038674296','2026-12-12']
+snippets.nuChat='Nu Bank 订阅 ChatGPT 实测与返现记录'
 function postPreview(g){
- if(g.id==='nu')return postPreview(findGuide('pay8'))+singlePreview(g)
+ if(g.id==='nu')return singlePreview({id:'nuChat',updated:'2026-12-12'})+singlePreview(g)
  return singlePreview(g)
 }
 function singlePreview(g){
@@ -585,6 +580,9 @@ body='<div class="links"><a href="archive.html#refer" target="_blank" rel="noope
 }else if(id==='about'){
 head='Ray · 云居民实验室';title='关于 Ray'
 body='<img src="ray-collie.png" width="74" height="74" alt="Ray 的头像"><p>我是 Ray，00 后产品经理。这里记录我申请港美信用卡、使用海外手机号和处理跨境账户时遇到的问题。</p><h3>怎么看这些教程？</h3><p>「Ray 实测」来自我的申请记录或 X 原帖。「官方指南」根据机构公开材料整理。「社区自述」保留原始讨论链接，个人处理结果无法独立验证。</p><h3>联系我</h3>'+links([['TG 群', 'https://t.me/+FaP3zSAmVzwyYTQ0'],['X', 'https://x.com/RayAlwaysDay1'],['小红书', 'https://xhslink.com/o/1glezB6IpNj'],['完整自我介绍',X+'2109098959553896902']])
+ }else if(g?.section==='payment'){
+ title=g.title;head='AI 订阅实测'
+ body=alertBox(g)+'<p class="answer">'+g.answer+'</p>'+g.next.map(k=>'<a class="rec" href="#'+k+'">'+find(k).title+'</a>').join('')
 }else if(g&&g.steps){
 title=g.title;head=(g.product||cats[g.cat]||'跨境收款')+' · '+(g.stage||'开户申请')
 let related=accounts.find(r=>r[0]===id||r[4]?.includes(id))?.[4]
@@ -604,6 +602,7 @@ q.oncompositionend=()=>search(q.value)
 stage.onchange=render
 document.querySelectorAll('.quick button').forEach(b=>b.onclick=()=>{search(b.textContent);jump()})
 addEventListener('keydown',e=>{if(e.key==='/'&&!detail.open&&e.target!==q&&e.target!==term){e.preventDefault();q.focus()}})
+if(/^#pay[0-8]$/.test(location.hash))location.replace('catalog.html?tab=payment')
 const landing=new URLSearchParams(location.search).get('tab')||find(location.hash.slice(1))?.section
 if(landing==='cards'&&find(location.hash.slice(1))?.section==='cards')pathUS=routesUS[3].includes(location.hash.slice(1))?'remote':'itin'
 if(landing==='saved')favorites()
