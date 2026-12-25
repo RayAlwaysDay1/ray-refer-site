@@ -1,898 +1,435 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Ray 的个人主页与开户推荐索引——分享港卡、美卡、跨境金融、出海基建与实操教程。">
-  <meta name="theme-color" content="#07090d">
-  <title>Ray · 云居民实验室</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090d'/%3E%3Cpath d='M17 45V19h14c10 0 16 5 16 13 0 5-3 9-8 11l9 2v3H36l-9-13h6c4 0 6-1 6-4s-2-4-7-4h-6v18z' fill='%2374f7ff'/%3E%3C/svg%3E">
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #07090d;
-      --panel: rgba(13, 18, 27, .72);
-      --text: #eef4ff;
-      --muted: #8390a6;
-      --line: rgba(137, 164, 205, .18);
-      --cyan: #74f7ff;
-      --violet: #886cff;
-      --glow: rgba(116, 247, 255, .24);
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>跨境金融指南 · Ray 云居民实验室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#101f3a;background:#f8fafd;--b:#2059ed;--m:#54657d;--line:#e0e6f0}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{border:0;padding:0;background:none}button:hover,a:hover{color:var(--b)}:focus-visible{outline:3px solid #86adff;outline-offset:3px}svg{vertical-align:middle;flex:none}.wrap{width:min(1152px,90%);margin:auto}.row,nav,.right,.brand,.tabs,.top,.meta,.links,.quick,header button,header a,.select,.byline{display:flex;align-items:center}header{background:white;border-bottom:1px solid #e9edf6}header .wrap{height:74px;gap:48px}.brand{gap:10px;font-weight:700;font-size:18px;white-space:nowrap}.brand b{font-size:24px;letter-spacing:-1px}.brand em{font-style:normal;border-left:1px solid #cbd1df;padding-left:11px;line-height:1.1}nav{gap:30px}header button,header a{gap:7px;font-size:15px;font-weight:550}header button{color:#43536d}.right{margin-left:auto;gap:22px}nav button.active,.active{color:var(--b)}.xlink{border-radius:30px;background:#101b32;color:white;padding:8px 18px;font-size:14px}.xlink:hover,.blue:hover{background:#1445bd;color:white}
+.hero{background:linear-gradient(105deg,#f6faff 0%,#eef5ff 50%,#e1eeff 100%);overflow:hidden}.hero .wrap{position:relative;min-height:338px;display:flex;align-items:center}.art{position:absolute;right:-3%;height:102%;width:48%;pointer-events:none}.intro{position:relative;width:56%;padding:45px 0 42px}.intro h1{font-size:clamp(42px,4vw,60px);letter-spacing:-.04em;line-height:1.25;margin:0;font-weight:800}.intro h1 span{color:var(--b)}.intro p{font-size:17px;color:#465c79;margin:10px 0 24px}.search{border:1px solid #c1d3f4;background:white;border-radius:15px;height:62px;display:flex;gap:12px;align-items:center;padding:6px 7px 6px 20px;box-shadow:0 6px 18px #3665cc10,0 2px 6px #3665cc08;color:#697d9c}.search:focus-within{box-shadow:0 0 0 3px #3165f525;border-color:#4678f8}.search input{outline:0;width:100%;border:none;color:#152446;min-width:0;background:transparent}.search input::placeholder{color:#72829b}.blue{background:var(--b);color:white;border-radius:10px;padding:0 26px;height:100%;white-space:nowrap;font-weight:600}.quick{gap:17px;font-size:14px;margin-top:15px;color:#657790;flex-wrap:wrap}.quick button{color:#365689}.quick button:hover{color:var(--b);text-decoration:underline}
+.bar{background:white;border-bottom:1px solid var(--line)}.tabs{justify-content:space-between}.tabs button{height:69px;display:flex;position:relative;align-items:center;justify-content:center;gap:9px;color:#485974;font-size:17px;font-weight:600;padding:0 15px}.tabs button.active,.tabs button:hover{color:var(--b)}.tabs .active:after{content:"";height:3px;border-radius:4px 4px 0 0;background:var(--b);position:absolute;bottom:-1px;left:0;right:0}
+main{padding:30px 0 65px}.top{gap:12px;margin-bottom:20px}.top h2{font-size:23px;letter-spacing:-.025em;margin:0}.count{font-size:14px;color:var(--m)}.select{position:relative;border:1px solid #dce3ee;background:white;border-radius:9px;margin-left:auto;gap:9px;font-size:14px;color:#394c68}.select svg{position:absolute;pointer-events:none;left:13px}.select svg:last-child{left:auto;right:10px}select{appearance:none;background:none;border:0;padding:7px 35px 7px 40px;max-width:100%;font-size:14px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.post{background:white;padding:23px 24px 17px;border-radius:17px;border:1px solid var(--line);box-shadow:0 3px 7px #193a7604;position:relative;display:flex;flex-direction:column;transition:.18s}.post:hover{box-shadow:0 8px 24px #284d9410;border-color:#b3c9f7;transform:translateY(-2px)}.post h3{font-size:20px;line-height:1.5;margin:16px 0 8px;letter-spacing:-.022em;text-wrap:balance}.post h3 a:after{content:"";position:absolute;inset:0;border-radius:16px}.post p{font-size:15px;color:var(--m);margin:0 0 20px;line-height:1.7}.mark{height:46px;width:46px;overflow:hidden;display:grid;place-content:center;border-radius:11px;flex:none;font:bold 14px/1 Arial;color:white;letter-spacing:-.5px;text-align:center}.hsbc{background:#fff;box-shadow:inset 0 0 0 1px #e6e9ed}.amex{background:#1376cd;text-shadow:0 1px 0 #04487f;border:3px double white;outline:1px solid #3c90dc;font-size:13px}.tello{background:#c1ef54;color:#122d4b;font-size:20px;letter-spacing:-1.7px}.schwab{background:#008ab7;font:italic bold 12px/1 Georgia;letter-spacing:-.3px}.ibkr{background:#192237;color:white}.gba{background:#ce2330}.ship{background:#263348}.extra{background:#e64080}.cat{font-size:14px;color:#53647e;margin-left:13px;font-weight:550}.book{z-index:1;margin-left:auto;position:relative;padding:6px;color:#7d8ca5;border-radius:8px}.book:hover{background:#f0f5ff}.book[aria-pressed=true]{color:var(--b)}.book[aria-pressed=true] svg{fill:#dae7ff}.meta{margin-top:auto;padding-top:15px;border-top:1px solid #eef0f5;color:#63738b;gap:7px;font-size:13px}.meta span{display:flex;align-items:center;gap:5px}.meta .type{margin-right:auto;font-size:14px;color:#3763ba}.meta .real{color:#087e70}.result{color:#48618b;font-size:14px;line-height:1.5;margin:0 0 18px;background:#f0f6ff;padding:11px 15px;border-radius:9px}.reset{color:var(--b);margin-left:10px;font-size:14px}.empty{grid-column:1/-1;text-align:center;background:white;border:1px dashed #becce0;border-radius:15px;padding:45px 15px}.empty p{color:var(--m)}footer{border-top:1px solid var(--line);padding:26px 0 40px;color:#5d708d;font-size:14px}footer a{margin-left:auto}
+dialog{border:0;border-radius:22px;color:inherit;max-width:min(94vw,710px);width:100%;max-height:88dvh;padding:0;box-shadow:0 25px 80px #00194b38}dialog::backdrop{background:#0d1f43a1;backdrop-filter:blur(4px)}body:has(dialog[open]){overflow:hidden}.dhead{display:flex;align-items:center;gap:10px;background:white;border-bottom:1px solid #ecf0f8;padding:14px 28px;position:sticky;top:0;z-index:2;font-size:15px;color:var(--m)}.close{padding:5px;display:flex}.article{padding:25px 36px 38px}.article h2{font-size:27px;line-height:1.42;margin:0 0 12px}.article p{line-height:1.85;color:#384b66;margin:8px 0 20px}.article h3{margin:22px 0 6px;font-size:18px}.article .answer{background:#eef5ff;color:#254b94;border-radius:11px;padding:14px 18px;margin:20px 0}.byline{color:#60728d;font-size:14px;gap:10px}.links{gap:9px;flex-wrap:wrap;margin:14px 0}.links a,.links button{color:#184fcb;display:inline-flex;align-items:center;gap:7px;background:#edf4ff;border-radius:9px;padding:8px 13px;font-size:15px}.links a:hover,.links button:hover{background:#dce9ff}.article hr{border:0;border-top:1px solid var(--line);margin:24px 0}.article small{display:block;color:var(--m);font-size:14px}.article .rec{display:block;color:#2053c3;margin-top:9px;text-align:left}.article img{border-radius:26%;margin-bottom:14px}.check{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #edf1f7;cursor:pointer}.check input{accent-color:var(--b);height:18px;width:18px;flex:none;margin-top:4px}.check:has(:checked){color:#537261;text-decoration:line-through}.short{display:none}
+@media(max-width:990px){header .wrap{gap:28px}nav{gap:17px}.right{gap:12px}.brand em{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs button{padding:0 5px;font-size:16px}.quick{gap:12px}.art{width:46%}.intro p{font-size:16px}.intro{width:57%}.hero .wrap{min-height:310px}.search{padding-left:12px;gap:6px}.blue{padding:0 19px}}
+@media(max-width:720px){.wrap{width:91%}header .wrap{height:64px;gap:15px}.brand{gap:6px}.brand b{font-size:21px}.brand svg{width:30px}nav{gap:14px}nav button:first-child,.right .long,.long{display:none}.short{display:inline}.right{gap:10px}.right .xlink{padding:8px}.xlink svg{width:14px;height:14px}header button{font-size:14px}.hero .wrap{min-height:0}.art{width:42%;right:-6%;height:auto;top:0}.intro{width:100%;padding:30px 0 22px}.intro h1{font-size:clamp(29px,7.9vw,42px);margin-top:4px}.intro p{font-size:14px;margin:10px 0 18px;max-width:62%;line-height:1.65}.quick{gap:11px;font-size:13px;margin-top:12px}.quick button:last-child{display:none}.search{height:52px;border-radius:12px;padding:5px 5px 5px 12px;gap:7px}.search input{font-size:16px}.search input::placeholder{font-size:14px}.blue{font-size:15px;padding:0 17px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);padding:8px 0;gap:3px}.tabs button{height:40px;gap:6px;font-size:15px;border-radius:8px}.tabs button.active{background:#edf3ff}.tabs button.active:after{display:none}.tabs svg{width:18px}.grid{grid-template-columns:1fr;gap:13px}.top h2{font-size:20px}.top{margin-bottom:13px;gap:8px}.count{font-size:13px}.select svg:first-child{display:none}select{padding:6px 30px 6px 12px}main{padding:20px 0 36px}.post{padding:18px 19px 14px}.post h3{font-size:19px;margin:13px 0 6px}.post p{margin-bottom:15px}.mark{width:42px;height:42px}.article{padding:20px}.article h2{font-size:23px}.dhead{padding:10px 15px}.byline{flex-wrap:wrap}footer .row{display:block}footer a{display:block;margin-top:12px}}
+@media(max-width:375px){.quick{gap:8px}.quick button:nth-last-child(2){display:none}.search svg{display:none}.right{gap:7px}nav{gap:9px}.brand svg{display:none}.tabs button{font-size:14px}.art{top:12px}}
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--text);
-      background:
-        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px),
-        radial-gradient(circle at var(--mx, 72%) var(--my, 14%), rgba(56, 125, 255, .16), transparent 30%),
-        var(--bg);
-      background-size: 52px 52px, 52px 52px, auto, auto;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-      font-size: 16px;
-      line-height: 1.65;
-      overflow-x: hidden;
-    }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background: linear-gradient(180deg, transparent 49%, rgba(116,247,255,.025) 50%);
-      background-size: 100% 4px;
-      mix-blend-mode: screen;
-      z-index: 30;
-    }
-    a { color: inherit; text-decoration: none; }
-    a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
-    .shell { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+.wise{background:#9fe875;color:#173d22}.paypal{background:#0c459f;font-size:12px}.pnc{background:#ec731a}.wells{background:#c41f25;color:#ffdc72;font:700 11px/1.15 Georgia}.hangseng,.za{background:#00835f}.revolut{background:#10192d;font-size:25px}.nu{background:#8d22cd;font-size:23px}
+#filters{margin-left:auto;display:flex;align-items:center;gap:6px}#filters:empty{display:none}#filters button{padding:6px 14px;border-radius:8px;font-size:14px;color:#4d5e75}#filters .active,#filters button:hover{color:var(--b);background:#e5eeff;font-weight:600}.face{margin:-23px -24px 17px;position:relative;height:188px;display:grid;place-items:center;border-radius:16px 16px 0 0;background:linear-gradient(140deg,#f0f4fc,#ebf1fb)}.face .book{position:absolute;right:12px;top:12px;background:#ffffffeb;display:flex;box-shadow:0 1px 3px #1020470d}.face .book svg{width:18px;height:18px}.plastic{background:linear-gradient(120deg,var(--c1),var(--c2));width:62%;max-width:222px;aspect-ratio:1.59;border-radius:12px;box-shadow:0 12px 17px -6px #1d315542, inset 0 1px 1px #ffffff66,inset 0 -1px 1px #12225840;transform:rotate(-5deg);overflow:hidden;transition:transform .2s}.credit:hover .plastic{transform:rotate(0deg) translateY(-3px)}.plastic svg{display:block;width:100%}.label{font-size:14px;color:#566984}.credit h3{font-size:22px;line-height:1.3;margin:7px 0}.credit p{margin-bottom:14px}.related{display:grid;gap:6px;margin:15px 0 17px}.related a{font-size:14px;background:#f6f8fc;padding:7px 12px;border-radius:7px}.related a.active{background:#edf3ff}.dhead{overflow-wrap:anywhere}.top{flex-wrap:wrap}#tabs button{padding:0 13px}.meta span:last-child{text-align:right}.article p{font-size:16px}.post p{font-size:16px}
+@media(max-width:1020px){#tabs button{font-size:15px;gap:5px;padding:0 5px}.face{height:181px}.plastic{width:60%;max-width:212px}.right{gap:10px}.tabs svg{width:18px}}
+@media(max-width:720px){#tabs{grid-template-columns:1.37fr 1fr 1fr}#tabs button{padding:0 2px;gap:5px;font-size:14px}.face{margin:-18px -19px 16px;height:161px}.plastic{max-width:185px}.quick{gap:10px}#filters{width:100%;overflow:auto;margin:0;gap:2px;flex-wrap:wrap}#filters button{font-size:14px;padding:5px 9px;flex-shrink:0}.intro p{max-width:62%}.credit h3{font-size:21px}.dhead{font-size:14px}.hero .art{top:12px}.post p{font-size:15px}.meta span:last-child{font-size:12px}.book{padding:7px}.credit p{margin-bottom:12px}}
+@media(max-width:380px){#tabs button{font-size:13px;gap:4px}#tabs button:nth-child(4) svg{display:none}#filters button{font-size:13px;padding:5px 7px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.face:has(img){overflow:hidden}.face:not(:has(img)){height:0;margin:0;background:none}.face:not(:has(img)) .book{right:-7px;top:-8px;box-shadow:none}.credit .label{padding-right:32px}.face{grid-template-columns:1fr;grid-template-rows:100%}.bank-art{width:min(67%,232px);height:auto;display:block;border-radius:5% / 8%;box-shadow:0 8px 15px #1629432e}.article .bank-art{width:min(85%,330px);margin:12px auto 26px;border-radius:5% / 8%}.c1{background:#113d68}.disc{background:#e06b17}@media(max-width:990px){.face .bank-art{max-width:214px}}@media(max-width:720px){.face .bank-art{max-width:194px}}.bank-art[alt="信银 GBA"]{max-width:224px}
+/* Ray — field guide */
+body{--b:#805f2b;--m:#65655f;--line:#e4e3dd;background:#f8f8f5;color:#20221f;-webkit-font-smoothing:antialiased}
+.wrap{width:min(1200px,90%)}header,.hero{background:#121714;color:#faf9f3}header{border-color:#ffffff18}header .wrap{height:68px}.brand svg{display:none}.brand b{font:italic bold 34px Georgia,serif;letter-spacing:-2px;color:#edd5a4}.brand em{font-size:16px;letter-spacing:.07em;border-color:#ffffff40;font-weight:500}.brand:hover{color:white}header button{font-weight:450;color:#c3c8c2}header button:hover,header nav .active,header .right .active{color:#efcf95}.xlink{background:transparent;border:1px solid #ffffff42;font-weight:500;padding:7px 16px}.xlink:hover{background:#ffffff18}
+.hero{position:relative;background:radial-gradient(ellipse at 78% 110%,#2e3429,transparent 64%),#121714}.hero .wrap{position:static;min-height:0}.hero .art{right:0;top:0;width:57%;height:100%;opacity:.81}.intro{padding:44px 0 39px;width:min(52%,590px)}.edition{display:flex;align-items:center;gap:13px;font:600 12px Arial;letter-spacing:.23em;color:#ddc291}.edition:before{content:'';width:32px;height:1px;background:currentColor}.intro h1{font:600 clamp(42px,4.1vw,62px)/1.25 'Songti SC','STSong','Noto Serif CJK SC',serif;letter-spacing:.055em;margin:13px 0 25px}.search{border:1px solid #ffffff40;color:#deded5;background:#ffffff0e;backdrop-filter:blur(14px);box-shadow:none;border-radius:9px;height:56px}.search input{color:white}.search input::placeholder{color:#b7bcb6}.search:focus-within{border-color:#ccb485;box-shadow:0 0 0 3px #dbc48f18}.blue{color:#24241f;background:#e9cea0;border-radius:5px}.blue:hover{color:#171a16;background:#f8dfb3}.quick{color:#a4aaa2;font-size:13px;gap:15px}.quick button{color:#e3e4dc}.quick button:hover{color:#edcd97}
+.bar{background:#fff;position:sticky;top:0;z-index:4}.tabs button{height:64px;color:#555954;font-weight:500;font-size:16px}.tabs .active:after{height:2px}.tabs button.active{font-weight:650}.tabs svg{stroke-width:1.55}
+main{padding-top:34px}.top{margin-bottom:22px}.top h2{font-size:25px;font-weight:650}.count{padding:1px 9px;background:#ecece6;color:#61645e;border-radius:5px}#filters button{color:#60635c;border-radius:30px;padding:6px 16px}#filters button:hover{background:#eeeae0;color:#56401c}#filters .active{background:#202922;color:white;font-weight:500}
+.grid{gap:22px}.post{border-radius:13px;box-shadow:0 2px 4px #24201a03}.post:hover{border-color:#c7b99c;box-shadow:0 12px 28px #352e200c}.credit{padding:0 18px 16px;overflow:hidden}.credit .face{margin:0 -18px 17px;border-radius:0;background:linear-gradient(140deg,#f3f3f0,#e7e8e4);height:auto;aspect-ratio:1.5;display:flex;align-items:center;justify-content:center}.face .bank-art{width:69%;box-shadow:0 10px 13px -6px #1a171545,0 2px 3px #16171314;transition:transform .28s}.credit:hover .bank-art{transform:translateY(-3px)}.face .book{top:6px;right:5px;border-radius:50%;background:transparent;box-shadow:none;color:#5c625a}.book:hover,.face .book:hover{background:#ffffffcf}.book[aria-pressed=true] svg{fill:#dfc798}.credit .label,.cat,.byline,.meta,.dhead,footer,.select{color:#65695f}.credit .label{font-size:13px;padding:0}.credit h3{font-size:19px;letter-spacing:-.025em;text-wrap:wrap;margin:6px 0 8px}.credit p{font-size:14px;color:#62665e}.meta{border-color:var(--line);padding-top:12px}.meta .type{color:#746240}.meta .real{color:#22634b}.meta span:last-child{font-size:13px}
+dialog{border-radius:15px}dialog::backdrop{background:#0a100db0}.article p{color:#3d433d}.article h2{font-family:'Songti SC',serif}.article .answer,.article .related a.active,.links a,.links button,.result{background:#f4f1e9;color:#594721}.article .answer{border-left:3px solid #b79455;border-radius:2px}.article .rec{color:#76541c}.links a:hover{background:#eae3d2}.dhead{border-color:var(--line)}:focus-visible{outline-color:#c09a58}
+@media(min-width:1100px){.grid:has(.credit){grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
+@media(max-width:995px){.quick button:last-child{display:none}.intro{width:60%}.hero .art{width:51%}.quick{gap:11px}}
+@media(max-width:720px){header .wrap{height:60px}.brand b{font-size:30px}.intro{width:100%;padding:28px 0 22px}.intro h1{font-size:34px;margin:11px 0 21px}.hero .art{width:55%;height:130px;opacity:.48}.edition{font-size:10px}.search{height:49px;background:#222922}.quick{gap:10px;font-size:12px}.quick button:nth-last-child(2){display:none}.tabs button{height:37px}.tabs button.active{background:#eeeae0}.top h2{font-size:22px}.top{margin-bottom:16px}main{padding-top:21px}#filters button{padding:5px 11px}.grid{gap:15px}.grid:has(.credit){grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.credit{padding:0 11px 12px}.credit .face{margin:0 -11px 12px;aspect-ratio:1.33}.credit .face .bank-art{width:76%;margin-top:10px}.credit .label{font-size:12px}.credit h3{font-size:16px;overflow-wrap:anywhere}.credit p{display:none}.credit .meta{padding:7px 0 0}.credit .meta span:last-child{display:none}.credit .type{font-size:12px}.face .book{top:0;right:0;padding:5px;background:white;border-radius:0 0 0 8px}.face .book svg{width:15px;height:15px}.bar{position:static}}
+@media(prefers-reduced-motion:reduce){.credit:hover .bank-art{transform:none}}
+.refine{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 22px;color:#565953;font-size:14px}.refine select,.term,.refine input[type=date]{border:1px solid #dedfd8;background:white;border-radius:8px;height:41px;padding:0 12px;min-width:0}.term{display:flex;align-items:center;gap:8px;flex:1;min-width:210px}.term input{font:inherit;border:0;outline:0;min-width:0;flex:1;background:none}.term:focus-within{border-color:#997845}.refine select{appearance:auto;cursor:pointer}.refine button{padding:6px;color:var(--b)}#bounds:not([hidden]){width:100%;display:flex;gap:12px;flex-wrap:wrap}.refine input[type=date]{font:inherit;padding:0 5px}.meta time{font-size:12px;font-variant-numeric:tabular-nums;color:#65695f}.meta{flex-wrap:wrap}.meta time{margin-left:auto}.credit .meta .type{margin:0}.credit .meta{justify-content:space-between}@media(max-width:720px){.refine{gap:7px;margin-bottom:14px}.term{flex-basis:100%}.term input{font-size:16px}.refine select{flex:1;width:0;padding:0 4px;font-size:13px}.refine button{padding:0;font-size:13px}.credit .meta time{width:100%}#bounds:not([hidden]){gap:5px}.refine input[type=date]{max-width:35vw}}.mark:has(img){background:white;place-content:stretch;box-shadow:0 0 0 1px #0001}.mark img{width:100%;height:100%;display:block}.meta .nodate{font-size:12px;color:#737570}.badges{display:flex;gap:5px;flex-wrap:wrap;margin:2px 0 14px}.badges span{font-size:13px;font-weight:500;padding:3px 8px;border-radius:5px;background:#efefea;color:#505449;line-height:1.5}.badges [data-tag="现金返现"]{color:#22614c;background:#e4f2ea}.badges [data-tag="酒店积分"]{color:#805516;background:#f8edd5}.article .badges{justify-content:center;margin:0 0 21px}.credit .badges{margin-bottom:10px}@media(max-width:720px){.badges span{padding:3px 5px;font-size:12px}.badges{gap:4px}}.offer-note{font-size:13px;color:#67675f;margin:-6px 0 16px;line-height:1.65}.offer{padding:14px 16px;background:#f5f3eb;border-radius:9px;margin:0 0 16px}.offer small{margin-top:5px}.credit p{display:block;line-height:1.6;color:#40453f;text-wrap:pretty}@media(max-width:720px){.credit p{font-size:13px;margin-bottom:10px}}
+.article .longread{display:block;overflow:hidden;margin:20px 0 26px;border-radius:14px;border:1px solid #dfdfd7;background:#fff;box-shadow:0 4px 16px #24261e09}
+.article .longread:hover{border-color:#b79862;box-shadow:0 6px 18px #35291914}
+.article .longread img{width:100%;height:auto;display:block;margin:0;border-radius:0}
+.longread strong{display:block;font-size:18px;line-height:1.5;margin:16px 19px 10px;text-wrap:pretty}
+.longread span{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:0 19px 16px}
+.longread b{font-size:14px;color:#66695e;font-weight:450}.longread em{font-style:normal;font-weight:550;font-size:14px;color:#f7deb1;background:#161d18;border-radius:7px;padding:7px 14px}
+@media(max-width:600px){.longread strong{font-size:16px;margin:12px}.longread span{margin:0 12px 12px}.longread em{padding:6px 9px}.longread b{font-size:13px}}
 
-    .topbar {
-      height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--line);
-      font-size: .78rem;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-    .wordmark { display: flex; align-items: center; gap: 12px; font-weight: 800; }
-    .wordmark i { width: 10px; height: 10px; border: 2px solid var(--cyan); box-shadow: 0 0 16px var(--glow); transform: rotate(45deg); }
-    .topnav { display: flex; align-items: center; gap: 26px; color: var(--muted); }
-    .topnav a:hover { color: var(--cyan); }
-    .status { display: flex; align-items: center; gap: 9px; color: var(--cyan); }
-    .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
-
-    .hero {
-      min-height: calc(100svh - 72px);
-      padding: 72px 0 64px;
-      display: grid;
-      grid-template-columns: minmax(0, .92fr) minmax(500px, 1.08fr);
-      gap: clamp(32px, 4vw, 56px);
-      align-items: center;
-    }
-    .system-label { color: var(--cyan); font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; }
-    .system-label::before { content: "[ "; color: var(--muted); }
-    .system-label::after { content: " ]"; color: var(--muted); }
-    h1 {
-      margin: 28px 0 0;
-      max-width: 780px;
-      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: clamp(4.7rem, 12vw, 10.8rem);
-      line-height: .78;
-      letter-spacing: -.085em;
-      font-weight: 800;
-    }
-    h1 span { color: transparent; -webkit-text-stroke: 1px rgba(238,244,255,.38); }
-    .role { margin: 34px 0 0; display: flex; flex-wrap: wrap; gap: 9px; }
-    .chip { padding: 7px 11px; border: 1px solid var(--line); background: rgba(7,9,13,.6); color: #a8b5ca; font-size: .75rem; }
-    .chip:first-child { color: var(--cyan); border-color: rgba(116,247,255,.35); }
-    .intro { max-width: 670px; margin: 28px 0 0; color: #abb7ca; font-family: Inter, ui-sans-serif, sans-serif; font-size: clamp(.98rem, 1.6vw, 1.14rem); }
-    .intro strong { display: block; margin-bottom: 9px; color: var(--text); font-size: 1.12em; font-weight: 650; }
-    .intro-link { width: fit-content; margin-top: 12px; display: block; color: #9aa8bd; font-size: .72rem; letter-spacing: .08em; border-bottom: 1px solid rgba(154,168,189,.28); transition: color .2s ease, border-color .2s ease; }
-    .intro-link:hover { color: var(--cyan); border-color: var(--cyan); }
-    .hero-actions { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
-    .primary, .secondary {
-      min-height: 48px;
-      padding: 0 18px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid var(--cyan);
-      font-size: .8rem;
-      font-weight: 800;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
-    }
-    .primary { color: #061013; background: var(--cyan); box-shadow: 0 0 28px rgba(116,247,255,.16); }
-    .secondary { color: var(--text); border-color: var(--line); background: rgba(255,255,255,.025); }
-    .primary:hover, .secondary:hover { transform: translateY(-3px); box-shadow: 0 10px 34px rgba(0,0,0,.34); }
-
-    .identity-card {
-      position: relative;
-      width: 100%;
-      max-width: 650px;
-      justify-self: end;
-      aspect-ratio: 1.58;
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      background: linear-gradient(145deg, rgba(18,25,37,.94), rgba(7,10,16,.88));
-      backdrop-filter: blur(18px);
-      overflow: hidden;
-      box-shadow: 0 28px 90px rgba(0,0,0,.42);
-      isolation: isolate;
-    }
-    .identity-card::before { content: ""; position: absolute; inset: 0; background: url("hero-abstract.png") right center / 72% auto no-repeat; opacity: .18; mix-blend-mode: screen; filter: saturate(.75) hue-rotate(120deg); }
-    .identity-card::after { content: ""; position: absolute; inset: 0; border: 1px solid transparent; border-radius: inherit; background: linear-gradient(135deg, rgba(116,247,255,.68), transparent 34%, transparent 70%, rgba(136,108,255,.46)) border-box; -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; pointer-events: none; }
-    .card-ui { position: relative; z-index: 2; height: 100%; padding: 28px; display: grid; grid-template-rows: auto 1fr auto; gap: 20px; }
-    .card-head, .card-foot { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: .66rem; letter-spacing: .11em; text-transform: uppercase; }
-    .id-status { display: inline-flex; align-items: center; gap: 7px; color: var(--cyan); }
-    .id-status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
-    .identity-main { min-width: 0; display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 26px; align-items: center; }
-    .avatar-wrap { width: 122px; height: 122px; position: relative; display: grid; place-items: center; }
-    .avatar-wrap::before, .avatar-wrap::after { content: ""; position: absolute; border-radius: 50%; border: 1px solid rgba(116,247,255,.42); }
-    .avatar-wrap::before { inset: -8px; animation: spin 12s linear infinite; border-top-color: transparent; border-bottom-color: var(--violet); }
-    .avatar-wrap::after { inset: -15px; border-color: rgba(136,108,255,.22); border-left-color: transparent; }
-    .avatar { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 3px solid rgba(238,244,255,.78); box-shadow: 0 0 55px rgba(116,247,255,.23); }
-    .identity-copy { min-width: 0; }
-    .identity-type { color: var(--cyan); font-size: .65rem; letter-spacing: .14em; text-transform: uppercase; }
-    .handle { margin-top: 4px; font-family: Inter, ui-sans-serif, sans-serif; font-size: clamp(1.8rem, 3.2vw, 2.65rem); line-height: 1; font-weight: 800; letter-spacing: -.045em; }
-    .handle small { display: block; margin-top: 7px; color: #a6b3c7; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; font-size: .67rem; letter-spacing: .08em; text-transform: uppercase; }
-    .access-grid { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
-    .access-node { min-width: 0; padding: 11px 8px 10px; border: 1px solid rgba(137,164,205,.18); background: rgba(5,9,14,.52); transition: transform .2s ease, border-color .2s ease, background .2s ease; }
-    .access-node:hover { transform: translateY(-2px); border-color: rgba(116,247,255,.46); background: rgba(116,247,255,.06); }
-    .access-node b { display: block; color: var(--cyan); font-size: .69rem; letter-spacing: .09em; }
-    .access-node span { display: block; margin-top: 3px; overflow: hidden; color: #8f9db2; font-size: .57rem; line-height: 1.25; white-space: nowrap; text-overflow: ellipsis; }
-    .card-foot a { color: #aebacf; transition: color .2s ease; }
-    .card-foot a:hover { color: var(--cyan); }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    .ticker { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; background: rgba(10,14,21,.74); }
-    .ticker-track { width: max-content; display: flex; gap: 34px; padding: 14px 0; color: #99a6bb; font-size: .76rem; letter-spacing: .13em; text-transform: uppercase; animation: ticker 28s linear infinite; }
-    .ticker-track b { color: var(--cyan); }
-    @keyframes ticker { to { transform: translateX(-50%); } }
-
-    section { padding: 108px 0; border-bottom: 1px solid var(--line); }
-    .section-head { display: grid; grid-template-columns: .7fr 2fr; gap: 34px; margin-bottom: 52px; }
-    .section-index { color: var(--cyan); font-size: .75rem; letter-spacing: .15em; }
-    h2 { margin: 0; max-width: 820px; font-family: Inter, ui-sans-serif, sans-serif; font-size: clamp(2.5rem, 6.2vw, 5.6rem); line-height: .96; letter-spacing: -.06em; }
-    h2 em { color: var(--cyan); font-style: normal; }
-    .section-copy { max-width: 720px; margin: -24px 0 42px auto; color: #abb7ca; font-family: Inter, ui-sans-serif, sans-serif; font-size: 1rem; }
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-
-    .map-intro { max-width: 760px; margin: -24px 0 42px auto; color: #abb7ca; font-family: Inter, ui-sans-serif, sans-serif; font-size: 1rem; }
-    .map-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .route-panel { position: relative; padding: 28px; border: 1px solid var(--line); background: linear-gradient(145deg, rgba(18,25,37,.9), rgba(8,12,18,.66)); overflow: hidden; }
-    .route-panel::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: linear-gradient(90deg, var(--route-color), transparent 78%); }
-    .route-panel.us { --route-color: var(--cyan); }
-    .route-panel.hk { --route-color: #a995ff; }
-    .route-head { display: flex; align-items: start; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
-    .route-kicker { display: block; margin-bottom: 8px; color: var(--route-color); font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-    .route-head h3 { margin: 0; font-family: Inter, ui-sans-serif, sans-serif; font-size: clamp(1.7rem, 3vw, 2.35rem); line-height: 1.05; letter-spacing: -.04em; }
-    .route-code { flex: 0 0 auto; width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--route-color) 45%, transparent); color: var(--route-color); font-size: .75rem; font-weight: 800; letter-spacing: .08em; }
-    .route-steps { margin: 0; padding: 0; list-style: none; counter-reset: route; }
-    .route-step { counter-increment: route; position: relative; min-height: 104px; margin-left: 20px; padding: 0 0 24px 42px; border-left: 1px solid rgba(137,164,205,.24); }
-    .route-step:last-child { min-height: auto; padding-bottom: 0; border-left-color: transparent; }
-    .route-step::before { content: counter(route, decimal-leading-zero); position: absolute; left: -20px; top: 0; width: 39px; height: 39px; display: grid; place-items: center; border: 1px solid var(--route-color); background: #0b1018; color: var(--route-color); font-size: .68rem; font-weight: 800; box-shadow: 0 0 18px color-mix(in srgb, var(--route-color) 14%, transparent); }
-    .route-step strong { display: block; margin-bottom: 7px; font-family: Inter, ui-sans-serif, sans-serif; font-size: 1.02rem; line-height: 1.3; }
-    .route-step p { margin: 0; color: #9eabba; font-family: Inter, ui-sans-serif, sans-serif; font-size: .9rem; line-height: 1.6; }
-    .route-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
-    .route-tag { padding: 5px 8px; border: 1px solid rgba(137,164,205,.2); background: rgba(255,255,255,.025); color: #c2cada; font-size: .69rem; letter-spacing: .04em; }
-    .route-guides { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
-    .route-guide { display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px; border: 1px solid color-mix(in srgb, var(--route-color) 38%, transparent); background: color-mix(in srgb, var(--route-color) 7%, transparent); color: var(--route-color); font-size: .7rem; font-weight: 700; text-decoration: none; letter-spacing: .03em; transition: border-color .2s ease, background .2s ease, transform .2s ease; }
-    .route-guide:hover { border-color: var(--route-color); background: color-mix(in srgb, var(--route-color) 13%, transparent); transform: translateY(-1px); }
-    .route-guide:focus-visible { outline: 2px solid var(--route-color); outline-offset: 3px; }
-    .route-note { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); color: #758196; font-size: .76rem; }
-    .graph-teaser { min-height: 360px; position: relative; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid rgba(116,247,255,.24); background: radial-gradient(circle at 62% 44%, rgba(116,247,255,.09), transparent 34%), #0b111a; overflow: hidden; }
-    .graph-nodes { position: absolute; inset: 0; opacity: .9; pointer-events: none; }
-    .graph-node { position: absolute; padding: 6px 9px; border: 1px solid var(--node); background: #111a27; color: #dfe8f5; font-size: .65rem; box-shadow: 0 0 18px color-mix(in srgb, var(--node) 15%, transparent); }
-    .graph-node::before { content: ""; position: absolute; width: var(--line-w, 74px); height: 1px; right: 100%; top: 50%; background: linear-gradient(90deg, transparent, var(--node)); transform: rotate(var(--line-r, 0deg)); transform-origin: right center; }
-    .graph-node.n1 { --node:#7dd3fc; left:8%; top:42%; }
-    .graph-node.n2 { --node:#86efac; --line-w:58px; left:36%; top:22%; }
-    .graph-node.n3 { --node:#fcd34d; --line-w:62px; --line-r:22deg; left:58%; top:45%; }
-    .graph-node.n4 { --node:#93c5fd; --line-w:70px; --line-r:-18deg; right:9%; top:24%; }
-    .graph-node.n5 { --node:#f9a8d4; --line-w:70px; --line-r:24deg; right:8%; bottom:21%; }
-    .graph-copy { position: relative; z-index: 2; max-width: 31ch; margin-top: auto; padding-top: 170px; }
-    .graph-copy p { margin: 0 0 18px; color: #aab6c8; font-family: Inter, ui-sans-serif, sans-serif; font-size: .91rem; }
-    .graph-launch { min-height: 48px; padding: 0 15px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--cyan); background: var(--cyan); color: #061013; font-size: .76rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; transition: transform .2s ease, box-shadow .2s ease; }
-    .graph-launch:hover { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(116,247,255,.15); }
-
-    .writing-head { margin: 0 0 15px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
-    .writing-head strong { color: #aeb9ca; font-size: .72rem; letter-spacing: .11em; text-transform: uppercase; }
-    .writing-head a { color: var(--cyan); font-size: .72rem; letter-spacing: .07em; }
-    .writing-head span { color: #748197; font-size: .68rem; letter-spacing: .06em; }
-    .popular-head { margin-top: 48px; }
-    .post-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    .post-card { min-height: 214px; position: relative; display: grid; grid-template-columns: 150px minmax(0, 1fr) 112px; align-items: stretch; border: 1px solid var(--line); background: linear-gradient(110deg, rgba(18,26,39,.92), rgba(9,14,22,.72)); overflow: hidden; transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
-    .post-card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 2px; background: linear-gradient(180deg, var(--cyan), var(--violet)); opacity: .72; }
-    .post-card::after { content: ""; position: absolute; width: 240px; height: 240px; right: 8%; top: 50%; border: 1px solid rgba(116,247,255,.07); border-radius: 50%; transform: translateY(-50%); box-shadow: 0 0 0 34px rgba(116,247,255,.022), 0 0 0 68px rgba(116,247,255,.012); pointer-events: none; }
-    .post-card:hover { transform: translateY(-3px); border-color: rgba(116,247,255,.48); box-shadow: 0 22px 62px rgba(0,0,0,.34), 0 0 28px rgba(116,247,255,.055); }
-    .article-index { position: relative; z-index: 1; padding: 26px 22px; display: flex; flex-direction: column; justify-content: space-between; border-right: 1px solid var(--line); color: var(--cyan); }
-    .article-index small { font-size: .62rem; letter-spacing: .13em; text-transform: uppercase; }
-    .article-index b { font-family: Inter, ui-sans-serif, sans-serif; font-size: 3.7rem; font-weight: 300; line-height: 1; letter-spacing: -.08em; }
-    .article-copy { position: relative; z-index: 1; padding: 28px 34px; display: flex; flex-direction: column; justify-content: center; }
-    .post-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--cyan); font-size: .65rem; letter-spacing: .09em; text-transform: uppercase; }
-    .post-meta span:last-child { color: #7f8da2; }
-    .post-card h3 { max-width: 31ch; margin: 22px 0 0; font-family: Inter, ui-sans-serif, sans-serif; font-size: clamp(1.32rem, 2.4vw, 2rem); line-height: 1.24; letter-spacing: -.035em; }
-    .post-open { position: relative; z-index: 1; padding: 26px 18px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; border-left: 1px solid var(--line); color: #b9c4d4; font-size: .63rem; letter-spacing: .09em; text-transform: uppercase; text-align: center; }
-    .post-open b { color: var(--cyan); font-family: Inter, ui-sans-serif, sans-serif; font-size: 1.5rem; font-weight: 400; transition: transform .22s ease; }
-    .post-card:hover .post-open b { transform: translate(3px, -3px); }
-    .post-card[hidden], .tweet-card[hidden] { display: none !important; }
-    .pager-controls { margin-top: 14px; display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
-    .pager-button { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--line); background: rgba(13,18,27,.72); color: var(--cyan); font: inherit; font-size: 1rem; cursor: pointer; transition: border-color .2s ease, background .2s ease, color .2s ease; }
-    .pager-button:hover:not(:disabled) { border-color: var(--cyan); background: rgba(116,247,255,.07); }
-    .pager-button:disabled { color: #566174; cursor: not-allowed; opacity: .55; }
-    .pager-status { min-width: 68px; color: #8996aa; font-size: .7rem; letter-spacing: .12em; text-align: center; }
-    .tweet-list { display: grid; grid-template-columns: 1fr; gap: 12px; }
-    .tweet-card { position: relative; padding: 22px 24px; display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 15px; border: 1px solid var(--line); background: #0b1018; color: var(--text); transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
-    .tweet-card:hover { transform: translateY(-2px); border-color: rgba(29,155,240,.5); box-shadow: 0 18px 48px rgba(0,0,0,.28); }
-    .tweet-avatar { width: 50px; height: 50px; border-radius: 50%; overflow: hidden; border: 1px solid rgba(255,255,255,.12); background: #16202f; }
-    .tweet-avatar img { width: 100%; height: 100%; display: block; object-fit: cover; }
-    .tweet-body { min-width: 0; }
-    .tweet-author { display: flex; align-items: center; gap: 7px; font-family: Inter, ui-sans-serif, sans-serif; }
-    .tweet-author strong { font-size: .98rem; }
-    .tweet-author span { color: #768499; font-size: .8rem; }
-    .tweet-author .x-mark { margin-left: auto; color: #f1f5f9; font-size: 1.1rem; }
-    .tweet-text { margin: 12px 0 19px; color: #e3e9f2; font-family: Inter, ui-sans-serif, sans-serif; font-size: 1rem; line-height: 1.62; white-space: pre-line; }
-    .tweet-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 13px 24px; color: #748398; font-size: .74rem; }
-    .tweet-stats span { display: inline-flex; align-items: center; gap: 6px; }
-    .tweet-stats .tweet-link { margin-left: auto; color: #58b9f5; font-weight: 700; letter-spacing: .04em; }
-
-    .refer-toolbar { margin-bottom: 14px; display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; }
-    .search-wrap { position: relative; }
-    .search-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--cyan); pointer-events: none; }
-    .search-input { width: 100%; min-height: 54px; padding: 0 50px; border: 1px solid rgba(116,247,255,.22); border-radius: 0; background: #090f17; color: var(--text); font: inherit; outline: none; transition: border-color .2s ease, box-shadow .2s ease; }
-    .search-input::placeholder { color: #6f7b8d; }
-    .search-input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(116,247,255,.08), 0 0 24px rgba(116,247,255,.06); }
-    .result-count { min-width: 142px; padding: 15px 18px; border: 1px solid var(--line); color: var(--muted); font-size: .76rem; text-align: center; letter-spacing: .06em; text-transform: uppercase; }
-    .result-count b { color: var(--cyan); font-size: 1rem; }
-    .category-filters { margin-bottom: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .filter-label { margin-right: 4px; color: var(--muted); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
-    .filter-button { min-height: 36px; padding: 7px 13px; border: 1px solid var(--line); background: rgba(255,255,255,.025); color: #aab5c8; font: inherit; font-size: .75rem; cursor: pointer; transition: color .2s ease, border-color .2s ease, background .2s ease; }
-    .filter-button:hover { color: var(--text); border-color: rgba(116,247,255,.42); }
-    .filter-button[aria-pressed="true"] { color: #061013; border-color: var(--cyan); background: var(--cyan); box-shadow: 0 0 20px rgba(116,247,255,.12); }
-    .filter-button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
-
-    .masonry { display: grid; grid-template-columns: repeat(var(--masonry-columns, 3), minmax(0, 1fr)); gap: 16px; align-items: start; }
-    .masonry-column { min-width: 0; display: flex; flex-direction: column; gap: 16px; }
-    .refer-card {
-      display: block;
-      width: 100%;
-      margin: 0;
-      border: 1px solid var(--line);
-      background: var(--panel);
-      vertical-align: top;
-      overflow: hidden;
-      box-shadow: 0 18px 60px rgba(0,0,0,.2);
-      transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease;
-    }
-    .refer-card[hidden] { display: none !important; }
-    .refer-card:hover, .refer-card.is-open { border-color: rgba(116,247,255,.48); box-shadow: 0 24px 74px rgba(0,0,0,.42), 0 0 28px rgba(116,247,255,.06); }
-    .refer-card:not(.is-open):hover { transform: translateY(-5px); }
-    .refer-card.pending { border-style: dashed; }
-    .card-toggle { width: 100%; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; }
-    .logo-box { min-height: 158px; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 28px; background: var(--brand-bg); color: var(--brand-ink); }
-    .logo-box::after { content: ""; position: absolute; right: -70px; top: -78px; width: 165px; height: 165px; border: 1px solid var(--orbit, rgba(255,255,255,.18)); border-radius: 50%; box-shadow: 0 0 0 26px rgba(255,255,255,.035), 0 0 0 52px rgba(255,255,255,.02); }
-    .brand-logo { position: relative; z-index: 2; display: block; width: 70px; height: 70px; object-fit: contain; }
-    .logo-box.wordmark .brand-logo { width: min(235px, 88%); height: auto; max-height: 76px; }
-    .logo-fallback { position: relative; z-index: 2; color: inherit; font-family: Inter, ui-sans-serif, sans-serif; font-size: clamp(1.5rem, 3vw, 2.3rem); font-weight: 800; letter-spacing: -.04em; text-align: center; }
-    .logo-box.wordmark .logo-fallback { display: none; }
-    .card-preview { display: block; padding: 22px; }
-    .meta { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 13px; color: var(--muted); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
-    .state { display: inline-flex; align-items: center; gap: 7px; color: var(--cyan); }
-    .state::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
-    .pending .state { color: #a5afbe; }
-    .pending .state::before { background: #778297; box-shadow: none; }
-    .card-title-row { display: flex; align-items: start; justify-content: space-between; gap: 14px; }
-    .card-title-row h3 { margin: 0; font-family: Inter, ui-sans-serif, sans-serif; font-size: 1.46rem; line-height: 1.15; letter-spacing: -.035em; }
-    .expand-mark { flex: 0 0 auto; width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid var(--line); color: var(--cyan); font-size: 1rem; transition: transform .22s ease, background .22s ease; }
-    .is-open .expand-mark { transform: rotate(45deg); background: rgba(116,247,255,.08); }
-    .summary { display: block; margin: 12px 0 0; color: #aab5c8; font-family: Inter, ui-sans-serif, sans-serif; font-size: .92rem; }
-    .tap-hint { margin-top: 17px; padding-top: 13px; display: flex; justify-content: space-between; border-top: 1px solid var(--line); color: var(--cyan); font-size: .73rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
-
-    .card-details { display: none; border-top: 1px solid var(--line); }
-    .is-open .card-details { display: block; }
-    .details-inner { padding: 22px; }
-    .detail-grid { display: grid; gap: 16px; }
-    .detail { padding-left: 13px; border-left: 2px solid rgba(137,164,205,.25); }
-    .detail.reward { border-left-color: var(--cyan); }
-    .detail.conditions { border-left-color: var(--violet); }
-    .detail-label { display: block; margin-bottom: 5px; color: var(--muted); font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-    .reward .detail-label { color: var(--cyan); }
-    .conditions .detail-label { color: #b5a8ff; }
-    .detail p { margin: 0; color: #b7c1d2; font-family: Inter, ui-sans-serif, sans-serif; font-size: .91rem; }
-    .card-actions { margin-top: 22px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-    .action-button { min-height: 50px; padding: 8px 12px; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid var(--cyan); font-size: .78rem; font-weight: 800; line-height: 1.25; letter-spacing: .06em; text-transform: uppercase; transition: transform .2s ease, box-shadow .2s ease; }
-    .action-button small { font-size: .61rem; font-weight: 600; letter-spacing: .07em; opacity: .7; }
-    .primary-action { color: #061013; background: var(--cyan); }
-    .guide-action { color: var(--text); border-color: var(--line); background: rgba(255,255,255,.025); }
-    .action-button:hover { transform: translateY(-2px); box-shadow: 0 9px 28px rgba(0,0,0,.34); }
-    .action-disabled { grid-column: 1 / -1; min-height: 50px; display: grid; place-items: center; border: 1px dashed var(--line); color: var(--muted); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; }
-    .empty-state { margin-top: 16px; padding: 42px 24px; border: 1px dashed rgba(116,247,255,.3); background: rgba(13,18,27,.62); color: var(--muted); text-align: center; }
-    .empty-state strong { display: block; margin-bottom: 6px; color: var(--text); font-family: Inter, ui-sans-serif, sans-serif; font-size: 1.05rem; }
-    .disclosure { margin-top: 34px; padding: 20px 22px; display: flex; gap: 18px; border: 1px solid var(--line); background: rgba(13,18,27,.65); color: #aab5c8; font-family: Inter, ui-sans-serif, sans-serif; font-size: .9rem; }
-    .disclosure b { color: var(--cyan); white-space: nowrap; }
-
-    .link-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .link-card { min-height: 290px; position: relative; padding: 24px; border: 1px solid var(--line); background: linear-gradient(145deg, rgba(18,25,37,.86), rgba(8,12,18,.62)); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
-    .link-card::before { content: ""; position: absolute; left: 0; top: 0; width: 0; height: 2px; background: linear-gradient(90deg, var(--cyan), var(--violet)); transition: width .3s ease; }
-    .link-card:hover { transform: translateY(-7px); border-color: rgba(116,247,255,.4); box-shadow: 0 18px 60px rgba(0,0,0,.35); }
-    .link-card:hover::before { width: 100%; }
-    .link-meta { display: flex; justify-content: space-between; color: var(--muted); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; }
-    .link-card strong { max-width: 12ch; font-family: Inter, ui-sans-serif, sans-serif; font-size: clamp(1.55rem, 3vw, 2.2rem); line-height: 1.08; letter-spacing: -.035em; }
-    .link-card p { margin: 13px 0 0; color: var(--muted); font-size: .82rem; }
-    .launch { display: flex; justify-content: space-between; align-items: center; color: var(--cyan); font-size: .76rem; letter-spacing: .09em; text-transform: uppercase; }
-    .launch i { width: 26px; height: 1px; background: currentColor; box-shadow: 0 0 10px currentColor; }
-
-    .social-console { display: grid; grid-template-columns: 1.15fr .85fr; gap: 14px; }
-    .x-panel, .signal-panel { min-height: 330px; padding: 32px; border: 1px solid var(--line); background: var(--panel); }
-    .x-panel { display: flex; flex-direction: column; justify-content: space-between; }
-    .x-name { font-family: Inter, ui-sans-serif, sans-serif; font-size: clamp(3.6rem, 8vw, 7.4rem); font-weight: 800; letter-spacing: -.08em; line-height: .85; }
-    .x-name span { color: var(--cyan); }
-    .x-bottom { display: flex; justify-content: space-between; align-items: end; gap: 28px; }
-    .x-bottom p { margin: 0; max-width: 42ch; color: var(--muted); }
-    .signal-panel { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
-    .signal-panel::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 49%, rgba(116,247,255,.07) 50%, transparent 51%); background-size: 18px 100%; }
-    .signal-ring { width: 150px; height: 150px; margin: auto; border: 1px solid var(--cyan); border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 35px rgba(116,247,255,.08), 0 0 35px rgba(116,247,255,.08); }
-    .signal-ring::before { content: "@"; font-family: Inter, sans-serif; font-size: 4.8rem; font-weight: 200; color: var(--cyan); text-shadow: 0 0 22px var(--glow); }
-    .signal-panel small { position: relative; z-index: 1; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
-
-    footer { padding: 34px 0 44px; display: flex; justify-content: space-between; gap: 24px; color: var(--muted); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
-    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
-    .reveal.visible { opacity: 1; transform: none; }
-
-    @media (max-width: 860px) {
-      .shell { width: min(100% - 28px, 690px); }
-      .topbar { height: 64px; }
-      .topnav { gap: 18px; }
-      .hero { min-height: auto; grid-template-columns: 1fr; padding: 62px 0 74px; }
-      h1 { font-size: clamp(4.8rem, 26vw, 8rem); }
-      .identity-card { width: min(100%, 620px); justify-self: center; }
-      .section-head { grid-template-columns: 1fr; gap: 12px; margin-bottom: 38px; }
-      .section-copy { margin: -16px 0 34px; }
-      .map-intro { margin: -16px 0 34px; }
-      .map-grid { grid-template-columns: 1fr; }
-      .post-card { grid-template-columns: 112px minmax(0, 1fr) 94px; }
-      .article-index, .article-copy { padding: 24px; }
-      section { padding: 78px 0; }
-      .link-grid, .social-console { grid-template-columns: 1fr; }
-      .masonry, .masonry-column { gap: 12px; }
-      .link-card { min-height: 230px; }
-      .x-panel, .signal-panel { min-height: 290px; }
-    }
-    @media (max-width: 540px) {
-      .topnav { gap: 14px; font-size: .72rem; }
-      .topnav a:first-child { display: none; }
-      .topnav .status { display: none; }
-      .hero-actions { flex-direction: column; }
-      .primary, .secondary { width: 100%; }
-      .identity-card { aspect-ratio: auto; min-height: 390px; border-radius: 18px; }
-      .card-ui { padding: 22px; gap: 20px; }
-      .identity-main { grid-template-columns: 96px minmax(0, 1fr); gap: 18px; }
-      .avatar-wrap { width: 88px; height: 88px; }
-      .access-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .access-node:nth-child(4), .access-node:nth-child(5) { grid-column: span 1; }
-      .refer-toolbar { grid-template-columns: 1fr; }
-      .writing-head { align-items: flex-start; flex-direction: column; }
-      .post-card { min-height: 0; grid-template-columns: 74px minmax(0, 1fr); }
-      .article-index { padding: 20px 14px; }
-      .article-index b { font-size: 2.35rem; }
-      .article-copy { padding: 24px 18px; }
-      .post-card h3 { margin-top: 16px; font-size: 1.18rem; }
-      .post-open { grid-column: 1 / -1; min-height: 52px; padding: 0 18px; flex-direction: row; border-left: 0; border-top: 1px solid var(--line); text-align: left; }
-      .tweet-card { padding: 18px; grid-template-columns: 42px minmax(0, 1fr); gap: 12px; }
-      .tweet-avatar { width: 42px; height: 42px; }
-      .tweet-text { font-size: .91rem; }
-      .tweet-stats { gap: 11px 16px; }
-      .tweet-stats .tweet-link { width: 100%; margin-left: 0; padding-top: 4px; }
-      .result-count { text-align: left; }
-      .card-actions { grid-template-columns: 1fr; }
-      .disclosure { flex-direction: column; gap: 7px; }
-      .x-bottom { flex-direction: column; align-items: stretch; }
-      footer { flex-direction: column; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
-      .reveal { opacity: 1; transform: none; }
-    }
-  </style>
+.article .longread.postSource img{max-height:340px;object-fit:contain;background:#f7f7f4}
+</style>
 </head>
 <body>
-  <header class="shell">
-    <nav class="topbar" aria-label="主导航">
-      <a class="wordmark" href="#top"><i aria-hidden="true"></i> Ray.OS</a>
-      <div class="topnav"><a href="#roadmap">Map</a><a href="#writing">文章</a><a href="#refer">推荐</a><a href="#contact">Contact</a><span class="status">Online</span></div>
-    </nav>
-  </header>
+<header><div class="wrap row">
+<a href="#" class="brand" onclick="home()" aria-label="Ray 云居民实验室首页"><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#2059ed"/><path fill="white" d="M7 28 12 8h10c10 0 9 12 1 14l4 6h-7l-5-10h5c4 0 5-5 1-5h-4l-4 15Z"/></svg><b>Ray</b><em>云居民实验室</em></a>
+<nav><button onclick="home()" id="library" class="active">产品目录</button><button onclick="show('tools')">实用工具</button><button onclick="show('about')">关于 Ray</button></nav>
+<div class="right"><button id="favs" aria-label="我的收藏" onclick="favorites()"><i data-i="bookmark"></i><span class="long">我的收藏</span></button>
+<a href="https://x.com/RayAlwaysDay1" class="xlink" target="_blank" rel="noopener" aria-label="在 X 关注 Ray"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.3 8.4L23.3 22h-6.7l-5.3-7L5 22H2l7.8-8.9L1.5 2h6.8l4.8 6.4ZM17.6 20h1.9L7.2 3.9H5.1Z"/></svg><span class="long">关注 Ray</span></a></div>
+</div></header>
+<section class="hero"><div class="wrap">
+<svg class="art" viewBox="0 0 820 350" preserveAspectRatio="none" aria-hidden="true" fill="none"><defs><linearGradient id="silk"><stop stop-color="#eee0bd" stop-opacity="0"/><stop offset=".35" stop-color="#ac8651"/><stop offset=".56" stop-color="#ffedc4"/><stop offset=".74" stop-color="#967544"/><stop offset=".92" stop-color="#edd6a1"/><stop offset="1" stop-color="#9a8054"/></linearGradient></defs><g stroke="url(#silk)" stroke-width=".85"><path d="M0 85 C260 476 372 -310 580 101 S831 190 900 70"/><path d="M0 88 C260 473 372 -301 580 104 S831 182 900 70"/><path d="M0 91 C260 470 372 -292 580 107 S831 174 900 70"/><path d="M0 94 C260 467 372 -283 580 110 S831 166 900 70"/><path d="M0 97 C260 464 372 -274 580 113 S831 158 900 70"/><path d="M0 100 C260 461 372 -265 580 116 S831 150 900 70"/><path d="M0 103 C260 458 372 -256 580 119 S831 142 900 70"/><path d="M0 106 C260 455 372 -247 580 122 S831 134 900 70"/><path d="M0 109 C260 452 372 -238 580 125 S831 126 900 70"/><path d="M0 112 C260 449 372 -229 580 128 S831 118 900 70"/><path d="M0 115 C260 446 372 -220 580 131 S831 110 900 70"/><path d="M0 118 C260 443 372 -211 580 134 S831 102 900 70"/><path d="M0 121 C260 440 372 -202 580 137 S831 94 900 70"/><path d="M0 124 C260 437 372 -193 580 140 S831 86 900 70"/><path d="M0 127 C260 434 372 -184 580 143 S831 78 900 70"/><path d="M0 130 C260 431 372 -175 580 146 S831 70 900 70"/><path d="M0 133 C260 428 372 -166 580 149 S831 62 900 70"/><path d="M0 136 C260 425 372 -157 580 152 S831 54 900 70"/><path d="M0 139 C260 422 372 -148 580 155 S831 46 900 70"/><path d="M0 142 C260 419 372 -139 580 158 S831 38 900 70"/><path d="M0 145 C260 416 372 -130 580 161 S831 30 900 70"/><path d="M0 148 C260 413 372 -121 580 164 S831 22 900 70"/><path d="M0 151 C260 410 372 -112 580 167 S831 14 900 70"/><path d="M0 154 C260 407 372 -103 580 170 S831 6 900 70"/><path d="M0 157 C260 404 372 -94 580 173 S831 -2 900 70"/><path d="M0 160 C260 401 372 -85 580 176 S831 -10 900 70"/><path d="M0 163 C260 398 372 -76 580 179 S831 -18 900 70"/><path d="M0 166 C260 395 372 -67 580 182 S831 -26 900 70"/><path d="M0 169 C260 392 372 -58 580 185 S831 -34 900 70"/><path d="M0 172 C260 389 372 -49 580 188 S831 -42 900 70"/><path d="M0 175 C260 386 372 -40 580 191 S831 -50 900 70"/><path d="M0 178 C260 383 372 -31 580 194 S831 -58 900 70"/><path d="M0 181 C260 380 372 -22 580 197 S831 -66 900 70"/><path d="M0 184 C260 377 372 -13 580 200 S831 -74 900 70"/><path d="M0 187 C260 374 372 -4 580 203 S831 -82 900 70"/><path d="M0 190 C260 371 372 5 580 206 S831 -90 900 70"/><path d="M0 193 C260 368 372 14 580 209 S831 -98 900 70"/><path d="M0 196 C260 365 372 23 580 212 S831 -106 900 70"/><path d="M0 199 C260 362 372 32 580 215 S831 -114 900 70"/><path d="M0 202 C260 359 372 41 580 218 S831 -122 900 70"/><path d="M0 205 C260 356 372 50 580 221 S831 -130 900 70"/><path d="M0 208 C260 353 372 59 580 224 S831 -138 900 70"/><path d="M0 211 C260 350 372 68 580 227 S831 -146 900 70"/><path d="M0 214 C260 347 372 77 580 230 S831 -154 900 70"/><path d="M0 217 C260 344 372 86 580 233 S831 -162 900 70"/><path d="M0 220 C260 341 372 95 580 236 S831 -170 900 70"/><path d="M0 223 C260 338 372 104 580 239 S831 -178 900 70"/><path d="M0 226 C260 335 372 113 580 242 S831 -186 900 70"/><path d="M0 229 C260 332 372 122 580 245 S831 -194 900 70"/><path d="M0 232 C260 329 372 131 580 248 S831 -202 900 70"/><path d="M0 235 C260 326 372 140 580 251 S831 -210 900 70"/><path d="M0 238 C260 323 372 149 580 254 S831 -218 900 70"/><path d="M0 241 C260 320 372 158 580 257 S831 -226 900 70"/><path d="M0 244 C260 317 372 167 580 260 S831 -234 900 70"/><path d="M0 247 C260 314 372 176 580 263 S831 -242 900 70"/><path d="M0 250 C260 311 372 185 580 266 S831 -250 900 70"/><path d="M0 253 C260 308 372 194 580 269 S831 -258 900 70"/><path d="M0 256 C260 305 372 203 580 272 S831 -266 900 70"/><path d="M0 259 C260 302 372 212 580 275 S831 -274 900 70"/><path d="M0 262 C260 299 372 221 580 278 S831 -282 900 70"/><path d="M0 265 C260 296 372 230 580 281 S831 -290 900 70"/><path d="M0 268 C260 293 372 239 580 284 S831 -298 900 70"/><path d="M0 271 C260 290 372 248 580 287 S831 -306 900 70"/><path d="M0 274 C260 287 372 257 580 290 S831 -314 900 70"/><path d="M0 277 C260 284 372 266 580 293 S831 -322 900 70"/><path d="M0 280 C260 281 372 275 580 296 S831 -330 900 70"/><path d="M0 283 C260 278 372 284 580 299 S831 -338 900 70"/><path d="M0 286 C260 275 372 293 580 302 S831 -346 900 70"/><path d="M0 289 C260 272 372 302 580 305 S831 -354 900 70"/><path d="M0 292 C260 269 372 311 580 308 S831 -362 900 70"/><path d="M0 295 C260 266 372 320 580 311 S831 -370 900 70"/><path d="M0 298 C260 263 372 329 580 314 S831 -378 900 70"/><path d="M0 301 C260 260 372 338 580 317 S831 -386 900 70"/><path d="M0 304 C260 257 372 347 580 320 S831 -394 900 70"/></g></svg>
+<div class="intro"><div class="edition">RAY’S FIELD GUIDE</div><h1>跨境金融指南</h1>
+<form class="search" id="search"><i data-i="search"></i><input type="search" aria-label="搜索全部教程" id="q" autocomplete="off" placeholder="搜索卡片、银行或开户问题"><button class="blue">搜索</button></form>
+<div class="quick"><span>常用搜索</span><button>汇丰 Pulse</button><button>小白卡</button><button>嘉信绑卡</button><button>账户解封</button><button>美国地址</button></div></div>
+</div></section>
+<div class="bar"><div class="wrap tabs" id="tabs" aria-label="教程分类"></div></div>
+<main class="wrap" id="results">
+<div class="top"><h2 id="heading">全部教程</h2><span class="count" id="count" aria-live="polite"></span>
+<div id="filters"></div><label class="select"><i data-i="filter"></i><select id="stage" aria-label="按办理阶段筛选"><option>全部阶段</option><option>准备材料</option><option>开户申请</option><option>审核补件</option><option>激活使用</option></select><i data-i="down"></i></label></div>
+<div class="refine" role="group" aria-label="筛选当前目录">
+<label class="term"><i data-i="search"></i><input id="term" type="search" aria-label="当前目录关键词" placeholder="在当前目录中筛选关键词" autocomplete="off"></label>
+<select id="period" aria-label="按更新时间筛选"><option value="">全部 X 日期</option><option value="7">近 7 天</option><option value="30">近 30 天</option><option value="90">近 90 天</option><option value="custom">自定义日期</option></select>
+<select id="sortBy" aria-label="排序"><option value="">默认排序</option><option value="desc">最新发布优先</option><option value="asc">最早发布优先</option></select>
+<button id="clearFilters">重置筛选</button>
+<div id="bounds" hidden><label>从 <input type="date" id="since"></label><label>至 <input type="date" id="until"></label></div>
+</div><div id="notice"></div><div class="grid" id="grid"></div>
+</main>
+<footer><div class="wrap row"><div>Ray · 云居民实验室　<span class="long">个人经验仅供参考，资格、费用和审核结果以各机构为准。</span></div><a href="https://x.com/RayAlwaysDay1" target="_blank" rel="noopener">@RayAlwaysDay1</a></div></footer>
+<dialog id="detail" aria-labelledby="title"></dialog>
+<script>
+const $=id=>document.getElementById(id)
+const paths={bookmark:'M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4Z',search:'M17 10.5a6.8 6.8 0 1 1-13.6 0 6.8 6.8 0 1 1 13.6 0ZM15.4 15.4 21 21',filter:'M3 7h3m5 0h10M3 17h9m5 0h4M6 7a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M12 17a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0',down:'M6 9l6 6 6-6',close:'M6 6l12 12M6 18 18 6',all:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',us:'M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2ZM2 10h20M5 15h4',hk:'M2 9l10-6 10 6ZM5 12v6m5-6v6m4-6v6m5-6v6M2 21h20',sim:'M5 3h9l5 5v13H5ZM9 11h6v6H9zM12 11v6M9 14h6',uk:'M17 7a4.5 4.5 0 0 0-9 0v7q0 4-3 6h14M5 12h10',broker:'M3 3v18h18M7 16l4-5 3 2 7-8',real:'M12 2l8 3v6q0 7-8 11-8-4-8-11V5ZM8 11l3 3 5-6',doc:'M5 3h10l4 4v14H5ZM14 3v5h5M9 12h6m-6 4h6',link:'M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2m3 4a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2'}
+function icon(n,s=20){return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" aria-hidden="true"><path d="'+paths[n]+'"/></svg>'}
+document.querySelectorAll('[data-i]').forEach(i=>i.outerHTML=icon(i.dataset.i,({search:24,down:16,filter:17})[i.dataset.i]))
+const cats={all:'全部教程',us:'美卡',hk:'港卡',sim:'eSIM',uk:'英卡',cn:'内地银行',broker:'美股券商'}
+const X='https://x.com/RayAlwaysDay1/status/'
+const hk='https://www.hsbc.com.hk/zh-cn/ways-to-bank/mobile-apps/banking/account-opening/',cn='https://www.hsbc.com.cn/premier/',uk='https://www.hsbc.co.uk/current-accounts/products/bank-account/',docs='https://www.hsbc.co.uk/help/banking-made-easy/help-us-identify-you/',amex='https://www.americanexpress.com/us/customer-service/faq.card-application-required-information.html',tello='https://tello.com/help_center/esim/how-can-i-activate-my-tello-esim',check='https://tello.com/help_center/esim-install-activate/is-my-phone-esim-compatible',schwab='https://international.schwab.com/open-account-intro'
+const guides=[]
+function guide(id,cat,brand,stage,title,summary,keys,source,answer,steps,links,next){guides.push({id,cat,brand,stage,title,summary,keys,source,answer,steps,links,next})}
+guide('hilton','us','amex','审核补件','Amex 小白卡补件，哪份账单过了？','用 ITIN 和三期信报申请希尔顿小白卡，换了一期账单，第三通电话终于等到批卡。','美国运通 美国信用卡 美国卡 申卡 信用记录 ssn itin 地址证明 小白卡 希尔顿 账单没过 小白卡被拒 被拒 拒卡 hilton honors c1 capital one 账单周期 首卡','Ray 手记','同一家银行的账单，第一期覆盖 22 天，第二期覆盖 31 天。Ray 这次补件用的是第二期。',[
+['申请时有什么材料？','当时有 ITIN、三期信用记录，没有 SSN。提交后页面提示可能需要约 14 天审核。电话语音却说申请被拒，Ray 转人工确认原申请能否继续补件。'],
+['三份月结单，区别在哪？','PNC 第一期从 11 月 9 日到 23 日，只有 15 天。Capital One 第一期从 9 月 11 日到 10 月 2 日，共 22 天。第二期从 10 月 3 日到 11 月 2 日，共 31 天。计算时首尾两天都算。'],
+['如何确认补件完成？','当次客服要求账单覆盖至少 25 天。第三通电话里，Ray 拿到申请编号，按客服指示通过官方渠道上传第二期账单，随后获批。'],
+['你需要单独核对的地方','25 天只适用于这次沟通。先向负责审核的人确认可用文件、账期和提交入口。美国运通公开申请清单列有 SSN，用 ITIN 的个案无法推断其他申请也会获受理。']], [['Amex 申请资料说明',amex]],['amex','ship'])
+guide('hkapp','hk','hsbc','开户申请','汇丰香港开户与到港激活指南','用港澳通行证申请，出发前要留好哪些资料？到港后，在哪里继续操作？','香港银行 汇丰开户 hsbc hk 汇丰港卡 香港卡 香港汇丰 手机开户 预申请 到港 线上 远程 one 卓越 cnid','官方整理','从内地提交后，先看结果通知是否要求赴港激活。如果拿到了参考编号，保存好编号和办理期限。',[
+['选对申请入口','打开汇丰香港 App 的开户入口，按实际所在地和持有证件确认资格。先比较账户月费和豁免条件，再决定申请的账户类型。'],
+['保留结果通知','按照应用指引完成证件拍摄、身份核验和资料填写。保存申请参考编号。如果通知写明需在香港激活，安排在通知期限内前往。'],
+['抵港后继续原申请','在香港打开 App，选择使用参考编号激活账户，按提示确认所在地、上传出入境记录。完成后注册流动理财，并检查账户是否已可用。'],
+['别漏掉借记卡','账户激活与实体卡激活分开处理。收到卡后，再按 App 的卡片管理提示设置密码。原帖中的账户优惠有时间和资格限制。']], [['汇丰香港开户说明',hk],['来港激活指引（PDF）','https://www.hsbc.com.hk/content/dam/hsbc/hk/sc/docs/international/banking-in-hong-kong/video-transcript.pdf'],['Ray 的 X 原帖',X+'2107254450045981092']],['pulse','gba'])
+guide('activate','sim','tello','激活使用','Tello eSIM 开通与激活教程','从 My SIM 找到二维码，分 iPhone 和 Android 两条路径安装，最后检查服务。','美国手机号 美国号码 手机卡 电话卡 激活 扫码 esim开通 esim开户 tello激活 收短信 二维码','官方整理','先确认手机兼容、没有运营商锁，并连上稳定的 Wi-Fi。Tello 的激活二维码只能使用一次。',[
+['找到 My SIM','下单后打开 Tello 账户里的 My SIM。用另一块屏幕显示二维码，按官方说明暂时关闭其他 SIM。请勿把二维码发给他人。'],
+['iPhone 怎么装？','进入「设置」「蜂窝网络」「添加 eSIM」，选择使用二维码，扫描 My SIM 上的码，按系统提示完成添加。'],
+['Android 怎么装？','三星通常在「连接」的 SIM 管理器内选择添加 eSIM。其他机型可在「网络和互联网」的 SIM 设置下找添加或下载 SIM 的选项。'],
+['安装后仍无服务？','重启，确认新线路已启用，再测试所需服务。如显示二维码已使用，先回 My SIM 核实状态。境外漫游和特定平台验证码能否收到，需另行确认。']], [['Tello 激活说明',tello],['兼容性检查',check]],['compatible'])
+guide('link','broker','schwab','激活使用','嘉信理财怎么绑定外部银行？','找到 Link External Bank 入口，分清即时验证、小额打款和正式入金。','嘉信绑卡 嘉信绑定 嘉信入金 嘉信验证 嘉信理财入金 绑定银行卡 外部账户 小额验证 打款 schwab charles moneylink ach 美股券商入金','官方整理','已有嘉信账户，想关联美国金融机构的外部账户，可以从网页版 Transfer & Pay 里的 Link External Bank 开始。',[
+['找到要关联的账户','登录嘉信官网，进入 Transfer & Pay，打开 Link External Bank，选中希望关联的嘉信账户。先确认该账户有此功能，且外部银行符合 MoneyLink 要求。'],
+['按页面提供的方式验证','如系统支持即时验证，按官方页面指示选择银行并授权。若要求 trial deposits，等外部银行流水显示验证款，再回到同一入口按页面提示核对金额。'],
+['验证完成后检查状态','在关联列表核对银行名称、账户尾号和状态。成功关联后，正式转账还要单独发起，核对转账方向、金额和到账时间。']], [['嘉信官方常见问题','https://www.schwab.com/faqs'],['MoneyLink 条款','https://www.schwab.com/legal/schwab-moneylink-terms-and-conditions']],['international','ibkr'])
+guide('cnapp','cn','hsbc','开户申请','汇丰中国能否 0 开，并同步申请海外账户？','先确认零存款开户条件，再预约海外汇丰开户服务。','HSBC CN 汇丰中国 内地汇丰 零开 0开 见证开户 海外开户','官方整理','申请前分别确认开户时的存款要求、后续账户管理费和海外开户资格。',[
+['内地账户','向拟办理的汇丰中国分行确认是否接受零存款开户，以及所选账户的达标要求和服务月费。'],
+['海外申请','预约时说明目标地区，确认能否同步提交申请以及所需的旅行证件、签证和居住资料。海外账户由当地银行独立审批。']], [['汇丰中国卓越理财',cn]],['premier','checking'])
 
-  <main id="top">
-    <div class="shell hero">
-      <div>
-        <div class="system-label">Profile initialized</div>
-        <h1>Ray<span>.01</span></h1>
-        <div class="role"><span class="chip">00 后产品经理</span><span class="chip">云居民</span><span class="chip">真实实操记录</span></div>
-        <p class="intro"><strong>在云端，搭建一套属于自己的全球金融生活。</strong>我是 Ray，00 后产品经理与云居民。这里记录从身份基建到全球支付的真实实操，把复杂路径整理成可以直接行动的经验。</p>
-        <a class="intro-link" href="https://x.com/RayAlwaysDay1/status/2109098959553896902?s=20" target="_blank" rel="noreferrer">阅读完整自我介绍 ↗</a>
-        <div class="hero-actions">
-          <a class="primary" href="https://x.com/RayAlwaysDay1" target="_blank" rel="noreferrer">Follow on X</a>
-          <a class="secondary" href="#refer">查看推荐</a>
-        </div>
-      </div>
-
-      <aside class="identity-card" aria-label="Ray 的云居民数字身份卡">
-        <div class="card-ui">
-          <div class="card-head"><span>Cloud Resident ID</span><span class="id-status">Active</span></div>
-          <div class="identity-main">
-            <div class="avatar-wrap"><img class="avatar" src="avatar.jpg" alt="Ray 的 X 头像"></div>
-            <div class="identity-copy"><span class="identity-type">Digital Infrastructure Builder</span><div class="handle">RAY <small>CN → Global · Product Manager</small></div></div>
-            <div class="access-grid" aria-label="云居民能力入口">
-              <a class="access-node" href="#roadmap"><b>HK</b><span>香港金融</span></a>
-              <a class="access-node" href="credit-map/"><b>US</b><span>美国信用</span></a>
-              <a class="access-node" href="#refer"><b>WEB3</b><span>加密货币</span></a>
-              <a class="access-node" href="#refer"><b>PAY</b><span>跨境支付</span></a>
-              <a class="access-node" href="#refer"><b>eSIM</b><span>全球通讯</span></a>
-            </div>
-          </div>
-          <div class="card-foot"><span>ID / RAY-001</span><a href="https://x.com/RayAlwaysDay1" target="_blank" rel="noreferrer">@RayAlwaysDay1 ↗</a></div>
-        </div>
-      </aside>
-    </div>
-
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track"><span><b>●</b> ITIN CLOUD RESIDENT</span><span>PRODUCT THINKING</span><span>HK & US CARDS</span><span>GLOBAL INFRASTRUCTURE</span><span>TRUE SHARING</span><span><b>●</b> ITIN CLOUD RESIDENT</span><span>PRODUCT THINKING</span><span>HK & US CARDS</span><span>GLOBAL INFRASTRUCTURE</span><span>TRUE SHARING</span></div>
-    </div>
-
-    <section id="writing" class="shell reveal">
-      <div class="section-head"><span class="section-index">01 // WRITING</span><h2>我在写什么，<br><em>直接读原文。</em></h2></div>
-      <p class="section-copy">这里展示我在 X 发布的长文章，以及公开互动较高的实用帖子。页面中的标题、文案和入口均直接来自原帖。</p>
-      <div class="writing-head"><strong>3 篇 X 长文章 / Original articles</strong><a href="https://x.com/RayAlwaysDay1" target="_blank" rel="noreferrer">查看 X 主页 ↗</a></div>
-      <div class="post-grid" id="article-list">
-        <a class="post-card" href="https://x.com/RayAlwaysDay1/status/2105860519420936211?s=20" target="_blank" rel="noreferrer"><span class="article-index"><small>X Article</small><b>01</b></span><span class="article-copy"><span class="post-meta"><span>@RayAlwaysDay1</span><span>汇丰 Pulse</span></span><h3>内地学生申请汇丰Pulse指南｜被拒5—10次后，催了20天终于下卡</h3></span><span class="post-open"><span>阅读原文</span><b>↗</b></span></a>
-        <a class="post-card" hidden href="https://x.com/RayAlwaysDay1/status/2106398937439772987?s=20" target="_blank" rel="noreferrer"><span class="article-index"><small>X Article</small><b>02</b></span><span class="article-copy"><span class="post-meta"><span>@RayAlwaysDay1</span><span>信银 GBA</span></span><h3>内地学生申请信银GBA｜从失败被卡材料，到成功开户刷满奖励的真实经验</h3></span><span class="post-open"><span>阅读原文</span><b>↗</b></span></a>
-        <a class="post-card" hidden href="https://x.com/RayAlwaysDay1/status/2105476872884924483?s=20" target="_blank" rel="noreferrer"><span class="article-index"><small>X Article</small><b>03</b></span><span class="article-copy"><span class="post-meta"><span>@RayAlwaysDay1</span><span>Pirate Ship</span></span><h3>PirateShip海盗船折扣打单 最低26刀转运回国 UPS官方3折 Anytime Mailbox低价转运回国</h3></span><span class="post-open"><span>阅读原文</span><b>↗</b></span></a>
-      </div>
-      <div class="pager-controls" id="article-pager" aria-label="长文章翻页"><button class="pager-button prev" type="button" aria-label="上一篇文章">←</button><span class="pager-status" aria-live="polite">01 / 03</span><button class="pager-button next" type="button" aria-label="下一篇文章">→</button></div>
-      <div class="writing-head popular-head"><strong>4 条高赞帖子 / Popular posts</strong><span>公开数据读取于 2026.10.12</span></div>
-      <div class="tweet-list" id="popular-list">
-        <a class="tweet-card" href="https://x.com/RayAlwaysDay1/status/2109098959553896902?s=20" target="_blank" rel="noreferrer"><span class="tweet-avatar"><img src="avatar.jpg" alt="Ray 头像"></span><span class="tweet-body"><span class="tweet-author"><strong>Ray</strong><span>@RayAlwaysDay1</span><span class="x-mark">𝕏</span></span><span class="tweet-text">Hi 大家👋 我是Ray，00后云居民，主要分享港美卡、出海基建、券商与被动收入相关的真实折腾记录</span><span class="tweet-stats"><span>♡ 136</span><span>↻ 7</span><span>◉ 1.2万</span><span class="tweet-link">在 X 查看 ↗</span></span></span></a>
-        <a class="tweet-card" href="https://x.com/RayAlwaysDay1/status/2109281970056474712" target="_blank" rel="noreferrer"><span class="tweet-avatar"><img src="avatar.jpg" alt="Ray 头像"></span><span class="tweet-body"><span class="tweet-author"><strong>Ray</strong><span>@RayAlwaysDay1</span><span class="x-mark">𝕏</span></span><span class="tweet-text">汇丰蓝狮子北上广深蓉地铁可享100%现金回赠<br><br>‼️注意细节：需要先报名成功，上限25 RMB，蓝狮子 / Red / Premier 都可以参加。</span><span class="tweet-stats"><span>♡ 30</span><span>↻ 1</span><span>◉ 4825</span><span class="tweet-link">在 X 查看 ↗</span></span></span></a>
-        <a class="tweet-card" hidden href="https://x.com/RayAlwaysDay1/status/2107849812376981684?s=20" target="_blank" rel="noreferrer"><span class="tweet-avatar"><img src="avatar.jpg" alt="Ray 头像"></span><span class="tweet-body"><span class="tweet-author"><strong>Ray</strong><span>@RayAlwaysDay1</span><span class="x-mark">𝕏</span></span><span class="tweet-text">美卡☁️居民返利平台推荐：Rakuten乐天<br><br>注册难度低且收益丰厚，可以获得注册美卡的额外奖励。</span><span class="tweet-stats"><span>♡ 14</span><span>↻ 2</span><span>◉ 3863</span><span class="tweet-link">在 X 查看 ↗</span></span></span></a>
-        <a class="tweet-card" hidden href="https://x.com/RayAlwaysDay1/status/2107254450045981092?s=20" target="_blank" rel="noreferrer"><span class="tweet-avatar"><img src="avatar.jpg" alt="Ray 头像"></span><span class="tweet-body"><span class="tweet-author"><strong>Ray</strong><span>@RayAlwaysDay1</span><span class="x-mark">𝕏</span></span><span class="tweet-text">CNID在线上申请汇丰香港账户，到港激活时，有如下没人告诉你的技巧：<br><br>可以预申请卓越账户，而不是 One 账户，不用50w。</span><span class="tweet-stats"><span>♡ 11</span><span>↻ 0</span><span>◉ 5782</span><span class="tweet-link">在 X 查看 ↗</span></span></span></a>
-      </div>
-      <div class="pager-controls" id="popular-pager" aria-label="热门帖子翻页"><button class="pager-button prev" type="button" aria-label="上一组帖子">←</button><span class="pager-status" aria-live="polite">01 / 02</span><button class="pager-button next" type="button" aria-label="下一组帖子">→</button></div>
-    </section>
-
-    <section id="refer" class="shell reveal">
-      <div class="section-head"><span class="section-index">02 // 推荐</span><h2>值得参考的，<br><em>真实入口。</em></h2></div>
-      <p class="section-copy">通信、跨境金融、信用卡与返利平台。你可以参考这些信息开户，也可以打开 Ray 的具体教程；部分项目提供邀请链接，部分仅提供教程入口。</p>
-      <div class="refer-toolbar">
-        <label class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><span class="sr-only">搜索推荐</span><input class="search-input" id="refer-search" type="search" autocomplete="off" placeholder="搜索品牌、类别、地区或教程…"></label>
-        <div class="result-count" aria-live="polite">找到 <b id="result-count">21</b> 个项目</div>
-      </div>
-      <div class="category-filters" role="group" aria-label="推荐分类">
-        <span class="filter-label">快速分类</span>
-        <button class="filter-button" type="button" data-filter="all" aria-pressed="true">全部</button>
-        <button class="filter-button" type="button" data-filter="bank" aria-pressed="false">银行</button>
-        <button class="filter-button" type="button" data-filter="broker" aria-pressed="false">券商</button>
-        <button class="filter-button" type="button" data-filter="payment" aria-pressed="false">支付</button>
-        <button class="filter-button" type="button" data-filter="esim" aria-pressed="false">eSIM</button>
-        <button class="filter-button" type="button" data-filter="cashback" aria-pressed="false">返利平台</button>
-      </div>
-      <div class="masonry" id="refer-grid" aria-label="开户与教程推荐项目"></div>
-      <div class="empty-state" id="empty-state" hidden><strong>没有找到相关项目</strong><span>换一个品牌名、类别或关键词试试。</span></div>
-      <aside class="disclosure"><b>推荐说明</b><span>这里既有可直接开户的推荐链接，也有无邀请奖励、仅用于查看教程的项目。涉及奖励时，我可能在你完成指定条件后获得奖励；资格与活动请以官方最新页面为准。</span></aside>
-    </section>
-
-    <section id="roadmap" class="shell reveal">
-      <div class="section-head"><span class="section-index">03 // ROADMAP</span><h2>从身份基建，<br>升级到<em>信用入口。</em></h2></div>
-      <p class="map-intro">美卡部分已升级为可交互知识图谱：从身份基建到首卡、Amex、Chase 与旗舰卡，也把监控、返利和高风险节点放进同一张图。</p>
-      <div class="map-grid" aria-label="港卡与美卡升级地图">
-        <article class="route-panel us">
-          <div class="route-head"><div><span class="route-kicker">United States track</span><h3>美卡之路 · 知识图谱</h3></div><span class="route-code" aria-hidden="true">US</span></div>
-          <div class="graph-teaser">
-            <div class="graph-nodes" aria-hidden="true"><span class="graph-node n1">美国住宅地址</span><span class="graph-node n2">ITIN</span><span class="graph-node n3">Capital One</span><span class="graph-node n4">Chase 5/24</span><span class="graph-node n5">旗舰卡</span></div>
-            <div class="graph-copy"><p>27 个节点、31 条关系。查看五种申卡顺序，理解必经基建、信用监控、返利叠加与地址风险。</p><a class="graph-launch" href="credit-map/">打开交互图谱</a></div>
-          </div>
-          <div class="route-note">可拖拽、缩放、搜索与筛选；节点详情会显示上下游关系和常见坑。</div>
-        </article>
-
-        <article class="route-panel hk">
-          <div class="route-head"><div><span class="route-kicker">Hong Kong track</span><h3>港卡升级路线</h3></div><span class="route-code" aria-hidden="true">HK</span></div>
-          <ol class="route-steps">
-            <li class="route-step"><strong>搭建香港银行账户</strong><p>先覆盖传统银行与数字银行，形成日常收付款基础。</p><div class="route-tags"><span class="route-tag">HSBC 汇丰</span><span class="route-tag">BOCHK 中银香港</span><span class="route-tag">ZA Bank 众安</span></div><div class="route-guides"><a class="route-guide" href="https://x.com/RayAlwaysDay1/status/2107254450045981092?s=20" target="_blank" rel="noreferrer">汇丰开户教程 <span aria-hidden="true">↗</span></a></div></li>
-            <li class="route-step"><strong>进入香港信用卡体系</strong><p>从常用消费场景切入，逐步建立本地信用记录。</p><div class="route-tags"><span class="route-tag">HSBC Pulse</span><span class="route-tag">HSBC Red</span></div><div class="route-guides"><a class="route-guide" href="https://x.com/RayAlwaysDay1/status/2105860519420936211?s=20" target="_blank" rel="noreferrer">汇丰 Pulse 教程 <span aria-hidden="true">↗</span></a></div></li>
-            <li class="route-step"><strong>升级跨境用卡组合</strong><p>补充适合大湾区与跨境消费的信用卡产品。</p><div class="route-tags"><span class="route-tag">CNCBI GBA 信银国际</span></div><div class="route-guides"><a class="route-guide" href="https://x.com/RayAlwaysDay1/status/2106398937439772987?s=20" target="_blank" rel="noreferrer">信银 GBA 教程 <span aria-hidden="true">↗</span></a></div></li>
-          </ol>
-          <div class="route-note">产品资格、开户要求与批核标准以银行最新规则为准。</div>
-        </article>
-      </div>
-    </section>
-
-    <section id="contact" class="shell reveal">
-      <div class="section-head"><span class="section-index">04 // CONTACT</span><h2>保持连接，<br>交换<em>信号。</em></h2></div>
-      <div class="social-console">
-        <a class="x-panel" href="https://x.com/RayAlwaysDay1" target="_blank" rel="noreferrer">
-          <div class="system-label">Primary channel</div>
-          <div class="x-name"><span>X</span> / Ray</div>
-          <div class="x-bottom"><p>关注我的最新动态、实操经验和长期积累。Follow the experiments as they happen.</p><span class="launch">Connect <i></i></span></div>
-        </a>
-        <a class="signal-panel" href="https://x.com/RayAlwaysDay1" target="_blank" rel="noreferrer">
-          <small>Signal node · active</small><div class="signal-ring" aria-hidden="true"></div><small>@RayAlwaysDay1</small>
-        </a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="shell"><span>© <span id="year"></span> RayAlwaysDay1</span><span>Build globally · Share honestly</span></footer>
-
-  <script>
-    function setupPager(listId, pagerId, pageSize) {
-      const list = document.getElementById(listId);
-      const pager = document.getElementById(pagerId);
-      const items = [...list.children];
-      const previous = pager.querySelector('.prev');
-      const next = pager.querySelector('.next');
-      const status = pager.querySelector('.pager-status');
-      const pageCount = Math.ceil(items.length / pageSize);
-      let page = 0;
-
-      function renderPage() {
-        const start = page * pageSize;
-        items.forEach((item, index) => { item.hidden = index < start || index >= start + pageSize; });
-        previous.disabled = page === 0;
-        next.disabled = page === pageCount - 1;
-        status.textContent = String(page + 1).padStart(2, '0') + ' / ' + String(pageCount).padStart(2, '0');
-      }
-
-      previous.addEventListener('click', () => { if (page > 0) { page -= 1; renderPage(); } });
-      next.addEventListener('click', () => { if (page < pageCount - 1) { page += 1; renderPage(); } });
-      renderPage();
-    }
-
-    setupPager('article-list', 'article-pager', 1);
-    setupPager('popular-list', 'popular-pager', 2);
-
-    // 每个项目独立维护 referUrl 与 tutorialUrl；两个入口互相独立，缺少时自动隐藏对应按钮。
-    const referrals = [
-      {
-        id: 'tello', name: 'Tello', category: 'Mobile', group: 'esim', region: 'US', logo: 'logos/tello.png',
-        brandBg: '#eaf5ff', brandInk: '#1287d2', orbit: 'rgba(18,135,210,.2)',
-        summary: '美国无合约预付费手机服务，支持 eSIM 和自定义套餐。',
-        reward: '新用户首单后立即获 $10 Tello Dollars；推荐人待对方持续使用约 3 个月后获 $10。',
-        conditions: '需为新用户并通过邀请链接完成首个有效订单；推荐人奖励通常在受邀用户保持服务约 93 天后发放。',
-        referUrl: 'https://tello.com/account/register?_referral=P31K198V', tutorialUrl: '',
-        search: '手机 电话卡 esim prepaid'
-      },
-      {
-        id: 'wise', name: 'Wise', category: 'Money', group: 'payment', region: 'Global', logo: 'logos/wise.png',
-        brandBg: '#9fe870', brandInk: '#163300', orbit: 'rgba(22,51,0,.16)',
-        summary: '跨境转账、多币种账户与借记卡平台，适合国际收付款。',
-        reward: '受邀人通常可获免手续费转账或免费卡；推荐人金额及门槛因地区与账户而异。',
-        conditions: '活动资格、合格转账金额和完成时限以专属邀请页显示为准。',
-        referUrl: '', tutorialUrl: '', search: '汇款 多币种 debit card international'
-      },
-      {
-        id: 'starryblu', name: 'Starryblu', mark: 'Starryblu', category: 'Money', group: 'payment', region: 'Global', logo: 'logos/starryblu-official.png', logoClass: 'wordmark',
-        brandBg: '#f5fbff', brandInk: '#15191f', orbit: 'rgba(0,201,214,.18)',
-        summary: '提供多币种账户、跨境汇款与全球支付服务的金融 App，适合国际收付款场景。',
-        reward: '官方邀请福利会随地区和活动变化，可能包括迎新券、汇款券、消费返现或会员权益；具体内容以 App 内邀请页为准。',
-        conditions: '需注册新账户、完成手机号及身份验证，并满足所在地区和活动页面列出的任务；卡片服务仍受地区、资格与上线进度限制。',
-        referUrl: '', tutorialUrl: '', search: 'starry blu 星辰 蓝 跨境汇款 多币种 支付 global payment remittance card'
-      },
-      {
-        id: 'za-bank', name: 'ZA Bank', category: 'Bank', group: 'bank', region: 'HK', logo: 'logos/za-bank.png',
-        brandBg: '#071d27', brandInk: '#f3fffd', orbit: 'rgba(52,204,176,.28)',
-        summary: '香港持牌数字银行，提供存款、转账、银行卡与贷款等服务。',
-        reward: '邀请奖励随 ZA App 内活动变化；当前金额与任务以链接打开后的活动页为准。',
-        conditions: '通常需为合资格新客户，并在活动期内完成开户及页面列出的指定任务。',
-        referUrl: 'https://l.za.group/r7M7N', tutorialUrl: '', search: '香港 数字银行 bank hk'
-      },
-      {
-        id: 'ant-bank-macao', name: 'Ant Bank Macao', mark: '蚂蚁银行（澳门）', category: 'Bank', group: 'bank', region: 'MO', logo: 'logos/ant-bank-macao-official.png',
-        brandBg: '#eef5ff', brandInk: '#1677ff', orbit: 'rgba(22,119,255,.18)',
-        summary: '澳门本地持牌实体与数字银行，提供多币种存款、转账汇款、贷款及港美股投资等服务。',
-        reward: '暂未查到公开且持续有效的固定邀请金额；邀请人与新客户礼遇请以蚂蚁银行（澳门）App 内活动页和最新条款为准。',
-        conditions: '需符合澳门个人账户开户资格，并通过官方 App 完成手机号及身份核验；适用证件、地区和任务要求以申请页面为准。',
-        referUrl: '', tutorialUrl: '', search: '蚂蚁银行 澳门 螞蟻銀行 澳門 ant bank macao macau 澳门银行 数字银行 存款 转账 港美股'
-      },
-      {
-        id: 'discover', name: 'Discover', category: 'Credit', group: 'bank', region: 'US', logo: 'logos/discover.svg',
-        brandBg: '#fff1e8', brandInk: '#d9541d', orbit: 'rgba(217,84,29,.16)',
-        summary: '美国信用卡与金融服务品牌，主打返现、学生卡和信用建立。',
-        reward: '符合条件的推荐人与新用户各获账单抵扣；金额、卡种和年度上限以专属邀请页为准。',
-        conditions: '受邀人需通过专属邀请申请并获批，通常还要在开户后 3 个月内完成一笔消费。',
-        referUrl: '', tutorialUrl: '', search: '信用卡 credit card cashback student'
-      },
-      {
-        id: 'lemfi', name: 'LemFi', category: 'Transfer', group: 'payment', region: 'Global', logo: 'logos/lemfi.png',
-        brandBg: '#d8f6e6', brandInk: '#132f28', orbit: 'rgba(19,47,40,.13)',
-        summary: '面向跨境用户的国际汇款与多币种账户服务。',
-        reward: '美国活动：新用户完成条件后，推荐人与受邀人双方各获 $20。',
-        conditions: '新用户需完成身份验证，并完成单笔不少于 $100 的国际转账；地区活动可能不同。',
-        referUrl: '', tutorialUrl: '', search: '国际汇款 remittance transfer immigration'
-      },
-      {
-        id: 'topcashback', name: 'TopCashback', category: 'Cashback', group: 'cashback', region: 'US', logo: 'logos/topcashback-wordmark.webp', logoClass: 'wordmark',
-        brandBg: '#ffffff', brandInk: '#005b46', orbit: 'rgba(0,91,70,.14)',
-        summary: '购物前从平台跳转到品牌官网，订单确认后获得现金返还。',
-        reward: '当前推荐人奖励 $10；受邀人达标后可正常提取自己的购物返现。',
-        conditions: '受邀人需注册新账户，并在 365 天内从合资格商家赚到至少 $10 可提取返现。',
-        referUrl: 'https://www.topcashback.com/ref/jacobwrx', tutorialUrl: 'https://x.com/RayAlwaysDay1/status/2108349719596687497?s=20', search: '购物 返现 cashback 酒店 机票'
-      },
-      {
-        id: 'rakuten', name: 'Rakuten', category: 'Cashback', group: 'cashback', region: 'US', logo: 'logos/rakuten.png',
-        brandBg: '#fff5f5', brandInk: '#bf0000', orbit: 'rgba(191,0,0,.14)',
-        summary: '美国主流购物返现入口，覆盖电商、酒店、机票及线下合作商户。',
-        reward: '官方奖励为轮换活动；常规档约双方各 $30，限时活动可能更高。',
-        conditions: '需为新会员，并在活动规定时间内完成达到门槛的合资格订单；以注册当天页面为准。',
-        referUrl: 'https://www.rakuten.com/r/JACOBW1740?eeid=44971', tutorialUrl: 'https://x.com/RayAlwaysDay1/status/2107849812376981684?s=20', search: '购物 返现 cashback 酒店 机票'
-      },
-      {
-        id: 'ibkr', name: 'Interactive Brokers', mark: 'IBKR', category: 'Broker', group: 'broker', region: 'Global', logo: 'logos/ibkr.svg', logoClass: 'wordmark',
-        brandBg: '#f4f5f7', brandInk: '#d51f2a', orbit: 'rgba(213,31,42,.17)',
-        summary: '全球券商，可交易美股、ETF、期权、期货等多市场产品。',
-        reward: '新用户每净入金 $300 获 $1 IBKR 股票，最高 $1,000；推荐人满足条件后获 $200。',
-        conditions: '新用户需通过链接开户；推荐人奖励要求受邀人 30 天内净入金至少 $10,000 并维持约 1 年。',
-        referUrl: 'https://ibkr.com/referral/ruixuan371', tutorialUrl: '', search: 'interactive brokers 券商 美股 股票 投资 trading brokerage'
-      },
-      {
-        id: 'charles-schwab', name: 'Charles Schwab', mark: 'SCHWAB', category: 'Broker', group: 'broker', region: 'US', logo: 'https://content.schwab.com/apperror/logo.png',
-        brandBg: '#f3f9fc', brandInk: '#0074a6', orbit: 'rgba(0,116,166,.18)',
-        summary: '美国综合券商，Schwab One International 适合符合地区资格的非美国居民投资美股与 ETF。',
-        reward: '没有邀请奖励；这张卡仅作为嘉信理财开户资料与 Ray 教程内容入口。',
-        conditions: '国际账户资格因居住国家或地区而异；通常需准备税号、护照或政府证件、近期住址证明，以及雇主资料（如适用）。',
-        referUrl: '', tutorialUrl: 'https://x.com/search?q=from%3ARayAlwaysDay1%20%E5%98%89%E4%BF%A1%E7%90%86%E8%B4%A2&src=typed_query', search: '嘉信理财 嘉信 schwab charles schwab 美国 券商 美股 etf 国际账户 brokerage 教程'
-      },
-      {
-        id: 'tiger-brokers-hk', name: 'Tiger Brokers HK', mark: 'TIGER BROKERS', category: 'Broker', group: 'broker', region: 'HK', logo: 'https://c1.itigergrowtha.com/portal5/static/media/og-logo.0a0bd8dc.png', logoClass: 'wordmark',
-        brandBg: '#fff7ed', brandInk: '#f97316', orbit: 'rgba(249,115,22,.18)',
-        summary: '香港持牌互联网券商，通过 Tiger Trade 交易港股、美股、ETF、期权、期货及其他全球资产。',
-        reward: '官方当前好友邀请与迎新活动最高展示约 HK$3,188，实际奖励会随邀请者等级、入金档位、留存任务和活动期变化。',
-        conditions: '通常需年满 18 岁、持有效香港身份证，并作为从未开立过老虎证券账户的新客户，经专属邀请完成开户及指定入金任务。',
-        referUrl: '', tutorialUrl: '', search: '老虎证券 tiger brokers 香港 券商 港股 美股 期权 股票 投资 brokerage'
-      },
-      {
-        id: 'moomoo-hk', name: 'Moomoo HK', mark: 'moomoo', category: 'Broker', group: 'broker', region: 'HK', logo: 'logos/moomoo-official.png', logoClass: 'wordmark',
-        brandBg: '#ffffff', brandInk: '#ff6900', orbit: 'rgba(255,105,0,.16)',
-        summary: '富途旗下投资平台，提供港股、美股、ETF、期权、新股申购及行情工具。',
-        reward: '香港邀请奖励会随账户和活动变化，当前礼遇请以 Moomoo App 内「邀请好友」页面实时显示为准。',
-        conditions: '通常需为合资格新客户，经专属邀请完成开户，并在期限内完成页面列出的入金、留存或交易任务。',
-        referUrl: '', tutorialUrl: '', search: '富途 moomoo 香港 券商 港股 美股 股票 投资 brokerage'
-      },
-      {
-        id: 'longbridge-hk', name: 'Longbridge HK', mark: 'LONG BRIDGE', category: 'Broker', group: 'broker', region: 'HK', logo: 'logos/longbridge-official.png', logoClass: 'wordmark',
-        brandBg: '#001c19', brandInk: '#ffffff', orbit: 'rgba(0,214,183,.22)',
-        summary: '香港持牌互联网券商，支持港股、美股、ETF、期权、新股申购与市场资讯。',
-        reward: '长桥官方确认目前设有邀请活动，具体奖励以 App「左上角头像 → 邀请好友」页面展示为准。',
-        conditions: '受邀人需通过专属链接或邀请码建立邀请关系，并按活动页要求完成开户、入金、转仓或交易任务。',
-        referUrl: '', tutorialUrl: '', search: '长桥 longbridge 香港 券商 港股 美股 股票 投资 brokerage'
-      },
-      {
-        id: 'fosun-securities-hk', name: 'Fosun Securities HK', mark: '复星证券', category: 'Broker', group: 'broker', region: 'HK', logo: 'logos/fosun-wealth-official.png', logoClass: 'wordmark',
-        brandBg: '#ffffff', brandInk: '#ff5a00', orbit: 'rgba(255,90,0,.16)',
-        summary: '复星国际证券的香港证券服务，提供证券交易、融资及相关投资服务。',
-        reward: '暂未查到公开且持续有效的固定邀请金额；如账户内有专属活动，请以邀请页面与最新条款为准。',
-        conditions: '通常需为合资格新客户，经专属邀请完成开户及活动指定任务；身份、地区与入金要求以最新条款为准。',
-        referUrl: 'https://h5.fotechwealth.com/pages/startAccount.html?channel=040003&aeCode=B2&invitationCode=ZBWMWX&langType=zhCn#/index', tutorialUrl: '', search: '复星 复星证券 fosun securities 香港 券商 港股 美股 股票 投资 brokerage'
-      },
-      {
-        id: 'hsbc-hk', name: 'HSBC Hong Kong', mark: '汇丰银行', category: 'Bank', group: 'bank', region: 'HK', logo: 'https://www.hsbc.com.hk/content/dam/hsbc/hk/images/hongkong-hsbc-logo-en.svg', logoClass: 'wordmark',
-        brandBg: '#ffffff', brandInk: '#db0011', orbit: 'rgba(219,0,17,.16)',
-        summary: '香港大型银行，提供多币种账户、日常收付款、投资与跨境银行服务。',
-        reward: '没有邀请奖励；这张卡仅作为汇丰香港开户信息与 Ray 开户教程入口。',
-        conditions: '开户方式取决于证件、年龄、所在地和账户类型；香港身份证持有人与非香港身份证客户的申请路径可能不同。',
-        referUrl: '', tutorialUrl: 'https://x.com/RayAlwaysDay1/status/2107254450045981092?s=20', search: '汇丰 汇丰银行 hsbc hong kong 香港 银行 开户 one premier 多币种 跨境 教程'
-      },
-      {
-        id: 'plasma', name: 'Plasma One', mark: 'PLASMA', category: 'Stablecoin', group: 'payment', region: 'Global', logo: 'logos/plasma-dark.svg', logoClass: 'wordmark',
-        brandBg: '#dcefea', brandInk: '#162f29', orbit: 'rgba(22,47,41,.18)',
-        summary: '以稳定币为核心的全球账户和 Visa 卡，支持消费、转账与收益功能。',
-        reward: 'Lite 推荐返现 0.25%，Core 与 Platinum 为 1%，按受邀人的合资格消费计算。',
-        conditions: '受邀用户需通过邀请完成注册，并产生符合活动规则的卡片消费；额外奖励以 App 为准。',
-        referUrl: 'https://plasma.org/download/F73SJW', tutorialUrl: '', search: '稳定币 stablecoin visa crypto card 加密货币'
-      },
-      {
-        id: 'paypal', name: 'PayPal US', mark: 'PayPal', category: 'Wallet', group: 'payment', region: 'US', logo: 'logos/paypal.svg',
-        brandBg: '#eaf5ff', brandInk: '#003087', orbit: 'rgba(0,112,186,.2)',
-        summary: '美国数字钱包与线上支付账户，可购物、收付款并连接银行卡。',
-        reward: '官方当前邀请活动为双方各 $10，活动金额和结束时间可能调整。',
-        conditions: '需为符合资格的美国新用户，通过邀请链接注册并在活动期内完成页面指定任务。',
-        referUrl: 'https://py.pl/1ONLKJ', tutorialUrl: '', search: '支付 钱包 payment wallet paypal 美国'
-      },
-      {
-        id: 'majority', name: 'MAJORITY', mark: 'MAJORITY', category: 'Banking', group: 'bank', region: 'US',
-        brandBg: '#f6ff3c', brandInk: '#111111', orbit: 'rgba(246,255,60,.24)',
-        summary: '面向美国移民社区的金融会员服务，涵盖合作银行账户、Visa 借记卡、跨境汇款、国际通话与手机充值；MAJORITY 本身不是银行。',
-        reward: '邀请人与受邀人的奖励金额以 MAJORITY App 实时显示为准；官方可能随时调整活动金额。',
-        conditions: '受邀人需完成身份验证，在注册后 30 天内入金至少 $20，并使用 MAJORITY 借记卡完成 3 笔单笔超过 $5 的合资格消费；用卡任务需 Plus 计划。官方仅允许向亲友私下分享邀请链接。',
-        referUrl: '', contactUrl: 'https://x.com/RayAlwaysDay1', primaryLabel: '私信获取邀请', primaryLabelEn: 'Message on X', stateLabel: 'Contact Ray', tutorialUrl: '', search: 'majority 美国 银行账户 借记卡 visa 移民 跨境汇款 国际通话 手机充值 banking debit card remittance'
-      },
-      {
-        id: 'anytime-mailbox', name: 'Anytime Mailbox', mark: 'ANYTIME MAILBOX', category: 'Virtual Mailbox', group: 'other', region: 'US',
-        brandBg: '#141b24', brandInk: '#f5b942', orbit: 'rgba(245,185,66,.22)',
-        summary: '面向跨境用户的虚拟邮箱服务，可在线查看来信，并按需选择扫描、转寄、销毁或到店领取。',
-        reward: '官方当前为“Give $10, Get $10”：受邀人与邀请人各获一张 $10 Amazon 礼品卡。',
-        conditions: '需通过邀请链接完成付费注册，并保持合资格付费客户至少 3 个月；美国地址还需提交两份有效证件并完成 USPS Form 1583 公证。',
-        referUrl: 'https://anytimemailbox.referralrock.com/l/1RAYSONG82/', tutorialUrl: 'https://x.com/RayAlwaysDay1/status/2105476872884924483?s=20', search: '虚拟邮箱 美国地址 收件 扫描 转寄 邮件 mailbox virtual mail address forwarding atmb'
-      },
-      {
-        id: 'pirate-ship', name: 'Pirate Ship', mark: 'PIRATE SHIP', category: 'Shipping', group: 'other', region: 'US', logo: 'logos/pirate-ship.svg',
-        brandBg: '#0b4260', brandInk: '#ffffff', orbit: 'rgba(67,193,224,.22)',
-        summary: '美国在线打单与寄件平台，提供 USPS、UPS 折扣运费，适合美国境内寄送和转运前置操作。',
-        reward: '官方目前没有邀请返现或联盟奖励；平台本身免月费、无隐藏加价，主要价值是直接获取折扣运单价格。',
-        conditions: '需注册账户并验证邮箱；仅支持从美国地址寄出的 USPS 或 UPS 包裹，购买标签前需准备包裹尺寸与重量。',
-        referUrl: 'https://ship.pirateship.com/ship', tutorialUrl: 'https://x.com/RayAlwaysDay1/status/2105476872884924483?s=20', search: '寄件 物流 打单 shipping label usps ups 美国 转运'
-      }
-    ];
-
-    const featuredOrder = ['hsbc-hk', 'charles-schwab', 'wise', 'za-bank'];
-    referrals.sort((a, b) => {
-      const aIndex = featuredOrder.indexOf(a.id);
-      const bIndex = featuredOrder.indexOf(b.id);
-      if (aIndex === -1 && bIndex === -1) return 0;
-      if (aIndex === -1) return 1;
-      if (bIndex === -1) return -1;
-      return aIndex - bIndex;
-    });
-
-    const grid = document.getElementById('refer-grid');
-    const searchInput = document.getElementById('refer-search');
-    const resultCount = document.getElementById('result-count');
-    const emptyState = document.getElementById('empty-state');
-    const filterButtons = [...document.querySelectorAll('.filter-button')];
-    let activeFilter = 'all';
-
-    function renderCard(item) {
-      const hasApplication = Boolean(item.referUrl);
-      const hasContact = Boolean(item.contactUrl);
-      const primaryActionUrl = item.referUrl || item.contactUrl || '';
-      const hasPrimaryAction = Boolean(primaryActionUrl);
-      const hasTutorial = Boolean(item.tutorialUrl);
-      const available = hasPrimaryAction || hasTutorial;
-      const logo = item.logo
-        ? '<img class="brand-logo" src="' + item.logo + '" alt="' + item.name + ' Logo"><span class="logo-fallback">' + (item.mark || item.name) + '</span>'
-        : '<span class="logo-fallback">' + (item.mark || item.name) + '</span>';
-      const applyAction = hasPrimaryAction
-        ? '<a class="action-button primary-action" href="' + primaryActionUrl + '" target="_blank" rel="noreferrer' + (hasApplication ? ' sponsored' : '') + '">' + (item.primaryLabel || '前往申请') + '<small>' + (item.primaryLabelEn || 'Apply Now') + '</small></a>'
-        : '';
-      const guideAction = hasTutorial
-        ? '<a class="action-button guide-action" href="' + item.tutorialUrl + '" target="_blank" rel="noreferrer">查看教程<small>View Guide</small></a>'
-        : '';
-      const card = document.createElement('article');
-      card.className = 'refer-card' + (available ? '' : ' pending');
-      card.dataset.search = item.search + ' ' + item.name + ' ' + item.category + ' ' + item.region;
-      card.dataset.group = item.group || 'other';
-      card.innerHTML =
-        '<button class="card-toggle" type="button" aria-expanded="false" aria-controls="details-' + item.id + '">' +
-          '<span class="logo-box ' + (item.logoClass || '') + '" style="--brand-bg:' + item.brandBg + ';--brand-ink:' + item.brandInk + ';--orbit:' + item.orbit + '">' + logo + '</span>' +
-          '<span class="card-preview">' +
-            '<span class="meta"><span>' + item.category + ' / ' + item.region + '</span><span class="state">' + (item.stateLabel || (hasApplication ? 'Link ready' : hasContact ? 'Contact Ray' : hasTutorial ? 'Guide ready' : 'Pending')) + '</span></span>' +
-            '<span class="card-title-row"><h3>' + item.name + '</h3><span class="expand-mark" aria-hidden="true">＋</span></span>' +
-            '<span class="summary">' + item.summary + '</span>' +
-            '<span class="tap-hint"><span>点击展开详情</span><span>Details</span></span>' +
-          '</span>' +
-        '</button>' +
-        '<div class="card-details" id="details-' + item.id + '" inert aria-hidden="true">' +
-          '<div class="details-inner">' +
-            '<div class="detail-grid">' +
-              '<div class="detail"><span class="detail-label">项目简介 / About</span><p>' + item.summary + '</p></div>' +
-              '<div class="detail reward"><span class="detail-label">推荐奖励 / Reward</span><p>' + item.reward + '</p></div>' +
-              '<div class="detail conditions"><span class="detail-label">申请条件 / Eligibility</span><p>' + item.conditions + '</p></div>' +
-            '</div>' +
-            '<div class="card-actions">' + applyAction + guideAction + '</div>' +
-          '</div>' +
-        '</div>';
-      return card;
-    }
-
-    referrals.forEach((item) => grid.appendChild(renderCard(item)));
-    const cards = [...grid.querySelectorAll('.refer-card')];
-    let masonryColumnCount = 0;
-
-    function getMasonryColumnCount() {
-      if (matchMedia('(max-width: 540px)').matches) return 1;
-      if (matchMedia('(max-width: 860px)').matches) return 2;
-      return 3;
-    }
-
-    function layoutMasonry(force = false) {
-      const nextColumnCount = getMasonryColumnCount();
-      if (!force && nextColumnCount === masonryColumnCount) return;
-      masonryColumnCount = nextColumnCount;
-      grid.style.setProperty('--masonry-columns', String(nextColumnCount));
-
-      const columns = Array.from({ length: nextColumnCount }, () => {
-        const column = document.createElement('div');
-        column.className = 'masonry-column';
-        return column;
-      });
-      const hiddenCards = [];
-      let visibleIndex = 0;
-      cards.forEach((card) => {
-        if (card.hidden) {
-          hiddenCards.push(card);
-        } else {
-          columns[visibleIndex % nextColumnCount].appendChild(card);
-          visibleIndex += 1;
-        }
-      });
-      hiddenCards.forEach((card) => columns[0].appendChild(card));
-      grid.replaceChildren(...columns);
-    }
-
-    layoutMasonry(true);
-
-    function setCardOpen(card, isOpen) {
-      const toggle = card.querySelector('.card-toggle');
-      const details = card.querySelector('.card-details');
-      card.classList.toggle('is-open', isOpen);
-      toggle.setAttribute('aria-expanded', String(isOpen));
-      details.setAttribute('aria-hidden', String(!isOpen));
-      if (isOpen) {
-        details.removeAttribute('inert');
-      } else {
-        details.setAttribute('inert', '');
-      }
-    }
-
-    cards.forEach((card) => {
-      card.querySelector('.card-toggle').addEventListener('click', () => {
-        const nextState = !card.classList.contains('is-open');
-        if (nextState) {
-          cards.forEach((otherCard) => {
-            if (otherCard !== card && otherCard.classList.contains('is-open')) setCardOpen(otherCard, false);
-          });
-        }
-        setCardOpen(card, nextState);
-      });
-    });
-
-    function applySearch() {
-      const query = searchInput.value.trim().toLocaleLowerCase('zh-CN');
-      let visible = 0;
-      cards.forEach((card) => {
-        const searchableText = (card.textContent + ' ' + (card.dataset.search || '')).toLocaleLowerCase('zh-CN');
-        const matchesQuery = query === '' || searchableText.includes(query);
-        const matchesCategory = activeFilter === 'all' || card.dataset.group === activeFilter;
-        card.hidden = !(matchesQuery && matchesCategory);
-        if (card.hidden && card.classList.contains('is-open')) setCardOpen(card, false);
-        if (!card.hidden) visible += 1;
-      });
-      resultCount.textContent = String(visible);
-      emptyState.hidden = visible !== 0;
-      layoutMasonry(true);
-    }
-    searchInput.addEventListener('input', applySearch);
-    filterButtons.forEach((button) => {
-      button.addEventListener('click', () => {
-        activeFilter = button.dataset.filter;
-        filterButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
-        applySearch();
-      });
-    });
-    let resizeFrame = 0;
-    addEventListener('resize', () => {
-      cancelAnimationFrame(resizeFrame);
-      resizeFrame = requestAnimationFrame(() => layoutMasonry());
-    });
-
-    document.getElementById('year').textContent = new Date().getFullYear();
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
-    }, { threshold: .08 });
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-    if (matchMedia('(pointer:fine)').matches) {
-      addEventListener('pointermove', (event) => {
-        document.body.style.setProperty('--mx', event.clientX + 'px');
-        document.body.style.setProperty('--my', event.clientY + 'px');
-      });
-    }
-  </script>
-</body>
-</html>
+guide('pulse','hk','hsbc','审核补件','汇丰 Pulse 申请实录，20 天获批','从重新提交到电话核验，复盘客服问过的问题，以及哪些做法无法证明有效。','香港信用卡 港卡申请 汇丰pulse 学生信用卡 汇丰香港 下卡 电话回访 拒卡 hsbc cnid 学生党','X 原帖','6 月 18 日重新申请，6 月 24 日电话核验，7 月 8 日收到批卡通知。20 天是这次经历的时间线。',[
+['提交前的情况','Ray 是内地研究生，已有汇丰香港 One 账户和信银国际 GBA 信用卡。此前申请 Pulse 多次未果。'],
+['电话里核对了什么？','对方询问了单位地址、联系电话、职业、收入和定期存款情况。填写时按实际情况作答，自己留好提交记录，便于日后核对。'],
+['等待期间怎么跟进？','Ray 多次查询进度，也调整过账户余额。银行并未说明决定性因素，不能从这次结果推出催促频率或资金门槛。原帖中的迎新活动需要另查有效期。']], [['阅读 X 长文',X+'2105860519420936211']],['hkapp','gba'])
+guide('checking','us','hsbc','开户申请','美国汇丰支票账户，能在线开吗？','先检查美国住宅地址和 SSN，再选对 Checking 入口。没有 SSN 时，先向银行核实申请方式。','美国银行开户 美国银行卡 开户 美卡开户 美元账户 hsbc us 汇丰美国 美国汇丰开户 无ssn 借记卡 储蓄卡 checking account 银行账户','官方整理','美国汇丰的常规线上申请说明列出三项条件，年满 18 岁、有 SSN、有美国住宅地址。缺少 SSN 时，官网提供了电话咨询路径。',[
+['确认适用的申请渠道','打开美国汇丰的开户帮助页，先查看线上资格。没有 SSN 时使用官网提供的联系方式，说明实际居住地和证件情况，核实是否另有适用渠道。'],
+['找到支票账户','在美国汇丰官网 Banking 菜单选择 Checking，核对账户资格、月费和减免要求。需要日常收付功能时，先看具体账户说明。'],
+['准备并提交资料','根据申请页准备可接受的身份证件、住址和适用的税务材料。若选择电子转账存入资金，核对所需的银行账号和路由号码。只在官方渠道提交资料，保存申请回执。']], [['美国汇丰官方开户说明','https://www.us.hsbc.com/help/account/how-to-open-an-hsbc-account/']],['amex','hilton'])
+guide('amex','us','amex','开户申请','申请美国运通个人卡要准备什么？','逐项核对姓名、住宅地址、身份号码和收入资料，提前厘清 SSN 与 ITIN 的问题。','美国信用卡 美卡申请 美国卡 信用卡申请 美国运通 amex申卡 ssn itin 无ssn 第一张美卡 首卡 信用卡开户','官方整理','美国运通的个人卡申请清单列出了 SSN。只有 ITIN 时，先向发卡行确认具体产品和申请渠道是否接受。',[
+['核对身份与住址','对照证件核对姓名和出生日期。表格中的 Home street address 指住宅地址，另行区分收信地址。不要把代收点直接填成居住地。'],
+['准备联系方式与收入资料','准备能使用的电子邮箱和电话号码，核实年收入和收入来源。如同时申办附属卡，查看持卡人信息要求。'],
+['提交后留下什么？','从官网进入具体产品页，阅读费用、利率和条款。提交后保存确认页和申请编号。如提示人工审核，先查原申请状态再决定下一步。']], [['Amex 个人卡资料清单',amex]],['hilton','ship'])
+guide('compatible','sim','tello','准备材料','我的手机能用 Tello eSIM 吗？','下单前核对设备版本、IMEI 和运营商锁，避免买完套餐才发现无法安装。','tello esim 国内 国行 手机兼容 美国手机号 设备检查 锁机 电子卡 imei iphone 手机卡 号码','官方整理','查清手机具体型号和销售地区，再用 Tello 的设备检测工具确认。只看手机系列名称容易误判。',[
+['先查型号','在设备信息里找到完整型号，向厂商确认该地区版本是否内置 eSIM。Tello 的说明要求设备有内置 eSIM。'],
+['检查运营商锁','在 iPhone 的「设置」「通用」「关于本机」查看运营商锁一栏。其他设备可询问原运营商。仍在合约期的手机要特别确认。'],
+['用官方入口检测','通过 Tello 官网的兼容性检测输入 IMEI。只在官方工具内操作，避免公开设备识别码。确认支持 eSIM 后再选套餐。']], [['Tello 兼容性说明',check],['Tello eSIM 选购入口','https://tello.com/buy/esim']],['activate'])
+guide('international','broker','schwab','开户申请','嘉信国际账户开户，要准备什么？','从居住地选择器开始，核对税号、护照扫描范围和近期住址材料。','嘉信开户 嘉信理财开户 嘉信国际开户 嘉信证券 开美股账户 美股开户 美股券商开户 美国券商 证券账户 schwab charles 地址证明','官方整理','先在 Schwab International 官方页选择实际居住国家或地区。可申请范围和所需材料以跳转后的地区页面为准。',[
+['从居住地开始','打开国际账户申请页面，选择当前居住地。若未列出所在地区或没有有效入口，先联系官方确认，切勿改填其他地区。'],
+['准备身份与税务信息','按页面要求准备税务识别号或 SSN。使用护照时，核对资料页和签字页是否完整。某些地区还接受其他政府签发的身份证件。'],
+['检查住址材料','页面列出的近期公用事业账单需显示姓名、现居地址及签发日期。必要时准备打印、签字和扫描文件。提交后保持联系方式畅通。']], [['嘉信国际开户入口',schwab]],['link','ibkr'])
+guide('gba','hk','gba','准备材料','信银 GBA，第二次补了什么材料？','第一次在九龙湾被问到资金来源。第二次去屯门前，补齐了转账和亲属关系证明。','香港银行 信银开户 信银国际开户 香港开户 学生开户 学生党 中信银行国际 cncbi 地址证明 分行 香港信用卡 信银gba','X 原帖','对家庭资助的学生来说，余额截图很难解释资金来自谁。Ray 第二次把家庭转账、流水和亲属关系文件放在一起。',[
+['九龙湾遇到的追问','首次预约时准备了通行证、身份证、过关小票、地址和资产证明。经理继续询问资金来源和亲属关系，现场缺少相应文件。'],
+['去屯门前补了什么？','第二次带了汇丰月结单、招商银行资金流水、父母转账记录和出生证明等材料。Ray 说明了实际开户用途，这次完成了银行开户。'],
+['单独跟进信用卡','银行账户和 GBA 信用卡分别核对申请进度与预留电话。不同分行和个人情况可能需要不同资料，出发前以预约通知为准。']], [['阅读 X 长文',X+'2106398937439772987']],['pulse','hkapp'])
+guide('ukdocs','uk','hsbc','准备材料','英国汇丰地址证明，怎么检查？','按申请渠道区分可用文件，再检查账单姓名、现居地址、日期和文件格式。','英国开户 英国银行 hsbc uk 英卡地址证明 英国地址证明 英国汇丰 住址证明 proof of address poa 银行账单','官方整理','HSBC UK 列出不同渠道的文件要求。先看自己正在进行的验证方式，再选能提交的文件。',[
+['辨认系统在问什么','核实提示需要身份证明、地址证明还是两者。根据线上上传、分行核验等具体渠道查看对应清单。'],
+['拿银行账单举例','官方线上清单列有银行或信用卡账单。确认签发机构和出具日期符合该项的限制，且姓名、现住址和日期清晰可读。'],
+['上传前再检查','按要求保留完整页面与指定格式，只在银行正式验证渠道上传。如没有符合条件的文件，向银行询问适用的替代文件。']], [['HSBC UK 文件清单',docs],['英国汇丰个人账户',uk]],[])
+guide('ibkr','broker','ibkr','准备材料','盈透证券开户材料怎么查？','分清个人户、联名户和地区要求，分别准备身份证明和居住地址证明。','盈透开户 盈透证券开户 盈透 ibkr开户 interactive brokers 美股开户 美股券商开户 住址证明 券商开户','官方整理','IBKR 官网按地区和账户类型分组。找到相应分组后，再核对身份、住址和税务资料。',[
+['先确认申请资格','根据真实居住地、账户类型和签约实体核对是否接受新申请。文件清单只说明材料要求，无法据此判断开户资格。'],
+['身份文件和住址文件分开查','查看证件是否在有效期内、是否包含页面要求的信息。住所文件比对当前住址和申请表，核实该地区对开具时间的要求。'],
+['提交后按通知补件','在官方申请页面查看尚未完成的任务。需要补交文件时，先核对缺失字段，再按指引上传。']], [['IBKR 官方申请清单','https://www.interactivebrokers.com/en/general/what-you-need-inv.php']],['international','link'])
+guide('ship','us','ship','激活使用','Pirate Ship：5张美卡一周寄回国内只要31🔪？','从 Anytime Mailbox 到 Pirate Ship，先确认能否代贴面单，再核算实际寄送成本。','美国信用卡 转寄 转运 海盗船 美国地址 atmb pirate ship ups anytime mailbox c1 收卡 美国卡','X 原帖','Ray 这次从 9 月 21 日制作面单到 9 月 28 日深圳收到，费用约 40 美元。寄件许可和实际价格都要逐单确认。',[
+['先确认能不能寄','先查发卡行、邮箱、承运商和目的地的寄送限制。确认允许后，再问邮箱能否接收预付面单、保持信封密封及收取多少包装和处理费。'],
+['询价时用实际包装信息','确认收件地址和联系电话，使用真实重量与尺寸，按实际内容填写海关申报信息。比较承运报价时计入邮箱额外费用。'],
+['保留交接记录','Ray 当时将面单及所需单据交给邮箱代贴，随后核对承运扫描记录。沟通中无需展示卡号、安全码或拆封照片。']], [['阅读 X 长文',X+'2105476872884924483']],['hilton'])
+const extras={
+peanut:{title:'Peanut 身份验证通过后，美元账户在哪？',source:'Ray 手记',answer:'看到 ID verified 后，回到首页检查 Bank transfer。Ray 这次开通了美元收款账户，实体卡仍提示所在地区暂不支持。',steps:[['注册与验证','按实际情况填写居住地和国籍，检查可用功能，设置用户名、通行密钥和邮箱。使用护照时，Ray 被要求补交显示完整姓名和现居地址的证明。'],['找到美元账户入口','如 Bank transfer 显示 Action needed，按提示核对服务商条款和资金来源。回首页依次选择 Add、Add money、Open an account、USD、Open USD account。'],['确认结果','看到 USD account ready 后，打开 See bank details 查看收款资料。收款前另查 Who can pay 和服务条款。']],links:[['Peanut 官方美元收款说明','https://peanut.me/en/deposit/from-usd-account']],next:['hilton']}}
+const marks={amex:'AM<br>EX',schwab:'charles<br>schwab',tello:'tello',ibkr:'IBKR',gba:'信银<br>国际',ship:'UPS'}
+marks.hsbc='<svg width="36" height="22" viewBox="0 0 60 30"><path fill="#db0011" d="M0 15 15 0V30ZM15 0 30 15 45 0ZM15 30 30 15 45 30ZM45 0V30L60 15Z"/></svg>'
+const detail=$('detail'),q=$('q'),stage=$('stage')
+let cat='cards',savedOnly=false,saved=new Set()
+try{saved=new Set(JSON.parse(localStorage.rayBooks||'[]'))}catch{}
+const safe=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+function bookmark(id){const g=find(id);return '<button class="book" data-save="'+id+'" aria-label="收藏《'+g.title+'》" aria-pressed="'+saved.has(id)+'" onclick="save(this.dataset.save)">'+icon('bookmark',21)+'</button>'}
+function save(id){saved.has(id)?saved.delete(id):saved.add(id);try{localStorage.rayBooks=JSON.stringify([...saved])}catch{};document.querySelectorAll('[data-save="'+id+'"]').forEach(a=>a.setAttribute('aria-pressed',saved.has(id)));if(savedOnly)render()}
+const find=id=>guides.find(g=>g.id===id)||(Object.hasOwn(extras,id)?extras[id]:null)
+const normalize=s=>s.toLowerCase().normalize('NFKC').replace(/[\s，？。！、\-·]/g,'')
+function fields(g){return [g.title,g.keys+' '+cats[g.cat]+' '+g.stage,g.summary,g.answer+' '+g.steps.flat().join(' ')] .map(normalize)}
+const terms=['地址证明','绑卡','小白卡','嘉信','香港','汇丰','美卡','港卡','英卡','开户','激活','申请','补件','入金','转运','银行','美国','英国','信用卡','学生','银行卡','美股券商','美股','券商','理财','盈透','材料','电话','验证','收款','账单','证明','手机','号码','转寄','被拒','信银','运通','希尔顿'].sort((a,b)=>b.length-a.length)
+function pieces(str){
+let s=normalize(str).replace(/[?？!！]/g,'').replace(/怎么办|怎么|如何|哪里|哪份|不能|能不能|能用|能开|能否|可以用|没有|需要哪些|需要什么|查一下|怎么查|不了|失败了|在哪|需要|哪[些里]|什么|可以|能否|我的|的|吗|要不要|准备好|操作|教程|指南|办理|开通了|还没/g,'')
+let arr=[]
+while(s){let t=terms.find(x=>s.startsWith(x))||s.match(/^[a-z0-9]+/)?.[0]||s.match(/^[^a-z0-9]+/)?.[0];if(!t)break
+if(!terms.includes(t)&&t.length>1&&!/[a-z0-9]/.test(t)){let cut=[...t].findIndex((_,i)=>i>0&&terms.some(k=>t.slice(i).startsWith(k)));if(cut>0)t=t.slice(0,cut)}
+arr.push(t);s=s.slice(t.length)}
+return arr}
+function score(g,query){
+let f=fields(g),raw=normalize(query);if(!raw)return 1;if(raw==="账户解封")return g.section==="dp"?1:0;if(raw==="美国地址")return g.section==="address"?(g.id==="atmb"?2:1):0
+let tokens=query.split(/[\s,，]+/).flatMap(piece=>pieces(piece)).filter(Boolean)
+if(!tokens.length)tokens=[raw]
+if(normalize(g.keys).includes(raw)||normalize(g.title).includes(raw))return 90
+let total=0
+for(let t of tokens){let i=f.findIndex(v=>v.includes(t));if(i<0)return 0;total+=[10,7,4,1][i]}
+return total+(f.some(v=>v.includes(raw))?20:0)
+}
+const paypal='https://www.paypal.com/us/cshelp/article/how-do-i-remove-a-limitation-from-my-account-help535',wise='https://wise.com/help/articles/1e5Yyfl91yUaDNGkBNcEhw/what-should-i-do-if-my-account-is-restricted',rev='https://help.revolut.com/help/profile-and-plan/security-and-personal-data/my-account-is-locked/why-is-my-account-locked/'
+function note(id,cat,brand,stage,title,summary,keys,steps,links,next=[],source='官方整理'){
+guide(id,cat,brand,stage,title,summary,keys,source,summary,steps,links,next)}
+note('revolut','us','revolut','开户申请','美区 Revolut 如何申请实体卡？','在美区账户中查看可选卡片、寄送地址及配送费。','美卡 美国 revolut 美区开户 借记卡 debit 实体卡',[
+['确认账户','在 Revolut App 的卡片页面添加实体卡，选择关联账户。检查个人资料和收件地址。'],
+['选择卡面并核对费用','滑动查看可选卡种及样式。不同卡种对应的支付网络可能不同。核对配送方式、费用和预计送达日期后再确认。']], [['Revolut 美国订卡指南','https://help.revolut.com/en-US/help/cards/card-order/physical-card/ordering-a-physical-card/']],['revdp'])
+note('nu','us','nu','准备材料','NU Bank 美国信用卡申请前看什么？','美国版 Nu Credit Card 由 Lead Bank 发行。申请前先核对美国站的产品条款。','美卡 美国 美区 nu bank nubank 信用卡 紫卡 mastercard',[
+['核对美国版产品','打开 Nu 美国官网，查找 Nu Credit Card。核对发卡银行、账户要求和申请资格。'],
+['查看费用与返现','查看申请页列明的利率和费用，区分信用卡消费返现与存款账户的利息条件。']], [['Nu 美国信用卡官网','https://nu.com/us/en/credit']],['platinum'])
+note('za','hk','za','开户申请','ZA Card 开卡与实体卡使用','香港众安银行的 Visa 扣账卡。先查账户状态，再核对开卡、实体卡和取现功能。','香港 港卡 众安 众安银行 ZA Bank 借记卡 扣账卡 开户',[
+['账户与卡片分开核实','登录本人 ZA Bank 账户，查看 ZA Card 开卡入口及适用资格。开立银行账户与申请实体卡分别查看进度。'],
+['实体卡使用前','核对寄送地址和费用，收到实体卡后按 App 提示激活。境外取现前另查提款设置、限额、手续费及当地 ATM 费用。']], [['ZA Card 产品页','https://bank.za.group/za-card']],['hkapp'])
+note('wise','global','wise','开户申请','Wise 如何开通收款账户信息？','注册完成后还要核对币种和当地可用功能。首次开通收款资料时，按要求完成验证。','wise开户 跨境收款 转账 美元 英镑 英国 收款账户',[
+['找到需要的币种','登录个人账户，选择想收款的币种，查看能否开通收款账户信息。按实际所在地区和账户类型核对可用性与费用。'],
+['完成首次核验','按要求提交本人身份证件照片并完成人脸验证。开通后，再核对收款人名称、账户资料和可接收的付款类型。']], [['Wise 收款账户说明','https://wise.com/help/articles/2978028/how-do-i-open-account-details-to-receive-money']],['wiserisk','peanut'])
+note('paypal','us','paypal','开户申请','美区 PayPal 个人账户如何注册？','核对所在地区和账户类型，准备姓名、地址、电话及电子邮箱。','paypal开户 美区贝宝 美国 贝宝 美国账户 支付 钱包',[
+['先确认账户所在地区','这里引用美国个人账户帮助页。按真实居住地确认适用服务，选择个人账户或符合用途的商业账户。'],
+['完成注册与验证','根据页面提供姓名、地址、手机号和邮箱，设置密码并按提示验证。需要付款时，在钱包里添加账户支持的银行卡或银行账户。']], [['PayPal US 注册说明','https://www.paypal.com/us/cshelp/article/what-information-is-required-to-open-a-personal-paypal-account%E2%80%AF-help328']],['ppdp','peanut'])
+note('pnc','us','pnc','开户申请','PNC 支票账户怎么选？','比较 Simple Checking 和 Virtual Wallet，先核对月费和账户构成。','美国银行 pnc开户 美国开户 储蓄 美国账户 账单 美卡开户',[
+['看懂账户名称','Simple Checking 是单独的支票账户。查看 Virtual Wallet 时，留意 Spend 以及可选的 Reserve 和 Growth 分别对应哪些功能。'],
+['核实实际条件','在产品页按实际地区查月费、减免条件和开户渠道。申请前核对身份、居住地址及税号要求，开户后保存银行出具的月结单。']], [['PNC 支票账户对照','https://www.pnc.com/en/personal-banking/banking/checking.html']],['hilton','wells'])
+note('wells','us','wells','开户申请','Wells Fargo 开户要带哪些文件？','以 Everyday Checking 为例，区分线上和网点要求，核对身份证件与住址文件。','富国银行 wells fargo wellsfargo 美国账户 美卡开户 美国开户 地址证明 线下 网点',[
+['先选办理渠道','打开银行的开户清单，对照 online 与 at a branch 两部分。核对证件、税务识别号、本人手机和居住地址要求。'],
+['到分行前检查','核对主要和辅助证件的可接受组合。可能还需本人名下的独立住址证明，如公用事业账单或租约。无美国税号时按非美国公民的具体条款向分行核实。']], [['富国银行开户材料','https://www.wellsfargo.com/checking/everyday/identification-required-to-open/']],['pnc','checking'])
+note('premier','hk','hsbc','开户申请','汇丰卓越理财，开户前先看哪些条件？','以香港 HSBC Premier 为例，区分新开户、现有客户升级和跨境服务。','香港汇丰 汇丰香港 汇丰卓越 hsbc卓越 港卡开户 premier 卓越理财 账户管理费 降级',[
+['先看本地产品页','选择香港站的卓越理财，核对申请资格、全面理财总值计算方式、低额结存服务费与豁免条款。短期活动需另外确认结束时间。'],
+['选择开户或升级','新客户可查手机开户或预约分行。已有香港汇丰账户的读者先查升级选项。跨地区服务仍需确认目的地银行是否接受申请。']], [['汇丰香港卓越理财','https://www.hsbc.com.hk/zh-cn/accounts/products/premier/'],['环球银行服务','https://www.hsbc.com.hk/zh-cn/premier/global-banking/']],['hkapp','pulse','checking','cnapp'])
+note('hangseng','hk','hangseng','开户申请','恒生银行手机开户与到港验证','按申请时身处内地或香港选择流程，提前检查通行证、NFC 和出入境记录。','恒生开户 恒生银行 香港银行 港卡开户 身份验证 hang seng 到港 预申请',[
+['先按所在地选路径','打开恒生手机开户页，查阅与本人证件、居住地和当前位置相符的流程。若在内地预申请，留意申请结果中的到港期限。'],
+['到港完成验证','按适用流程使用支持 NFC 的手机读取往来港澳通行证，依指示上传出入境记录及完成身份认证。收到开户成功通知后再登记网上银行。']], [['恒生手机开户指南','https://www.hangseng.com/zh-hk/personal/banking/account-opening/mobile/']],['hkapp','premier'])
+note('atmb','address','ship','准备材料','Anytime Mailbox：美卡第一步，人在国内，怎么筛选一个干净的美国地址？','选网点、查身份验证要求，再确认转寄、代贴面单和保管费用。','atmb 邮箱 美国地址 转运 转寄 USPS 1583 虚拟邮箱',[
+['选择收件点','按网点核对可接收的物品、代收扫描费、保管期限和国际转寄能力。不同网点服务可能不同。提前询问是否接受自购面单。'],
+['核实身份','按服务商和网点说明准备 USPS Form 1583 及适用证件，通常涉及带照片的身份证件和现住址证明。'],
+['区分用途','代收地址用于收件。银行要求提供实际住宅地址时，填写真实住所。先向发件机构确认是否接受代收地址和转寄。']], [['Anytime Mailbox 官方问答','https://www.anytimemailbox.com/renter/faq']],['ship'])
+note('revdp','dp','revolut','已恢复','Revolut 限制超过 100 天后恢复','发帖者称两次按要求填写职业与收入信息，后来发现账户恢复，未收到明确原因。','revolut 解封 dp 风控 账户受限 恢复 资金来源 冻结',[
+['限制与补件','一位 Reddit 用户自述，日常消费账户使用多年后受限，订阅受到影响。其先后两次在 App 内填写职业和收入信息，并多次联系支持。'],
+['结果与缺失信息','作者后续更新称恢复访问。原帖标题写明已超过 100 天，但更新时间有疑点，无法核实精确周期或哪项操作导致恢复。'],
+['官方渠道','Revolut 提醒用户在 App 所指定的步骤内提交所需文件。仅按本人账户实际通知处理。']], [['Reddit 当事人自述','https://www.reddit.com/r/Revolut/comments/1pw5cu3/revolut_account_restricted_for_over_100_days/'],['Revolut 官方说明',rev]],['revolut','ppdp'],'社区自述')
+note('ppdp','dp','paypal','已恢复','PayPal 数字作品收款受限后恢复','一位插画相关从业者在回帖中提到，提交了委托约定、草图、交付成果和客户反馈。','paypal 解封 dp 风控 限制 恢复 冻结 数字服务 申诉',[
+['案例来源','2026 年 4 月 25 日，一位游戏界面设计师在 Reddit 讨论串里分享自己的经历。以下为该回帖人的自述，原帖作者的申请结果另计。'],
+['补件与结果','回帖人称，按要求提供了身份证件和能说明工作内容、交易与交付的材料，并解释个人副业情况。对方自述不足一天恢复，具体审核原因未经证实。'],
+['官方处理入口','从 PayPal 官网或 App 登录，检查调解中心的限制和待办事项。核对真实交易，按要求提交文件。只收到邮件却查不到限制时，先通过官方渠道确认邮件真伪。']], [['Reddit 讨论与回帖','https://www.reddit.com/r/paypal/comments/1sutgp3'],['PayPal 调解中心说明',paypal]],['paypal','revdp'],'社区自述')
+note('wiserisk','dp','wise','官方指引','Wise 账户受限，如何查看补件要求？','查看应用内通知和注册邮箱，按指定入口回复。此条为官方流程，未收录个人解封结果。','wise 解封 dp 风控 受限 申诉 冻结 补件',[
+['检查待办事项','进入本人 Wise 账户并查看邮件，确认需要说明的事项、上传渠道和期限。只提交平台实际要求的真实材料。'],
+['跟进处理','保留已提交的时间和回执，检查是否有新要求。Wise 说明客服无法通过电话直接解除限制或加速审核。']], [['Wise 官方限制说明',wise]],['wise'])
+findGuide('pulse').links.unshift(['汇丰 Pulse 官方页','https://www.hsbc.com.hk/zh-cn/credit-cards/compare/unionpay-pulse-dual-currency/'])
+findGuide('hilton').links.unshift(['Hilton Honors Card 官方页','https://www.americanexpress.com/us/credit-cards/card/hilton-honors/'])
+findGuide('gba').links.push(['信银官方用卡指南（PDF）','https://www.cncbinternational.com/_document/personal/credit-cards/sc/credit-card-service-guide.pdf'])
+function findGuide(id){return guides.find(g=>g.id===id)}
+const sections={cards:'卡片',accounts:'账户',sim:'eSIM',address:'美国地址及转运',dp:'解封 DP',all:'全部教程'}
+const groups={cards:['全部','港卡','美卡'],accounts:['全部','美股券商','香港银行','美国银行','内地银行','收付平台'],sim:['全部','准备材料','激活使用'],address:['全部','美国地址','转运寄送'],dp:['全部','社区案例','官方指引'],all:['全部','准备材料','开户申请','审核补件','激活使用']}
+note('platinum','us','c1','准备材料','Capital One Platinum 申请前怎么核对卡种？','对照产品全名，再看申请页面是否有押金要求。','C1 CapitalOne 美国白金卡 美卡 首卡',[
+['确认产品全名','在 Capital One 信用卡目录中找到 Platinum，核对名称里是否还有 Secured。记录自己实际申请的版本。'],
+['核对申请页面','查看费用表中的年费、利率以及押金说明，确认申请页面与所选版本一致。']], [['Capital One 信用卡目录','https://www.capitalone.com/credit-cards/']],['ship','hilton'],'卡片资料')
+note('discover','us','disc','准备材料','Discover 美国国旗卡面对应哪款卡？','这张卡面能确认品牌，具体产品版本还需看申请页或账单。','Discover 国旗卡 美国国旗 美卡',[
+['查产品名','申请前查看 Discover 产品页面上的完整名称。已经持卡时，可以对照账户内的产品名称或开卡文件。'],
+['核实权益','用确认后的产品名称核对对应的返现条款和费用，避免把其他卡种的权益套用到这张卡上。']], [['Discover 信用卡目录','https://www.discover.com/credit-cards/']],['platinum'],'卡片资料')
+Object.assign(marks,{c1:'C1',disc:'D'})
+findGuide('discover').next=['dpsofi','dppass']
+findGuide('discover').steps.push(['Ray 的返现记录','关联文章讨论 Discover it Cash Back 的返现活动。卡面无法确认产品版本，活动有效期及资格请另查。'])
+findGuide('platinum').steps.push(['已持卡用户','Ray 的原帖记录了 Platinum 升级返现卡的经历。登录本人账户核对是否有可用升级选项。'])
+const cards=[
+['platinum','Capital One Platinum','美卡','Platinum 系列'],
+['discover','Discover','美卡','美国国旗卡面'],
+['pulse','汇丰 Pulse','港卡','银联双币信用卡','PULSE','#311532','#ed225b'],
+['gba','信银 GBA','港卡','大湾区双币信用卡','GBA','#082c62','#168baf'],
+['revolut','Revolut','美卡','美国版 · 借记卡','Revolut','#0b1019','#686f87'],
+['nu','NU Bank','美卡','美国版 · 信用卡','nu','#58109c','#b723ff'],
+['hilton','Hilton Honors American Express Card','美卡','希尔顿小白卡','Hilton Honors','#305586','#759ad7'],
+['za','ZA Card','港卡','众安银行 · Visa 扣账卡','ZA','#04775d','#33d789']]
+cards.sort((a,b)=>['pulse','gba','hilton','platinum','discover','revolut','nu','za'].indexOf(a[0])-['pulse','gba','hilton','platinum','discover','revolut','nu','za'].indexOf(b[0]))
+note('crs','broker','schwab','准备材料','嘉信理财延伸阅读｜CRS 是什么？','账户不到 100 万美元、投资没赚钱，分别涉及哪些申报和税务问题？','嘉信理财 Schwab CRS 税务 信息交换 纳税 美股',[],[],['international','link'],'Ray 手记')
+const accounts=[['international','Charles Schwab 嘉信理财','美股券商','纯血美股券商，内地资料全程网上开户经验',['international','link','crs']],['wise','Wise','收付平台','多币种账户，跨境收付款神器'],['paypal','PayPal','收付平台','美区支付神器，符合条件可申领 Debit Card'],['peanut','Peanut','收付平台','USDC 转法币，美元、欧元、英镑账户，美区 DD 神器'],['pnc','PNC','美国银行','新人友好，开户奖励 $100–$400'],['wells','Wells Fargo 富国银行','美国银行','合资格 DD 满 $1,000，奖励 $500'],['premier','HSBC 卓越理财','香港银行','香港汇丰开户、升级与到港激活',['premier','hkapp']],['hangseng','恒生银行','香港银行','Global Transfer，美区必备'],['ibkr','IBKR 盈透证券','美股券商','纯血美股券商，海外开户需核对境外地址证明要求'],['cnapp','HSBC CN 汇丰中国','内地银行','0 开账户与同步申请海外汇丰，需确认资格'],['checking','HSBC US 美国汇丰','美国银行','支票账户线上申请条件']]
+note('dpsofi','dp','disc','已恢复','Discover 还款后受限，SoFi 三方通话核验','群友分享了还款后通过银行三方通话确认账户归属的经历。','Discover 解封 风控 还款 SoFi',[
+['核验经过','当事人联系 Discover 后，通过 Capital One App 核验身份，再接入 SoFi 客服确认还款账户归属。'],
+['处理结果','当事人称通话不到五分钟即解除限制。实际处理方式以本人账户通知为准。']],[],['discover','dppass'],'社区自述')
+note('dppass','dp','disc','已恢复','Discover 新卡受限，补交护照后恢复','一位持卡人反馈，新卡添加到 Capital One App 后显示 Restricted。','Discover 解封 风控 护照 新卡',[
+['核验经过','当事人致电客服，转至 Discover 信用卡部门，按本人申请对应的官方流程完成身份验证及护照上传。'],
+['处理结果','当事人称通话约 28 分钟后恢复使用。该案例无法说明所有申请都只需护照。']],[],['discover','dpsofi'],'社区自述')
+const accountIntros=new Map(accounts.flatMap(([id,name,group,desc,ids])=>(ids||[id]).map(key=>[key,desc])))
+const accountNote='开户资格及地址证明要求因地区而异。奖励为活动记录，DD 指直接存款，是否符合奖励条件以当期条款为准。'
+const fronts={sim:[['compatible','Tello 设备兼容性','准备材料','美国手机号'],['activate','Tello eSIM 激活','激活使用','美国手机号']],address:[['atmb','Anytime Mailbox','美国地址','美卡第一步，人在国内，怎么筛选一个干净的美国地址？'],['ship','Pirate Ship','转运寄送','5张美卡一周寄回国内只要31🔪？']],dp:[['dppass','Discover 新卡受限','社区案例','护照核验 · 已恢复'],['dpsofi','Discover 还款后受限','社区案例','三方通话 · 已恢复'],['revdp','Revolut 账户恢复','社区案例','限制逾 100 天 · 自述已恢复'],['ppdp','PayPal 收款限制解除','社区案例','数字服务 · 自述已恢复'],['wiserisk','Wise 账户受限','官方指引','补件与跟进渠道']]}
+Object.assign(extras.peanut,{id:'peanut',cat:'extra',stage:'开户申请',brand:'extra',summary:'美元收款资料、身份验证和实体卡资格，分三步检查。',keys:'peanut 美元收款账户 美元开户 账户 收款'})
+guides.push(extras.peanut)
+Object.assign(marks,{wise:'Wise',paypal:'PayPal',pnc:'PNC',wells:'WELLS<br>FARGO',hangseng:'恒生',revolut:'R',nu:'nu',za:'ZA',extra:'P'})
+Object.assign(paths,{cards:paths.us,accounts:paths.hk,address:'M2 6h12v12H8m-5 0H2V6m12 4h4l4 5v3h-2m-6 0h2M8 18a2.3 2.3 0 1 1-4.6 0 2.3 2.3 0 0 1 4.6 0Zm12 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z',dp:'M6 11h12q2 0 2 2v6q0 2-2 2H6q-2 0-2-2v-6q0-2 2-2Zm1 0V7a5 5 0 0 1 10 0m-5 8v2'})
+const catalogs={cards,accounts,...fronts}
+for(const [section,rows] of Object.entries(catalogs)){
+ for(const [id,name,tag,sub,ids] of rows){
+ const list=Array.isArray(ids)?ids:[id]
+ for(const slug of list){const g=findGuide(slug);g.keys+=' '+name+' '+tag+' '+sub+' '+sections[section];g.section=section;g.product=name}
+ }}
+findGuide('amex').keys+=' 美国信用卡 美卡 申卡'
+findGuide('hilton').next=['amex','ship']
+findGuide('international').next=['link','ibkr']
+findGuide('link').links.push(['Ray 的嘉信入金路径比较器','https://schwab-paths-20261019.briskgem1.chatgpt.site'])
+marks.extra='<img alt="" width="46" height="46" src="guide-assets/c0eb4b13a069bfd7.jpeg">'
+findGuide('peanut').links.push(['App Store','https://apps.apple.com/us/app/id6786373552'])
+marks.pnc='<img alt="" width="46" height="46" src="guide-assets/71060e0daee7c29e.jpeg">'
+findGuide('pnc').links.push(['App Store','https://apps.apple.com/us/app/id303113127'])
+marks.ibkr='<img alt="" width="46" height="46" src="guide-assets/c5bebc67d590644f.jpeg">'
+findGuide('ibkr').links.push(['App Store','https://apps.apple.com/us/app/id454558592'])
+marks.hangseng='<img alt="" width="46" height="46" src="guide-assets/ebdc9af0a76b8979.jpeg">'
+findGuide('hangseng').links.push(['App Store','https://apps.apple.com/hk/app/id1039256353'])
+const highlights={
+ pulse:'基础返现 4.4%，最高可达 15.4%。',
+ gba:'返现 10%，每月一笔合资格消费可返 400 港币。',
+ discover:'指定类别返现 5%，首年返现翻倍。',
+ revolut:'开户奖励最高 150 美元。',
+ nu:'消费返现 1.5%–2%。',
+ za:'消费可享 1.5% 股票回赠。'
+}
+const benefitNote='优惠可能限时或需报名，适用资格、消费门槛及回赠上限以发卡机构当期条款为准。'
+for(const [id,copy] of Object.entries(highlights)){
+ const guide=findGuide(id)
+ guide.highlight=copy
+ guide.summary=copy+' '+guide.summary
+}
+const benefits={pulse:'现金返现',gba:'现金返现',discover:'现金返现',hilton:'酒店积分'}
+for(const [id] of cards){
+ const g=findGuide(id)
+ g.badges=['无年费',benefits[id]].filter(Boolean)
+ g.keys+=' '+g.badges.join(' ')+' 免年费'
+}
+function badges(g){
+ if(!g.badges)return ''
+ return '<div class="badges">'+g.badges.map(t=>'<span data-tag="'+t+'">'+t+'</span>').join('')+'</div>'
+}
+findGuide('atmb').brand='atmb';
+marks.atmb='<img alt="" width="46" height="46" src="guide-assets/6132f98f09b6f15f.jpeg">';
+marks.ship='<img alt="" width="46" height="46" src="guide-assets/a683d82ce0d80a3d.png">';
+marks.disc='<img alt="" width="46" height="46" src="guide-assets/27dd52ffe6ffedd2.jpeg">';
+marks.revolut='<img alt="" width="46" height="46" src="guide-assets/c131eb0c436dd67e.jpeg">';
+marks.paypal='<img alt="" width="46" height="46" src="guide-assets/f7d0f6c53f8aba37.jpeg">';
+marks.wise='<img alt="" width="46" height="46" src="guide-assets/23a356b440ebab84.jpeg">';
+marks.tello='<img alt="" width="46" height="46" src="guide-assets/80bcf4e47a8c6c5e.jpeg">';
+const officialImages={"nu":"guide-assets/dc685e8de3c7824d.png","pulse":"guide-assets/e9bc5836ea9aff80.png","platinum":"guide-assets/a57a79e7a1b15a38.png","discover":"guide-assets/e80b1ce4ed403f4e.png","hilton":"guide-assets/13f65ffb523501e9.png","gba":"guide-assets/0fd5f3e7c5065422.png","revolut":"guide-assets/a2a32cf1b74d913d.png","za":"guide-assets/d7dcf516cf89bf2b.png"}
+function bankcard(row){let [id,name]=row;return officialImages[id]?'<img class="bank-art" alt="'+name+'" src="'+officialImages[id]+'">':''}
+function tile(row,date,matched){let [id,name,tag,sub,ids]=row;id=matched||id;let g=find(id),credit=cat==='cards',act=cat==='dp'||cat==='sim'||cat==='address'
+let text=act?g.summary:cat==='accounts'?sub:g.highlight||({platinum:'申请前核对版本和押金要求',hilton:'ITIN 申请与三份地址证明复盘'})[id]
+return '<article class="post '+(credit?'credit':'')+'">'+(credit?'<div class="face">'+bankcard(row)+bookmark(id)+'</div><div class="label">'+tag+' · '+sub+'</div>':'<div class="row"><span class="mark '+g.brand+'">'+marks[g.brand]+'</span><span class="cat">'+tag+'</span>'+bookmark(id)+'</div>')+'<h3><a href="#'+id+'">'+name+'</a></h3>'+badges(g)+'<p>'+text+'</p><div class="meta">'+type(g)+stamp(date)+'</div></article>'
+}
+// X post IDs and publication dates in Asia/Shanghai
+const revisions = {"hilton": ["2133774499678204245", "2026-12-18"], "pulse": ["2105860519420936211", "2026-10-02"], "gba": ["2106398937439772987", "2026-10-03"], "revolut": ["2130829562041024577", "2026-12-10"], "nu": ["2134204243112505369", "2026-12-19"], "platinum": ["2133896616113574024", "2026-12-18"], "discover": ["2135315716337471506", "2026-12-22"], "peanut": ["2132296559165575648", "2026-12-14"], "pnc": ["2123946166983516626", "2026-11-21"], "hangseng": ["2131369189193744432", "2026-12-11"], "wells": ["2134157596152221740", "2026-12-19"], "link": ["2133178259001229363", "2026-12-16"], "activate": ["2134814020352041441", "2026-12-21"], "hkapp": ["2107254450045981092", "2026-10-06"], "ship": ["2105476872884924483", "2026-10-01"], "atmb": ["2131961226356003263", "2026-12-13"], "premier": ["2134275398892732433", "2026-12-19"], "dpsofi": ["2135630801069117733", "2026-12-23"], "dppass": ["2135678532344762371", "2026-12-23"], "international": ["2110295236878758390", "2026-10-14"], "crs": ["2117446937268134375", "2026-11-03"]}
+for(const g of guides){
+ const entry=revisions[g.id]
+ g.updated=entry?.[1]||''
+ if(entry&&!g.links.some(l=>l[1]===X+entry[0]))g.links.unshift(['Ray 的 X 原文',X+entry[0]])
+}
+const term=$('term'),period=$('period'),since=$('since'),until=$('until'),sortBy=$('sortBy')
+function clearLocal(){for(const el of [term,period,since,until,sortBy])el.value=''}
+function resetFilters(){clearLocal();filter='全部';stage.selectedIndex=0;q.value='';render()}
+$('clearFilters').onclick=resetFilters
+for(const el of [period,since,until,sortBy])el.onchange=render
+term.oninput=e=>{if(!e.isComposing)render()}
+term.oncompositionend=render
+function range(now=new Date()){
+ if(period.value==='custom')return [since.value,until.value]
+ if(!period.value)return ['','']
+ const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+ const start=new Date(now);start.setDate(start.getDate()-Number(period.value)+1)
+ return [iso(start),iso(now)]
+}
+function stamp(date){if(!date)return '<span class="nodate">暂无 X 日期</span>';return '<time datetime="'+date+'">X 发布 '+date.replaceAll('-','.')+'</time>'}
+function setGroup(val){filter=val;render()}
+function choose(k){clearLocal();cat=k;savedOnly=false;filter='全部';stage.selectedIndex=0;q.value='';render()}
+function home(){choose('cards');window.scrollTo(0,0)}
+function jump(){if($('tabs').getBoundingClientRect().top>innerHeight*.45||$('tabs').getBoundingClientRect().top<0)$('tabs').scrollIntoView({block:'start'})}
+function favorites(){if(savedOnly)return home();choose('all');savedOnly=true;render();jump()}
+function search(v){clearLocal();cat='all';filter='全部';savedOnly=false;stage.selectedIndex=0;q.value=v;render()}
+let filter='全部'
+function render(){
+let query=q.value.trim(),catalog=cat!=='all'&&!savedOnly&&!query
+$('bounds').hidden=period.value!=='custom'
+const [start,end]=range(),invalid=start&&end&&start>end
+const scoped=term.value.trim()
+const candidates=catalog?catalogs[cat].filter(r=>filter==='全部'||r[2]===filter):guides.filter(g=>(!savedOnly||saved.has(g.id))&&(!stage.selectedIndex||g.stage===stage.value))
+const rows=[]
+for(const item of candidates){
+ const docs=catalog?(Array.isArray(item[4])?item[4]:[item[0]]).map(find):[item]
+ const hits=docs.filter(g=>(!(start||end)||g.updated)&&(!start||g.updated>=start)&&(!end||g.updated<=end)&&score(g,query)&&score(g,scoped))
+ if(!hits.length)continue
+ hits.sort((a,b)=>b.updated.localeCompare(a.updated))
+ rows.push({item,matched:hits[0].id,date:hits[0].updated,rank:Math.max(...hits.map(g=>score(g,query)+score(g,scoped)))})
+}
+rows.sort((a,b)=>(sortBy.value&&!!a.date!==!!b.date?Number(!!b.date)-Number(!!a.date):0)||(sortBy.value?(sortBy.value==='asc'?1:-1)*a.date.localeCompare(b.date):0)||b.rank-a.rank)
+$('tabs').innerHTML=Object.entries(sections).map(([id,label])=>'<button aria-pressed="'+(cat===id&&!savedOnly)+'" class="'+(cat===id&&!savedOnly?'active':'')+'" data-cat="'+id+'" onclick="choose(this.dataset.cat)">'+icon(id,21)+label+'</button>').join('')
+$('library').classList.toggle('active',!savedOnly)
+$('favs').classList.toggle('active',savedOnly)
+$('favs').setAttribute('aria-pressed',savedOnly)
+$('heading').textContent=savedOnly?'我的收藏':query?'搜索结果':({cards:'卡片库',accounts:'账户目录',dp:'解封 DP 整理'})[cat]||sections[cat]
+$('count').textContent=rows.length+(catalog?(cat==='cards'?' 张':cat==='accounts'?' 个':' 篇'):' 篇')
+stage.parentElement.style.display=catalog?'none':'flex'
+$('filters').innerHTML=catalog?groups[cat].map(s=>'<button class="'+(s===filter?'active':'')+'" aria-pressed="'+(s===filter)+'" onclick="setGroup(this.textContent)">'+s+'</button>').join(''):''
+$('notice').innerHTML=query?'<div class="result" style="overflow-wrap:anywhere">全站搜索「'+safe(query)+'」<button class="reset" onclick="choose(\'all\')">清空搜索</button></div>':savedOnly?'<div class="result">收藏保存在当前浏览器。<button class="reset" onclick="choose(\'all\')">返回教程库</button></div>':cat==='dp'?'<div class="result">DP 为用户分享的个案。共收录 4 条社区自述和 1 篇官方指引，处理时长仅供参考。</div>':''
+if(catalog&&cat==='accounts')$('notice').innerHTML+='<div class="offer-note">'+accountNote+'</div>'
+if(catalog&&cat==='cards'&&rows.some(r=>highlights[r.matched]))$('notice').innerHTML+='<div class="offer-note">'+benefitNote+'</div>'
+if(invalid)$('notice').innerHTML='<div class="result" role="alert">开始日期不能晚于结束日期。</div>'
+else if(period.value||sortBy.value)$('notice').innerHTML+='<div class="result">按关联 X 原文的北京时间筛选。多篇教程取最近匹配的一篇，未关联的条目不参与日期范围筛选。</div>'
+$('grid').innerHTML=rows.map(({item:g,date,matched})=>catalog?tile(g,date,matched):'<article class="post"><div class="row"><span class="mark '+g.brand+'" aria-hidden="true">'+(marks[g.brand]||'P')+'</span><span class="cat">'+(g.section==='dp'?'解封 DP':g.section==='address'?'美国地址及转运':cats[g.cat]||g.product||'跨境收款')+' · '+g.stage+'</span>'+bookmark(g.id)+'</div><h3><a href="#'+g.id+'">'+g.title+'</a></h3>'+badges(g)+'<p>'+g.summary+'</p><div class="meta">'+type(g)+stamp(date)+'</div></article>').join('')||'<div class="empty"><b>'+(savedOnly&&!saved.size?'还没有收藏的教程':'没有找到匹配的教程')+'</b><p>'+(savedOnly&&!saved.size?'点右上角的书签，方便下次接着看。':'清除筛选，或试试「地址证明」「嘉信」「Tello」。')+'</p><button class="reset" onclick="resetFilters()">重置筛选</button></div>'
+}
+function type(g){if(g.source==='卡片资料')return '<span class="type">卡片资料</span>';let real=g.source!=='官方整理'&&g.source!=='社区自述';return '<span class="type '+(real?'real':'')+'">'+icon(real?'real':'doc',16)+(real?'Ray 实测':g.source==='社区自述'?'社区自述':'官方指南')+'</span>'}
+const covers={"2131961226356003263": ["🇺🇸 想办美卡却没有美国地址？没如何用 GPT 6.3 在5分钟内筛选合适的收件地址？省下900¥｜美卡系列 Vol.01", "guide-assets/f205882d78109323.jpeg"], "2110295236878758390": ["内地居民如何开通嘉信理财？20min线上开户全流程＋高频Q&A｜嘉信入门①", "guide-assets/7e3ad947cd7d8701.jpeg"], "2117446937268134375": ["CRS是什么？不赚钱就不用交了？100万以下不用管？一次讲清楚", "guide-assets/e723f799418ed513.jpeg"],"2105476872884924483": ["PirateShip海盗船折扣打单 最低26刀转运回国 UPS官方3折 ATMB低价转运回国｜美卡系列 Vol.06", "guide-assets/89abe6f927edc2a3.jpeg"], "2131369189193744432": ["🇭🇰 恒生银行收紧后 2026.12 最新开户指南｜内地线上申请＋赴港激活，全程无需到分行！ ", "guide-assets/a6ad03186df2d18b.jpeg"], "2132296559165575648": ["🥜 全推特都在冲的 Peanut，最新开户教程来了！手把手教你拿下美元收款账户 | U卡教程 Vol.01", "guide-assets/0ce4ca049c94d47f.jpeg"], "2130829562041024577": ["2026最新美区Revolut开户教程｜从注册到拿到150🔪开户奖励全流程？Refer没用上怎么补登记？", "guide-assets/97ec7306a7a7033a.jpeg"], "2133178259001229363": ["嘉信理财如何ACH入金｜以最近爆火的低门槛🥜Peanut账户为例｜美股系列 Vol.02", "guide-assets/aead4c92d9676367.jpeg"], "2133774499678204245": ["🇺🇸 ITIN＋三期信报，，被拒后获批？三通电话救回人生第一张 Amex！希尔顿小白卡申请实战｜美卡系列 Vol.04", "guide-assets/a53cb091b806ae8f.jpeg"], "2105860519420936211": ["内地学生申请汇丰Pulse指南｜被拒5—10次后，催了20天终于下卡 ", "guide-assets/c4b683d38d3bcf89.jpeg"], "2134157596152221740": ["富国银行$500开户奖励功率｜从获批、封控、解封到关户完整复盘｜ 美卡系列 Vol.05", "guide-assets/32c8fdeb127fc15c.jpeg"], "2106398937439772987": ["内地学生申请信银GBA｜从失败被卡材料，到成功开户刷满奖励的真实经验", "guide-assets/543a736b692b891a.jpeg"], "2123946166983516626": ["新人友好！美国 PNC 银行开户指南｜400刀开户奖励 + Checking 账户 + 实体借记卡💳", "guide-assets/7038fae251d98cfd.jpeg"]}
+const snippets={"nu": "🇺🇸 Nu Bank 提醒我该消费了，再不刷卡就要失去 4.5% 的存款利率了😂", "platinum": "🇺🇸 Capital One 白金卡居然可以免费升级成返现卡？", "discover": "🇺🇸 Discover 这张无年费信用卡，消费 $500 居然能拿回 $250？！", "activate": "🇺🇸 美区基建第一步，拥有一张自己的美国手机卡！", "hkapp": "CNID在线上申请汇丰香港账户，到港激活时，有如下没人告诉你的技巧：", "premier": "🇭🇰 最近准备去香港激活汇丰卓越理财的朋友，可以考虑去铜锣湾旗舰分行！", "dpsofi": "🇺🇸 Discover 风控解封 DP！通过 SoFi 三方通话，不到 5 分钟成功解封！", "dppass": "🇺🇸 Discover 风控解封DP 2 | 批卡 $3,000，刚添加到 Capital One App 就被风控了？😂"}
+const caseNotes={
+ revdp:'当事人称两次填写职业和收入信息后恢复访问，无法确认哪一步起了作用。',
+ ppdp:'回帖人称提交身份证件和作品交付记录后，不到一天就恢复了收款。',
+ wiserisk:'保留补件回执，留意后续通知。Wise 说明客服无法通过电话加快审核。'
+}
+const postImages={"2134204243112505369": "guide-assets/fab465d4c90719e6.jpeg", "2107254450045981092": "guide-assets/b9f91d03c3e57d58.jpeg", "2135630801069117733": "guide-assets/192e288a92911a3a.jpeg", "2133896616113574024": "guide-assets/7b33a5b1dcbc1eb1.jpeg", "2135678532344762371": "guide-assets/da50adf7a36e97d0.jpeg", "2134814020352041441": "guide-assets/a9694b002369f371.jpeg"}
+function postPreview(g){
+ const id=revisions[g.id]?.[0]
+ const url=id?X+id:g.links.find(([,u])=>u.startsWith('https://'))?.[1]
+ const label=id?'@RayAlwaysDay1 · '+g.updated:caseNotes[g.id]?g.id==='wiserisk'?'Wise 官方指引':'Reddit · 个案摘要':'教程要点'
+ const excerpt=snippets[g.id]||caseNotes[g.id]||g.steps?.[0]?.[1]||g.answer||g.title
+ const content=(postImages[id]?'<img src="'+postImages[id]+'" alt="X 帖子原图">':'')+'<strong>'+safe(excerpt)+'</strong><span><b>'+label+'</b>'+(url?'<em>'+(id?'阅读 X 原帖':caseNotes[g.id]?'查看原文':'查看来源')+'</em>':'')+'</span>'
+ return url?'<a class="longread postSource" target="_blank" rel="noopener noreferrer" href="'+safe(url)+'">'+content+'</a>':'<div class="longread postSource">'+content+'</div>'
+}
+function reading(g){
+ const series=['international','link','crs']
+ if(!series.includes(g.id))return articleCard(g)
+ return [g.id,...series.filter(id=>id!==g.id)].map(id=>articleCard(findGuide(id))).join('')
+}
+function articleCard(g){
+ const url=g.links.find(([,url])=>url.startsWith(X)&&covers[url.slice(X.length)])?.[1]
+ if(!url)return ''
+ const [title,img]=covers[url.slice(X.length)]
+ return '<a class="longread" target="_blank" rel="noopener noreferrer" href="'+url+'"><img src="'+img+'" alt="" decoding="async"><strong>'+safe(title.trim())+'</strong><span><b>@RayAlwaysDay1 · '+g.updated+'</b><em>阅读 X 长文</em></span></a>'
+}
+function links(a){return '<div class="links">'+a.map(([n,u])=>'<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+icon('link',16)+n+'</a>').join('')+'</div>'}
+function show(id){location.hash=id}
+function route(){
+if(['#refer','#writing','#roadmap','#contact'].includes(location.hash)){location.replace('archive.html'+location.hash);return}
+if(location.hash==='#ukapp'){location.hash='cnapp';return}
+let id=location.hash.slice(1),g=find(id),title,body,head
+if(id==='tools'){
+title='实用工具';head='Ray · 云居民实验室'
+body='<div class="links"><a href="archive.html#refer" target="_blank" rel="noopener">推荐与邀请</a><a href="credit-map/">美国信用地图</a></div><h3>开户前自查</h3><p>这里只记录勾选状态，关闭窗口后重置。请勿输入证件号码或上传账单。</p>'+['核实居住地与申请渠道是否符合要求','检查身份证件有效期和所需页面','核对地址证明的姓名、现住址和出具日期','确认手机号和邮箱能接收验证信息','阅读账户费用、减免条件和使用限制'].map(s=>'<label class="check"><input type="checkbox">'+s+'</label>').join('')+'<h3>入金与收款</h3>'+links([['嘉信入金路径比较器','https://schwab-paths-20261019.briskgem1.chatgpt.site']])+'<a class="rec" href="#peanut">Peanut 身份验证通过后，美元账户在哪？</a><h3>开户资料速查</h3>'+links([['汇丰香港',hk],['汇丰中国',cn],['Tello 设备兼容性',check],['嘉信国际',schwab]])
+}else if(id==='about'){
+head='Ray · 云居民实验室';title='关于 Ray'
+body='<img src="guide-assets/5b65f406c18a296d.jpeg" width="74" height="74" alt="Ray 的头像"><p>我是 Ray，00 后产品经理。这里记录我申请港美信用卡、使用海外手机号和处理跨境账户时遇到的问题。</p><h3>怎么看这些教程？</h3><p>「Ray 实测」来自我的申请记录或 X 原帖。「官方指南」根据机构公开材料整理。「社区自述」保留原始讨论链接，个人处理结果无法独立验证。</p>'+links([['在 X 上查看 Ray','https://x.com/RayAlwaysDay1'],['完整自我介绍',X+'2109098959553896902']])
+}else if(g&&g.steps){
+title=g.title;head=(g.product||cats[g.cat]||'跨境收款')+' · '+(g.stage||'开户申请')
+let related=accounts.find(r=>r[0]===id||r[4]?.includes(id))?.[4]
+let contents=related?'<div class="related">'+related.map(k=>'<a href="#'+k+'" class="'+(k===id?'active':'')+'">'+find(k).title+'</a>').join('')+'</div>':''
+body=(accountIntros.has(id)?'<div class="offer"><strong>'+accountIntros.get(id)+'</strong><small>'+accountNote+'</small></div>':'')+(officialImages[id]?bankcard([id,g.product]):'')+badges(g)+(g.highlight?'<div class="offer"><strong>'+g.highlight+'</strong><small>'+benefitNote+'</small></div>':'')+contents+'<div class="byline">'+type(g)+stamp(g.updated)+'</div><p class="answer">'+g.answer+'</p>'+(reading(g)||postPreview(g))+g.steps.map(([name,text])=>'<h3>'+name+'</h3><p>'+text+'</p>').join('')+'<hr><h3>来源与核对</h3>'+links(g.links.filter(([,u])=>u!==X+revisions[g.id]?.[0]&&(!u.startsWith(X)||!covers[u.slice(X.length)])))+'<small>'+(g.section==='cards'?'':'')+(g.source==='Ray 手记'?'来自 Ray 的个人操作记录。':'')+'开户要求、服务范围和费用可能变更，办理时请以机构最新说明为准。</small><h3>接着看</h3>'+g.next.map(n=>'<a class="rec" href="#'+n+'">'+find(n).title+'</a>').join('')
+}else{if(detail.open)detail.close();document.title='跨境金融指南 · Ray 云居民实验室';return}
+document.title=title+' · Ray'
+detail.innerHTML='<div class="dhead">'+head+(g?bookmark(id):'<span style="margin-left:auto"></span>')+'<button class="close" aria-label="关闭" onclick="dismiss()">'+icon('close',22)+'</button></div><div class="article"><h2 id="title">'+title+'</h2>'+body+'</div>'
+if(!detail.open)detail.showModal();detail.scrollTop=0;detail.querySelector('.close').focus({preventScroll:true})}
+function dismiss(){try{history.replaceState(null,'',location.href.split('#')[0])}catch{location.hash=''};detail.close();document.title='跨境金融指南 · Ray 云居民实验室'}
+detail.addEventListener('cancel',e=>{e.preventDefault();dismiss()})
+detail.onclick=e=>{if(e.target===detail&&e.clientX!==0){let r=detail.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismiss()}}
+addEventListener('hashchange',route)
+$('search').onsubmit=e=>{e.preventDefault();search(q.value);q.blur();jump()}
+q.oninput=e=>{if(!e.isComposing)search(q.value)}
+q.oncompositionend=()=>search(q.value)
+stage.onchange=render
+document.querySelectorAll('.quick button').forEach(b=>b.onclick=()=>{search(b.textContent);jump()})
+addEventListener('keydown',e=>{if(e.key==='/'&&!detail.open&&e.target!==q&&e.target!==term){e.preventDefault();q.focus()}})
+render();route()
+</script></body></html>
