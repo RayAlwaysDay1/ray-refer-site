@@ -73,7 +73,12 @@ dialog{border-radius:15px}dialog::backdrop{background:#0a100db0}.article p{color
 @media(max-width:1120px){#tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:4px 0}#tabs button{height:36px;font-size:14px;gap:4px;padding:0}#tabs button.active{background:#eeeae0;border-radius:7px}}
 @media(max-width:420px){#tabs button{font-size:13px}}
 #refinement.aiOnly :is(select,#bounds){display:none}
-@media(max-width:800px){.subs.matrix td:nth-child(2){grid-column:2;grid-row:1}.subs.matrix td:nth-child(3){grid-column:1/-1;grid-row:2}}
+ .aiCompare{grid-column:1/-1;background:white;border:1px solid #dedfd7;border-radius:14px;overflow:hidden;font-size:15px;line-height:1.65}
+.aiCompare>a,.aiHead{display:grid;grid-template-columns:1.15fr .65fr 1fr 1fr;align-items:center;padding:21px 24px;gap:24px}
+.aiHead{background:#182b23;color:#fff5de;padding-block:13px;font-size:14px}
+.aiCompare>a+a{border-top:1px solid var(--line)}.aiCompare>a:hover{background:#faf6ed}.aiCompare strong{display:flex;gap:12px;align-items:center;font-size:16px}.aiCompare strong i{font:italic 20px Georgia;color:#94703c}
+.difficulty{font-size:13px;color:#69522e}.difficulty span{display:flex;gap:3px;margin-bottom:5px}.difficulty i{width:14px;height:5px;border-radius:3px;background:#eae7df}.difficulty .on{background:#a67a3c}
+@media(max-width:880px){.aiHead{display:none}.aiCompare>a{grid-template-columns:1fr auto;padding:17px;gap:8px}.aiCompare strong{gap:7px}.aiCompare .good,.aiCompare .bad{grid-column:1/-1;display:flex;gap:12px;font-size:14px}.good:before,.bad:before{flex:none;font-weight:600}.good:before{content:'优点';color:#2f6849}.bad:before{content:'缺点';color:#95632f}.difficulty{text-align:right}.difficulty i{width:10px}}
 .hsPreferred{display:block;aspect-ratio:369/574;background:url('guide-assets/hang-seng-cards.png') 22.1% 53.26% / 320.87% 116.03% no-repeat;filter:drop-shadow(0 6px 6px #14251824)}
 .face .hsPreferred{height:85%;flex:none}.article .hsPreferred{width:min(46%,180px);margin:16px auto 25px}
 .deal>strong{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
@@ -343,13 +348,15 @@ hkCards.push(['hangseng','恒生银行','优进理财','多币种借记卡'])
 findGuide('hangseng').badges=['Mastercard','借记卡']
 findGuide('hangseng').keys+=' Preferred Global Transfer 恒生优进理财'
 const paymentRows=[
- ['ai-gift','支付宝礼品卡','现缺货','已实测，当前缺货。补货时间以购买页为准。'],
- ['ai-paypal','美区 PayPal','已实测','通过美区 PayPal 支付。','paypal'],
- ['ai-discover','美卡 Discover','已实测','使用美国发行的 Discover 卡支付。','discover'],
- ['ai-cash','Apple Cash','已实测','通过 Apple Cash 支付。']
-].map(([id,channel,status,detail,related])=>{
- note(id,'payment','cards','激活使用',channel+' · '+status,detail,'AI 订阅 实测 支付渠道 '+channel+' '+status,[],[],related?[related]:[],'Ray 手记')
- return [id,channel,status,detail]
+ ['ai-proxy','代充','最容易','支付方便，省去自己准备海外支付方式的步骤。','通常要另付手续费。','下单前问清总价、服务期限和退款方式。不要向代充方提供密码或验证码。',[]],
+ ['ai-gift','美区 Apple ID + 礼品卡','较容易','按面值购卡，没有额外加价。','支付宝渠道目前缺货。','先确认订阅支持通过 App Store 付款，再核对礼品卡地区与账户地区。库存以购买页为准。',[]],
+ ['ai-crypto','加密货币卡片','中等','办卡门槛相对较低。','需要学习充值、兑换和用卡流程。','先核对发卡方的地区限制、充值和兑换费用，以及卡片是否支持周期扣款。',[]],
+ ['ai-paypal','美区 PayPal + 国内卡片','较难','绑定成功后，日常支付较稳定。','美区账户注册、身份验证和绑卡门槛较高。','已有合资格美区 PayPal 账户的读者，可先确认订阅平台提供 PayPal 选项，再检查绑定的国内卡能否用于自动付款。',['paypal']],
+ ['ai-discover','美卡','最难','支付较稳定，合资格消费还有机会获得返现。','申请门槛最高，前期准备时间较长。','已有美卡可以直接核对订阅扣款与返现规则。准备办卡时，先比较 ITIN 和远程开户两条路径的成本。',['discover','nu']]
+].map(([id,channel,level,pro,con,tip,next],i)=>{
+ note(id,'payment','cards','激活使用',channel,pro+' '+con,'AI 订阅 支付渠道 '+channel+' '+level+' '+tip,[],[],next,'路径对比')
+ findGuide(id).comparison={level,pro,con,tip,rank:i+1}
+ return [id,channel,level,pro+' '+con]
 })
 note('kalshi','deals','kalshi','准备材料','Kalshi · $37.50 邀请奖励','活动金额 $37.50，具体资格和奖励形式待核实。','羊毛 Kalshi 37.5 37.50 邀请 奖励 美元 预测市场',[
 ['查看本人活动','在 Kalshi App 的 Explore 页面找到 Offers，查看 Refer a friend 中的活动条款。核对奖励对应邀请人还是新用户，以及身份、所在地和活动期限要求。'],
@@ -370,7 +377,7 @@ const deals=[
 for(const [id,name,tag,desc,amount] of deals)findGuide(id).keys+=' 羊毛 '+tag+' '+amount+' '+desc
 for(const id of ['kalshi','pnc','wells'])findGuide(id).section='deals'
 const catalogs={cards:usCards,hkcards:hkCards,payment:paymentRows,accounts,...fronts}
-groups.cards=['全部',...stageNames.filter(t=>t!=='远程开户')];groups.hkcards=['全部','无门槛','10 万+资产'];groups.payment=['全部','已实测','现缺货']
+groups.cards=['全部',...stageNames.filter(t=>t!=='远程开户')];groups.hkcards=['全部','无门槛','10 万+资产'];groups.payment=['全部']
 paths.hkcards=paths.cards;paths.payment=paths.cards;marks.cards='AI'
 
 for(const [section,rows] of Object.entries(catalogs)){
@@ -450,7 +457,7 @@ Object.assign(revisions,{
 findGuide('onepay').answer='原帖为定向邀请活动。按截图，受邀人达标可获 5,000 积分，折合 50 美元。额外 100 美元由邀请人返还，申请前请确认邀请仍有效，并核对直接存款（DD）要求。'
 findGuide('onepay').keys+=' 奖励 DD 直存 500 150'
 findGuide('nu').keys+=' ChatGPT OpenAI AI订阅'
-saved.delete('compatible')
+saved.delete('compatible');saved.delete('ai-cash')
 revisions.lebara=['2124468325476630995','2026-11-22']
 revisions.maya=revisions.dito=['2112196040589971967','2026-10-19']
 revisions.blue=['2131594441165271194','2026-12-12']
@@ -492,7 +499,10 @@ function alertBox(g){
  return '<div class="fresh"><b>最新实测有效日期　'+(test?test.join(' · '):'待核实')+'</b><div>暗改预警　'+(old?'记录已超过 90 天，建议复核。':'')+warn+'</div>'+(g.updated?'<small>X 发布 '+g.updated+' · 仅记录当时情况</small>':'')+'</div>'
 }
 function payTable(rows){
- return '<div class="matrix subs"><table><thead><tr><th>支付渠道</th><th>状态</th><th>说明</th></tr></thead><tbody>'+rows.map(({item:[id,name,status,info]})=>'<tr><td><a href="#'+id+'">'+name+' ↗</a></td><td><b class="state '+(id==='ai-gift'?'s2':'s1')+'">'+status+'</b></td><td>'+info+'</td></tr>').join('')+'</tbody></table></div>'
+ return '<div class="aiCompare"><div class="aiHead"><b>支付路径</b><b>办理难度</b><b>优点</b><b>缺点</b></div>'+rows.map(({matched:id})=>{
+ const g=find(id),{rank,level,pro,con}=g.comparison
+ return '<a href="#'+id+'"><strong><i>0'+rank+'</i>'+g.title+'</strong><span class="difficulty"><span aria-hidden="true">'+[1,2,3,4,5].map(n=>'<i class="'+(n<=rank?'on':'')+'"></i>').join('')+'</span>'+level+'</span><span class="good">'+pro+'</span><span class="bad">'+con+'</span></a>'
+ }).join('')+'</div>'
 }
 function creditGrid(rows){
  let title=''
@@ -540,6 +550,7 @@ $('count').textContent=rows.length+(catalog?((cat==='cards'||cat==='hkcards')?' 
 stage.parentElement.style.display=catalog?'none':'flex'
 $('filters').innerHTML=catalog&&(!us||pathUS==='itin')&&groups[cat].length>1?groups[cat].map(s=>'<button class="'+(s===filter?'active':'')+'" aria-pressed="'+(s===filter)+'" onclick="setGroup(this.textContent)">'+s+'</button>').join(''):''
 $('notice').innerHTML=query?'<div class="result" style="overflow-wrap:anywhere">全站搜索「'+safe(query)+'」<button class="reset" onclick="choose(\'all\')">清空搜索</button></div>':savedOnly?'<div class="result">收藏保存在当前浏览器。<button class="reset" onclick="choose(\'all\')">返回教程库</button></div>':cat==='dp'?'<div class="result">DP 为用户分享的个案。共收录 4 条社区自述和 1 篇官方指引，处理时长仅供参考。</div>':''
+if(catalog&&cat==='payment')$('notice').innerHTML='<div class="offer-note">按从零开始准备的难度，由易到难排列。点击路径查看注意事项。支付稳定性为个人经验，实际结果因账户和平台而异。</div>'
 if(catalog&&cat==='deals')$('notice').innerHTML='<div class="offer-note">历史活动按原帖金额展示。领取前请核对本人邀请页面、截止日期和奖励形式。</div>'
 if(catalog&&cat==='accounts')$('notice').innerHTML+='<div class="offer-note">'+accountNote+'</div>'
 if(catalog&&(cat==='cards'||cat==='hkcards')&&rows.some(r=>highlights[r.matched]))$('notice').innerHTML+='<div class="offer-note">'+benefitNote+'</div>'
@@ -550,7 +561,7 @@ if(invalid)$('notice').innerHTML='<div class="result" role="alert">开始日期�
 else if(period.value||sortBy.value)$('notice').innerHTML+='<div class="result">按关联 X 原文的北京时间筛选。多篇教程取最近匹配的一篇，未关联的条目不参与日期范围筛选。</div>'
 $('grid').innerHTML=waiting?'':catalog&&rows.length&&cat==='payment'?payTable(rows):catalog&&cat==='cards'&&rows.length&&!sortBy.value?creditGrid(rows):rows.map(({item:g,date,matched})=>catalog?tile(g,date,matched):'<article class="post"><div class="row"><span class="mark '+g.brand+'" aria-hidden="true">'+(marks[g.brand]||'P')+'</span><span class="cat">'+(g.section==='dp'?'解封 DP':g.section==='address'?'美国地址及转运':cats[g.cat]||g.product||'跨境收款')+' · '+g.stage+'</span>'+bookmark(g.id)+'</div><h3><a href="#'+g.id+'">'+g.title+'</a></h3>'+badges(g)+'<p>'+g.summary+'</p><div class="meta">'+type(g)+stamp(date)+'</div></article>').join('')||'<div class="empty"><b>'+(savedOnly&&!saved.size?'还没有收藏的教程':'没有找到匹配的教程')+'</b><p>'+(savedOnly&&!saved.size?'点右上角的书签，方便下次接着看。':'清除筛选，或试试「地址证明」「嘉信」「Tello」。')+'</p><button class="reset" onclick="resetFilters()">重置筛选</button></div>'
 }
-function type(g){if(g.id==='kalshi')return '<span class="type">活动线索</span>';if(g.source==='原帖记录')return '<span class="type">原帖记录</span>';if(g.source==='卡片资料')return '<span class="type">卡片资料</span>';let real=g.source!=='官方整理'&&g.source!=='社区自述';return '<span class="type '+(real?'real':'')+'">'+icon(real?'real':'doc',16)+(real?'Ray 实测':g.source==='社区自述'?'社区自述':'官方指南')+'</span>'}
+function type(g){if(g.comparison)return '<span class="type">路径对比</span>';if(g.id==='kalshi')return '<span class="type">活动线索</span>';if(g.source==='原帖记录')return '<span class="type">原帖记录</span>';if(g.source==='卡片资料')return '<span class="type">卡片资料</span>';let real=g.source!=='官方整理'&&g.source!=='社区自述';return '<span class="type '+(real?'real':'')+'">'+icon(real?'real':'doc',16)+(real?'Ray 实测':g.source==='社区自述'?'社区自述':'官方指南')+'</span>'}
 const covers={"2131961226356003263": ["🇺🇸 想办美卡却没有美国地址？没如何用 GPT 6.3 在5分钟内筛选合适的收件地址？省下900¥｜美卡系列 Vol.01", "guide-assets/f205882d78109323.jpeg"], "2110295236878758390": ["内地居民如何开通嘉信理财？20min线上开户全流程＋高频Q&A｜嘉信入门①", "guide-assets/7e3ad947cd7d8701.jpeg"], "2117446937268134375": ["CRS是什么？不赚钱就不用交了？100万以下不用管？一次讲清楚", "guide-assets/e723f799418ed513.jpeg"],"2105476872884924483": ["PirateShip海盗船折扣打单 最低26刀转运回国 UPS官方3折 ATMB低价转运回国｜美卡系列 Vol.06", "guide-assets/89abe6f927edc2a3.jpeg"], "2131369189193744432": ["🇭🇰 恒生银行收紧后 2026.12 最新开户指南｜内地线上申请＋赴港激活，全程无需到分行！ ", "guide-assets/a6ad03186df2d18b.jpeg"], "2132296559165575648": ["🥜 全推特都在冲的 Peanut，最新开户教程来了！手把手教你拿下美元收款账户 | U卡教程 Vol.01", "guide-assets/0ce4ca049c94d47f.jpeg"], "2130829562041024577": ["2026最新美区Revolut开户教程｜从注册到拿到150🔪开户奖励全流程？Refer没用上怎么补登记？", "guide-assets/97ec7306a7a7033a.jpeg"], "2133178259001229363": ["嘉信理财如何ACH入金｜以最近爆火的低门槛🥜Peanut账户为例｜美股系列 Vol.02", "guide-assets/aead4c92d9676367.jpeg"], "2133774499678204245": ["🇺🇸 ITIN＋三期信报，，被拒后获批？三通电话救回人生第一张 Amex！希尔顿小白卡申请实战｜美卡系列 Vol.04", "guide-assets/a53cb091b806ae8f.jpeg"], "2105860519420936211": ["内地学生申请汇丰Pulse指南｜被拒5—10次后，催了20天终于下卡 ", "guide-assets/c4b683d38d3bcf89.jpeg"], "2134157596152221740": ["富国银行$500开户奖励功率｜从获批、封控、解封到关户完整复盘｜ 美卡系列 Vol.05", "guide-assets/32c8fdeb127fc15c.jpeg"], "2106398937439772987": ["内地学生申请信银GBA｜从失败被卡材料，到成功开户刷满奖励的真实经验", "guide-assets/543a736b692b891a.jpeg"], "2123946166983516626": ["新人友好！美国 PNC 银行开户指南｜400刀开户奖励 + Checking 账户 + 实体借记卡💳", "guide-assets/7038fae251d98cfd.jpeg"]}
 const snippets={"nu": "🇺🇸 Nu Bank 提醒我该消费了，再不刷卡就要失去 4.5% 的存款利率了😂", "platinum": "🇺🇸 Capital One 白金卡居然可以免费升级成返现卡？", "discover": "🇺🇸 Discover 这张无年费信用卡，消费 $500 居然能拿回 $250？！", "activate": "🇺🇸 美区基建第一步，拥有一张自己的美国手机卡！", "hkapp": "CNID在线上申请汇丰香港账户，到港激活时，有如下没人告诉你的技巧：", "premier": "🇭🇰 最近准备去香港激活汇丰卓越理财的朋友，可以考虑去铜锣湾旗舰分行！", "dpsofi": "🇺🇸 Discover 风控解封 DP！通过 SoFi 三方通话，不到 5 分钟成功解封！", "dppass": "🇺🇸 Discover 风控解封DP 2 | 批卡 $3,000，刚添加到 Capital One App 就被风控了？😂"}
 const caseNotes={
@@ -611,7 +622,9 @@ head='Ray · 云居民实验室';title='关于 Ray'
 body='<img src="ray-collie.png" width="74" height="74" alt="Ray 的头像"><p>我是 Ray，00 后产品经理。这里记录我申请港美信用卡、使用海外手机号和处理跨境账户时遇到的问题。</p><h3>怎么看这些教程？</h3><p>「Ray 实测」来自我的申请记录或 X 原帖。「官方指南」根据机构公开材料整理。「社区自述」保留原始讨论链接，个人处理结果无法独立验证。</p><h3>联系我</h3>'+links([['TG 群', 'https://t.me/+FaP3zSAmVzwyYTQ0'],['X', 'https://x.com/RayAlwaysDay1'],['小红书', 'https://xhslink.com/o/1glezB6IpNj'],['完整自我介绍',X+'2109098959553896902']])
  }else if(g?.section==='payment'){
  title=g.title;head='AI 订阅实测'
- body=alertBox(g)+'<p class="answer">'+g.answer+'</p>'+g.next.map(k=>'<a class="rec" href="#'+k+'">'+find(k).title+'</a>').join('')
+ const {level,pro,con,tip,rank}=g.comparison
+ head+=' · 0'+rank+' / 05 · '+level
+ body=alertBox(g)+'<h3>优点</h3><p>'+pro+'</p><h3>缺点</h3><p>'+con+'</p><h3>付款前确认</h3><p>'+tip+'</p>'+(id==='ai-discover'?'<a class="rec" href="catalog.html?tab=cards">比较美卡办理路径 →</a>':'')+g.next.map(k=>'<a class="rec" href="#'+k+'">'+find(k).title+'</a>').join('')
 }else if(g&&g.steps){
 title=g.title;head=(g.product||cats[g.cat]||'跨境收款')+' · '+(g.stage||'开户申请')
 let related=accountGuides.find(r=>r[0]===id||r[4]?.includes(id))?.[4]
@@ -631,7 +644,7 @@ q.oncompositionend=()=>search(q.value)
 stage.onchange=render
 document.querySelectorAll('.quick button').forEach(b=>b.onclick=()=>{search(b.textContent);jump()})
 addEventListener('keydown',e=>{if(e.key==='/'&&!detail.open&&e.target!==q&&e.target!==term){e.preventDefault();q.focus()}})
-if(/^#pay[0-8]$/.test(location.hash))location.replace('catalog.html?tab=payment')
+if(location.hash==='#ai-cash'||/^#pay[0-8]$/.test(location.hash))location.replace('catalog.html?tab=payment')
 if(location.hash==='#compatible')location.replace('catalog.html?tab=sim#activate')
 const landing=new URLSearchParams(location.search).get('tab')||find(location.hash.slice(1))?.section
 if(landing==='cards'&&find(location.hash.slice(1))?.section==='cards')pathUS=routesUS[3].includes(location.hash.slice(1))?'remote':'itin'
