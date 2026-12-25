@@ -74,6 +74,10 @@ dialog{border-radius:15px}dialog::backdrop{background:#0a100db0}.article p{color
 @media(max-width:420px){#tabs button{font-size:13px}}
 #refinement.aiOnly :is(select,#bounds){display:none}
 @media(max-width:800px){.subs.matrix td:nth-child(2){grid-column:2;grid-row:1}.subs.matrix td:nth-child(3){grid-column:1/-1;grid-row:2}}
+.hsPreferred{display:block;aspect-ratio:369/574;background:url('guide-assets/hang-seng-cards.png') 22.1% 53.26% / 320.87% 116.03% no-repeat;filter:drop-shadow(0 6px 6px #14251824)}
+.face .hsPreferred{height:85%;flex:none}.article .hsPreferred{width:min(46%,180px);margin:16px auto 25px}
+.deal>strong{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.inviteTag{display:inline-flex;align-items:center;background:#fff0cd;color:#805414;font:600 13px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;padding:4px 10px;border-radius:7px;white-space:nowrap}
 </style>
 <link rel="icon" type="image/png" href="ray-collie.png"></head>
 <body>
@@ -261,7 +265,7 @@ findGuide('hilton').links.unshift(['Hilton Honors Card 官方页','https://www.a
 findGuide('gba').links.push(['信银官方用卡指南（PDF）','https://www.cncbinternational.com/_document/personal/credit-cards/sc/credit-card-service-guide.pdf'])
 function findGuide(id){return guides.find(g=>g.id===id)}
 const sections={cards:'美卡',hkcards:'港卡',payment:'AI 订阅实测',deals:'羊毛',accounts:'账户',sim:'eSIM',address:'地址转运',dp:'解封 DP',all:'全部教程'}
-const groups={cards:['全部','港卡','美卡'],accounts:['全部','美股券商','香港银行','美国银行','内地银行','收付平台'],sim:['全部','准备材料','激活使用'],address:['全部','美国地址','转运寄送'],dp:['全部','社区案例','官方指引'],all:['全部','准备材料','开户申请','审核补件','激活使用']}
+const groups={cards:['全部','港卡','美卡'],accounts:['全部','美股券商','收付平台'],sim:['全部','准备材料','激活使用'],address:['全部','美国地址','转运寄送'],dp:['全部','社区案例','官方指引'],all:['全部','准备材料','开户申请','审核补件','激活使用']}
 note('platinum','us','c1','准备材料','Capital One Platinum 申请前怎么核对卡种？','对照产品全名，再看申请页面是否有押金要求。','C1 CapitalOne 美国白金卡 美卡 首卡',[
 ['确认产品全名','在 Capital One 信用卡目录中找到 Platinum，核对名称里是否还有 Secured。记录自己实际申请的版本。'],
 ['核对申请页面','查看费用表中的年费、利率以及押金说明，确认申请页面与所选版本一致。']], [['Capital One 信用卡目录','https://www.capitalone.com/credit-cards/']],['ship','hilton'],'卡片资料')
@@ -283,14 +287,15 @@ const cards=[
 ['za','ZA Card','港卡','众安银行 · Visa 扣账卡','ZA','#04775d','#33d789']]
 cards.sort((a,b)=>['pulse','gba','hilton','platinum','discover','revolut','nu','za'].indexOf(a[0])-['pulse','gba','hilton','platinum','discover','revolut','nu','za'].indexOf(b[0]))
 note('crs','broker','schwab','准备材料','嘉信理财延伸阅读｜CRS 是什么？','账户不到 100 万美元、投资没赚钱，分别涉及哪些申报和税务问题？','嘉信理财 Schwab CRS 税务 信息交换 纳税 美股',[],[],['international','link'],'Ray 手记')
-const accounts=[['international','Charles Schwab 嘉信理财','美股券商','纯血美股券商，内地资料全程网上开户经验',['international','link','crs']],['wise','Wise','收付平台','多币种账户，跨境收付款神器'],['paypal','PayPal','收付平台','美区支付神器，符合条件可申领 Debit Card'],['peanut','Peanut','收付平台','USDC 转法币，美元、欧元、英镑账户，美区 DD 神器'],['pnc','PNC','美国银行','新人友好，开户奖励 $100–$400'],['wells','Wells Fargo 富国银行','美国银行','合资格 DD 满 $1,000，奖励 $500'],['premier','HSBC 卓越理财','香港银行','香港汇丰开户、升级与到港激活',['premier','hkapp']],['hangseng','恒生银行','香港银行','Global Transfer，美区必备'],['ibkr','IBKR 盈透证券','美股券商','纯血美股券商，海外开户需核对境外地址证明要求'],['cnapp','HSBC CN 汇丰中国','内地银行','0 开账户与同步申请海外汇丰，需确认资格'],['checking','HSBC US 美国汇丰','美国银行','支票账户线上申请条件']]
+const accountGuides=[['international','Charles Schwab 嘉信理财','美股券商','纯血美股券商，内地资料全程网上开户经验',['international','link','crs']],['wise','Wise','收付平台','多币种账户，跨境收付款神器'],['paypal','PayPal','收付平台','美区支付神器，符合条件可申领 Debit Card'],['peanut','Peanut','收付平台','USDC 转法币，美元、欧元、英镑账户，美区 DD 神器'],['pnc','PNC','美国银行','新人友好，开户奖励 $100–$400'],['wells','Wells Fargo 富国银行','美国银行','合资格 DD 满 $1,000，奖励 $500'],['premier','HSBC 卓越理财','香港银行','香港汇丰开户、升级与到港激活',['premier','hkapp']],['hangseng','恒生银行','香港银行','Global Transfer，美区必备'],['ibkr','IBKR 盈透证券','美股券商','纯血美股券商，海外开户需核对境外地址证明要求'],['cnapp','HSBC CN 汇丰中国','内地银行','0 开账户与同步申请海外汇丰，需确认资格'],['checking','HSBC US 美国汇丰','美国银行','支票账户线上申请条件']]
 note('dpsofi','dp','disc','已恢复','Discover 还款后受限，SoFi 三方通话核验','群友分享了还款后通过银行三方通话确认账户归属的经历。','Discover 解封 风控 还款 SoFi',[
 ['核验经过','当事人联系 Discover 后，通过 Capital One App 核验身份，再接入 SoFi 客服确认还款账户归属。'],
 ['处理结果','当事人称通话不到五分钟即解除限制。实际处理方式以本人账户通知为准。']],[],['discover','dppass'],'社区自述')
 note('dppass','dp','disc','已恢复','Discover 新卡受限，补交护照后恢复','一位持卡人反馈，新卡添加到 Capital One App 后显示 Restricted。','Discover 解封 风控 护照 新卡',[
 ['核验经过','当事人致电客服，转至 Discover 信用卡部门，按本人申请对应的官方流程完成身份验证及护照上传。'],
 ['处理结果','当事人称通话约 28 分钟后恢复使用。该案例无法说明所有申请都只需护照。']],[],['discover','dpsofi'],'社区自述')
-const accountIntros=new Map(accounts.flatMap(([id,name,group,desc,ids])=>(ids||[id]).map(key=>[key,desc])))
+const accounts=accountGuides.filter(([id])=>['international','wise','paypal','peanut','ibkr'].includes(id))
+const accountIntros=new Map(accountGuides.filter(([id])=>id!=='hangseng').flatMap(([id,name,group,desc,ids])=>(ids||[id]).map(key=>[key,desc])))
 const accountNote='开户资格及地址证明要求因地区而异。奖励为活动记录，DD 指直接存款，是否符合奖励条件以当期条款为准。'
 const fronts={sim:[['compatible','Tello 设备兼容性','准备材料','美国手机号'],['activate','Tello eSIM 激活','激活使用','美国手机号']],address:[['atmb','Anytime Mailbox','美国地址','美卡第一步，人在国内，怎么筛选一个干净的美国地址？'],['ship','Pirate Ship','转运寄送','5张美卡一周寄回国内只要31🔪？']],dp:[['dppass','Discover 新卡受限','社区案例','护照核验 · 已恢复'],['dpsofi','Discover 还款后受限','社区案例','三方通话 · 已恢复'],['revdp','Revolut 账户恢复','社区案例','限制逾 100 天 · 自述已恢复'],['ppdp','PayPal 收款限制解除','社区案例','数字服务 · 自述已恢复'],['wiserisk','Wise 账户受限','官方指引','补件与跟进渠道']]}
 Object.assign(extras.peanut,{id:'peanut',cat:'extra',stage:'开户申请',brand:'extra',summary:'美元收款资料、身份验证和实体卡资格，分三步检查。',keys:'peanut 美元收款账户 美元开户 账户 收款'})
@@ -329,6 +334,9 @@ const hkCards=['za','bochk','red','gba','pulse','elephant'].map((id,i)=>{
 for(const [id] of hkCards.slice(2))findGuide(id).keys+=' 10w+ 10万 10w资产 HSBC'.replace(' HSBC',['red','pulse'].includes(id)?' HSBC':'')
 for(const id of routesUS[3])findGuide(id).keys+=' 非ITIN 不办ITIN 远程见证'
 
+hkCards.push(['hangseng','恒生银行','优进理财','多币种借记卡'])
+findGuide('hangseng').badges=['Mastercard','借记卡']
+findGuide('hangseng').keys+=' Preferred Global Transfer 恒生优进理财'
 const paymentRows=[
  ['ai-gift','支付宝礼品卡','现缺货','已实测，当前缺货。补货时间以购买页为准。'],
  ['ai-paypal','美区 PayPal','已实测','通过美区 PayPal 支付。','paypal'],
@@ -344,6 +352,9 @@ note('kalshi','deals','kalshi','准备材料','Kalshi · $37.50 邀请奖励','�
 marks.kalshi='<img alt="" width="46" height="46" src="guide-assets/kalshi.jpg">'
 paths.deals='M3 8h18v4H3z M5 12v9h14v-9 M12 8v13 M12 8C1 8 6 -3 12 8C18 -3 23 8 12 8'
 groups.deals=['全部','邀请奖励','开户奖励']
+const inviteOnly=new Set(['kalshi','onepay','revolut'])
+function invitation(id){return inviteOnly.has(id)?'<span class="inviteTag">需要邀请</span>':''}
+for(const id of inviteOnly)findGuide(id).keys+=' 需要邀请'
 const deals=[
  ['kalshi','Kalshi','邀请奖励','活动条件和奖励形式待核实。','$37.50'],
  ['onepay','OnePay','邀请奖励','原帖要求指定邀请及合资格直存，含邀请人返还 $100。','$150'],
@@ -351,7 +362,7 @@ const deals=[
  ['pnc','PNC','开户奖励','原帖记录的不同奖励档位，注意账户类型和直存要求。','$100–$400'],
  ['wells','Wells Fargo','开户奖励','原帖要求合资格直存满 $1,000。','$500']]
 for(const [id,name,tag,desc,amount] of deals)findGuide(id).keys+=' 羊毛 '+tag+' '+amount+' '+desc
-findGuide('kalshi').section='deals'
+for(const id of ['kalshi','pnc','wells'])findGuide(id).section='deals'
 const catalogs={cards:usCards,hkcards:hkCards,payment:paymentRows,accounts,...fronts}
 groups.cards=['全部',...stageNames.filter(t=>t!=='远程开户')];groups.hkcards=['全部','无门槛','10 万+资产'];groups.payment=['全部','已实测','现缺货']
 paths.hkcards=paths.cards;paths.payment=paths.cards;marks.cards='AI'
@@ -411,15 +422,15 @@ marks.revolut='<img alt="" width="46" height="46" src="guide-assets/c131eb0c436d
 marks.paypal='<img alt="" width="46" height="46" src="guide-assets/f7d0f6c53f8aba37.jpeg">';
 marks.wise='<img alt="" width="46" height="46" src="guide-assets/23a356b440ebab84.jpeg">';
 marks.tello='<img alt="" width="46" height="46" src="guide-assets/80bcf4e47a8c6c5e.jpeg">';
-const officialImages={"nu":"guide-assets/dc685e8de3c7824d.png","pulse":"guide-assets/e9bc5836ea9aff80.png","platinum":"guide-assets/a57a79e7a1b15a38.png","discover":"guide-assets/e80b1ce4ed403f4e.png","hilton":"guide-assets/13f65ffb523501e9.png","gba":"guide-assets/0fd5f3e7c5065422.png","revolut":"guide-assets/a2a32cf1b74d913d.png","za":"guide-assets/d7dcf516cf89bf2b.png"}
+const officialImages={hangseng:'guide-assets/hang-seng-cards.png',"nu":"guide-assets/dc685e8de3c7824d.png","pulse":"guide-assets/e9bc5836ea9aff80.png","platinum":"guide-assets/a57a79e7a1b15a38.png","discover":"guide-assets/e80b1ce4ed403f4e.png","hilton":"guide-assets/13f65ffb523501e9.png","gba":"guide-assets/0fd5f3e7c5065422.png","revolut":"guide-assets/a2a32cf1b74d913d.png","za":"guide-assets/d7dcf516cf89bf2b.png"}
 for(const [id] of additions)officialImages[id]='guide-assets/'+id+'.png'
 for(const ids of routesUS.slice(0,3))for(const id of ids)findGuide(id).keys+=' ITIN 美国云居民'
 findGuide('hilton').keys+=' Amex'
 findGuide('platinum').next.unshift('quickone','savor')
 findGuide('quickone').next=['platinum','savor'];findGuide('savor').next=['platinum','quickone']
-function bankcard(row){let [id,name]=row;return officialImages[id]?'<img loading="lazy" class="bank-art" alt="'+name+'" src="'+officialImages[id]+'">':''}
+function bankcard(row){let [id,name]=row;if(id==='hangseng')return '<span class="hsPreferred" role="img" aria-label="恒生优进理财多币种借记卡"></span>';return officialImages[id]?'<img loading="lazy" class="bank-art" alt="'+name+'" src="'+officialImages[id]+'">':''}
 function tile(row,date,matched){let [id,name,tag,sub,ids]=row;id=matched||id;let g=find(id),credit=(cat==='cards'||cat==='hkcards'),act=cat==='dp'||cat==='sim'||cat==='address'
-if(cat==='deals')return '<article class="post deal"><div class="row"><span class="mark '+g.brand+'">'+marks[g.brand]+'</span><span class="cat">'+tag+'</span>'+bookmark(id)+'</div><h3><a href="#'+id+'">'+name+'</a></h3><strong>'+ids+'</strong><p>'+sub+'</p><div class="meta">'+(date?'<span>历史活动</span>'+stamp(date):'<span>条件待核实</span>')+'</div></article>'
+if(cat==='deals')return '<article class="post deal"><div class="row"><span class="mark '+g.brand+'">'+marks[g.brand]+'</span><span class="cat">'+tag+'</span>'+bookmark(id)+'</div><h3><a href="#'+id+'">'+name+'</a></h3><strong>'+ids+invitation(id)+'</strong><p>'+sub+'</p><div class="meta">'+(date?'<span>历史活动</span>'+stamp(date):'<span>条件待核实</span>')+'</div></article>'
 let text=act?g.summary:cat==='accounts'?sub:g.highlight||({platinum:'申请前核对版本和押金要求',hilton:'ITIN 申请与三份地址证明复盘'})[id]||g.summary
 return '<article class="post '+(credit?'credit':'')+'">'+(credit?'<div class="face">'+bankcard(row)+bookmark(id)+'</div><div class="label">'+tag+' · '+sub+'</div>':'<div class="row"><span class="mark '+g.brand+'">'+marks[g.brand]+'</span><span class="cat">'+tag+'</span>'+bookmark(id)+'</div>')+'<h3><a href="#'+id+'">'+name+'</a></h3>'+badges(g)+'<p>'+text+'</p><div class="meta">'+type(g)+stamp(date)+'</div></article>'
 }
@@ -585,9 +596,9 @@ body='<img src="ray-collie.png" width="74" height="74" alt="Ray 的头像"><p>�
  body=alertBox(g)+'<p class="answer">'+g.answer+'</p>'+g.next.map(k=>'<a class="rec" href="#'+k+'">'+find(k).title+'</a>').join('')
 }else if(g&&g.steps){
 title=g.title;head=(g.product||cats[g.cat]||'跨境收款')+' · '+(g.stage||'开户申请')
-let related=accounts.find(r=>r[0]===id||r[4]?.includes(id))?.[4]
+let related=accountGuides.find(r=>r[0]===id||r[4]?.includes(id))?.[4]
 let contents=related?'<div class="related">'+related.map(k=>'<a href="#'+k+'" class="'+(k===id?'active':'')+'">'+find(k).title+'</a>').join('')+'</div>':''
-body=alertBox(g)+(accountIntros.has(id)?'<div class="offer"><strong>'+accountIntros.get(id)+'</strong><small>'+accountNote+'</small></div>':'')+(officialImages[id]?bankcard([id,g.product]):'')+badges(g)+(g.highlight?'<div class="offer"><strong>'+g.highlight+'</strong><small>'+benefitNote+'</small></div>':'')+contents+'<div class="byline">'+type(g)+stamp(g.updated)+'</div><p class="answer">'+g.answer+'</p>'+(reading(g)||postPreview(g))+g.steps.map(([name,text])=>'<h3>'+name+'</h3><p>'+text+'</p>').join('')+'<hr><h3>来源与核对</h3>'+links(g.links.filter(([,u])=>u!==X+revisions[g.id]?.[0]&&(!u.startsWith(X)||!covers[u.slice(X.length)])))+'<small>'+(g.section==='cards'?'':'')+(g.source==='Ray 手记'?'来自 Ray 的个人操作记录。':'')+'开户要求、服务范围和费用可能变更，办理时请以机构最新说明为准。</small>'+(g.next.length?'<h3>接着看</h3>':'')+g.next.map(n=>'<a class="rec" href="#'+n+'">'+find(n).title+'</a>').join('')
+body=invitation(id)+alertBox(g)+(accountIntros.has(id)?'<div class="offer"><strong>'+accountIntros.get(id)+'</strong><small>'+accountNote+'</small></div>':'')+(officialImages[id]?bankcard([id,g.product]):'')+badges(g)+(g.highlight?'<div class="offer"><strong>'+g.highlight+'</strong><small>'+benefitNote+'</small></div>':'')+contents+'<div class="byline">'+type(g)+stamp(g.updated)+'</div><p class="answer">'+g.answer+'</p>'+(reading(g)||postPreview(g))+g.steps.map(([name,text])=>'<h3>'+name+'</h3><p>'+text+'</p>').join('')+'<hr><h3>来源与核对</h3>'+links(g.links.filter(([,u])=>u!==X+revisions[g.id]?.[0]&&(!u.startsWith(X)||!covers[u.slice(X.length)])))+'<small>'+(g.section==='cards'?'':'')+(g.source==='Ray 手记'?'来自 Ray 的个人操作记录。':'')+'开户要求、服务范围和费用可能变更，办理时请以机构最新说明为准。</small>'+(g.next.length?'<h3>接着看</h3>':'')+g.next.map(n=>'<a class="rec" href="#'+n+'">'+find(n).title+'</a>').join('')
 }else{if(detail.open)detail.close();document.title='跨境金融指南 · Ray 云居民实验室';return}
 document.title=title+' · Ray'
 detail.innerHTML='<div class="dhead">'+head+(g?bookmark(id):'<span style="margin-left:auto"></span>')+'<button class="close" aria-label="关闭" onclick="dismiss()">'+icon('close',22)+'</button></div><div class="article"><h2 id="title">'+title+'</h2>'+body+'</div>'
