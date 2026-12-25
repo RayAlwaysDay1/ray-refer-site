@@ -74,7 +74,7 @@ dialog{border-radius:15px}dialog::backdrop{background:#0a100db0}.article p{color
 @media(max-width:420px){#tabs button{font-size:13px}}
 #refinement.aiOnly :is(select,#bounds){display:none}
  .aiCompare{grid-column:1/-1;background:white;border:1px solid #dedfd7;border-radius:14px;overflow:hidden;font-size:15px;line-height:1.65}
-.aiCompare>a,.aiHead{display:grid;grid-template-columns:1.15fr .65fr 1fr 1fr;align-items:center;padding:21px 24px;gap:24px}
+.aiCompare>a,.aiHead{display:grid;grid-template-columns:1.2fr .65fr 1fr 1fr .93fr;align-items:center;padding:21px 24px;gap:24px}
 .aiHead{background:#182b23;color:#fff5de;padding-block:13px;font-size:14px}
 .aiCompare>a+a{border-top:1px solid var(--line)}.aiCompare>a:hover{background:#faf6ed}.aiCompare strong{display:flex;gap:12px;align-items:center;font-size:16px}.aiCompare strong i{font:italic 20px Georgia;color:#94703c}
 .difficulty{font-size:13px;color:#69522e}.difficulty span{display:flex;gap:3px;margin-bottom:5px}.difficulty i{width:14px;height:5px;border-radius:3px;background:#eae7df}.difficulty .on{background:#a67a3c}
@@ -83,7 +83,9 @@ dialog{border-radius:15px}dialog::backdrop{background:#0a100db0}.article p{color
 .face .hsPreferred{height:85%;flex:none}.article .hsPreferred{width:min(46%,180px);margin:16px auto 25px}
 .deal>strong{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
 .inviteTag{display:inline-flex;align-items:center;background:#fff0cd;color:#805414;font:600 13px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;padding:4px 10px;border-radius:7px;white-space:nowrap}
-.inviteTag.direct{background:#e2f3e9;color:#21583d}</style>
+.inviteTag.direct{background:#e2f3e9;color:#21583d}.testStatus{display:flex;flex-direction:column;gap:4px;align-items:flex-start}.testStatus b{font-size:13px;padding:3px 9px;border-radius:6px;background:#e4f4eb;color:#216440}.testStatus small{font-size:12px;color:#636a66;white-space:nowrap}.testStatus .risk{color:#95531a}.fresh .testStatus{margin-bottom:7px}
+@media(max-width:880px){.aiCompare .testStatus{grid-column:1/-1;flex-direction:row;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}}
+</style>
 <link rel="icon" type="image/png" href="ray-collie.png"></head>
 <body>
 <header><div class="wrap row">
@@ -352,7 +354,7 @@ const paymentRows=[
  ['ai-gift','美区 Apple ID + 礼品卡','较容易','按面值购卡，没有额外加价。','支付宝渠道目前缺货。','先确认订阅支持通过 App Store 付款，再核对礼品卡地区与账户地区。库存以购买页为准。',[]],
  ['ai-crypto','加密货币卡片','中等','办卡门槛相对较低。','需要学习充值、兑换和用卡流程。','先核对发卡方的地区限制、充值和兑换费用，以及卡片是否支持周期扣款。',[]],
  ['ai-paypal','美区 PayPal + 国内卡片','较难','绑定成功后，日常支付较稳定。','美区账户注册、身份验证和绑卡门槛较高。','已有合资格美区 PayPal 账户的读者，可先确认订阅平台提供 PayPal 选项，再检查绑定的国内卡能否用于自动付款。',['paypal']],
- ['ai-discover','美卡','最难','支付较稳定，合资格消费还有机会获得返现。','申请门槛最高，前期准备时间较长。','已有美卡可以直接核对订阅扣款与返现规则。准备办卡时，先比较 ITIN 和远程开户两条路径的成本。',['discover','nu']]
+ ['ai-discover','美卡','最难','支付较稳定，合资格消费还有机会获得返现。','申请门槛最高，前期准备时间较长。','已有美卡可以直接核对订阅扣款与返现规则。准备办卡时，先比较 ITIN 和远程开户两条路径的成本。',['platinum','discover','nu']]
 ].map(([id,channel,level,pro,con,tip,next],i)=>{
  note(id,'payment','cards','激活使用',channel,pro+' '+con,'AI 订阅 支付渠道 '+channel+' '+level+' '+tip,[],[],next,'路径对比')
  findGuide(id).comparison={level,pro,con,tip,rank:i+1}
@@ -460,6 +462,8 @@ findGuide('nu').keys+=' ChatGPT OpenAI AI订阅'
 saved.delete('compatible');saved.delete('ai-cash')
 revisions.lebara=['2124468325476630995','2026-11-22']
 revisions.maya=revisions.dito=['2112196040589971967','2026-10-19']
+revisions['ai-gift']=['2132370510898208955','2026-12-14']
+revisions['ai-discover']=['2117500619187720643','2026-11-03']
 revisions.blue=['2131594441165271194','2026-12-12']
 revisions.paypal=['2130953152132448607','2026-12-10']
 findGuide('paypal').keys+=' Debit Mastercard 实体借记卡 AI 支付'
@@ -492,16 +496,24 @@ function favorites(){if(savedOnly)return home();choose('all');savedOnly=true;ren
 function search(v){clearLocal();cat='all';filter='全部';savedOnly=false;stage.selectedIndex=0;q.value=v;render()}
 let filter='全部'
 const tested={nu:['2026-12-11','ChatGPT 扣款入账'],hangseng:['2026-12-11','赴港开户'],hilton:['2026-12-15','获批'],pulse:['2026-07-08','获批']}
+function testStatus(g){
+ return '<span class="testStatus"><b>✓ 实测成功</b><small>'+(g.updated?'X 发布 '+g.updated:'早期实测 · 待复测')+'</small>'+(g.id==='ai-discover'?'<small class="risk">后续遇到风控</small>':'')+'</span>'
+}
 function alertBox(g){
+ if(g.comparison){
+ const note=g.id==='ai-gift'?'通过美区 Apple ID 成功订阅 ChatGPT。支付宝礼品卡目前缺货，请先确认库存。':g.id==='ai-discover'?'Capital One 曾成功支付 Claude 订阅。原帖账期为 2026-10-03 至 2026-11-03，发帖时已遇到风控。':'这条路径曾支付成功，记录时间较早，暂无近期复测结果。'
+ return '<div class="fresh">'+testStatus(g)+'<div>'+note+'</div></div>'+(g.updated?singlePreview(g):'')
+ }
+
  const test=tested[g.id],payment=g.section==='payment'
  let warn=g.id==='kalshi'?'尚未确认 $37.50 的活动期限、领取条件和提现限制。':g.id==='onepay'?'定向邀请的返还条件和活动期限可能变化，请先确认资格。':payment?(g.id==='ai-gift'?'目前缺货，购买前请确认库存。':'支付结果可能随账户和结账渠道变化，续费时请重新确认。'):g.section==='dp'?'个案处理方式可能变化，请以本人收到的补件通知为准。':g.section==='address'?'寄送范围、禁运清单和价格可能调整。':g.section==='sim'?'购买前复核设备兼容性、套餐和激活地区。':g.section==='cards'||g.section==='hkcards'?'申请资格、年费及回赠可能调整，提交前核对条款。':'办理入口、地区资格及证明材料可能变化。'
  const old=(test||g.updated)&&Date.now()-Date.parse(test?.[0]||g.updated)>90*86400000
  return '<div class="fresh"><b>最新实测有效日期　'+(test?test.join(' · '):'待核实')+'</b><div>暗改预警　'+(old?'记录已超过 90 天，建议复核。':'')+warn+'</div>'+(g.updated?'<small>X 发布 '+g.updated+' · 仅记录当时情况</small>':'')+'</div>'
 }
 function payTable(rows){
- return '<div class="aiCompare"><div class="aiHead"><b>支付路径</b><b>办理难度</b><b>优点</b><b>缺点</b></div>'+rows.map(({matched:id})=>{
+ return '<div class="aiCompare"><div class="aiHead"><b>支付路径</b><b>办理难度</b><b>优点</b><b>缺点</b><b>实测状态</b></div>'+rows.map(({matched:id})=>{
  const g=find(id),{rank,level,pro,con}=g.comparison
- return '<a href="#'+id+'"><strong><i>0'+rank+'</i>'+g.title+'</strong><span class="difficulty"><span aria-hidden="true">'+[1,2,3,4,5].map(n=>'<i class="'+(n<=rank?'on':'')+'"></i>').join('')+'</span>'+level+'</span><span class="good">'+pro+'</span><span class="bad">'+con+'</span></a>'
+ return '<a href="#'+id+'"><strong><i>0'+rank+'</i>'+g.title+'</strong><span class="difficulty"><span aria-hidden="true">'+[1,2,3,4,5].map(n=>'<i class="'+(n<=rank?'on':'')+'"></i>').join('')+'</span>'+level+'</span><span class="good">'+pro+'</span><span class="bad">'+con+'</span>'+testStatus(g)+'</a>'
  }).join('')+'</div>'
 }
 function creditGrid(rows){
@@ -588,11 +600,13 @@ function postPreview(g){
  if(g.id==='nu')return singlePreview({id:'nuChat',updated:'2026-12-12'})+singlePreview(g)
  return singlePreview(g)
 }
+snippets['ai-gift']='美区 Apple ID 订阅 ChatGPT · 开通过程视频'
+snippets['ai-discover']='Capital One 支付 Claude 订阅记录及后续风控'
 function singlePreview(g){
  const id=revisions[g.id]?.[0]
  const url=id?X+id:g.links.find(([,u])=>u.startsWith('https://'))?.[1]
  const label=id?'@RayAlwaysDay1 · '+g.updated:caseNotes[g.id]?g.id==='wiserisk'?'Wise 官方指引':'Reddit · 个案摘要':'教程要点'
- const excerpt=g.section==='payment'?g.title:snippets[g.id]||caseNotes[g.id]||g.steps?.[0]?.[1]||g.answer||g.title
+ const excerpt=snippets[g.id]||caseNotes[g.id]||g.steps?.[0]?.[1]||g.answer||g.title
  const photo=simPhotos[g.id]||postImages[id]
  const content=(photo?'<img src="'+photo+'" alt="X 帖子原图">':'')+'<strong>'+safe(excerpt)+'</strong><span><b>'+label+'</b>'+(url?'<em>'+(id?'阅读 X 原帖':caseNotes[g.id]?'查看原文':'查看来源')+'</em>':'')+'</span>'
  return url?'<a class="longread postSource" target="_blank" rel="noopener noreferrer" href="'+safe(url)+'">'+content+'</a>':'<div class="longread postSource">'+content+'</div>'
