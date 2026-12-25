@@ -332,6 +332,7 @@ const checks=[
 ['Claude','Claude 付费订阅','待实测','区分网页付款、应用内订阅和 API 账单。','https://support.claude.com/en/articles/8325618-paid-plan-billing-faqs'],
 ['AWS','云服务账单','待实测','按账单主体、地区和实际扣款结果记录。','https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-paymentprofiles.html'],
 ['Stripe','商户结账','待实测','记录商户、卡种和拒绝码。支付被拒和扣款后的争议分开统计。','https://docs.stripe.com/declines/card']]
+checks.push(['OpenAI','ChatGPT · Nu Bank','订阅成功','2026-12-11 扣款入账，原帖记录 1.5% 返现。仅代表该笔交易。','2131560381038674296','2026-12-12'])
 const paymentRows=checks.map(([service,channel,result,detail,url,date],i)=>{
  const id='pay'+i
  note(id,'payment','cards','激活使用',channel+' · '+result,channel+' · '+result,service+' AI 云服务 绑卡 实测表 海外卡 虚拟卡 '+channel+' '+result,[['记录范围',detail]],[[date?'查看 X 原帖':'查看官方文档',date?X+url:url]],[],date?'原帖记录':'官方整理')
@@ -359,11 +360,16 @@ findGuide('ibkr').links.push(['App Store','https://apps.apple.com/us/app/id45455
 marks.hangseng='<img alt="" width="46" height="46" src="guide-assets/ebdc9af0a76b8979.jpeg">'
 findGuide('hangseng').links.push(['App Store','https://apps.apple.com/hk/app/id1039256353'])
 const highlights={
+ quickone:'合资格消费享 1.5% 现金返现。',
+ platinum:'暂无特殊活动。',
+ savor:'合资格超市消费享 3% 现金返现。',
+ opensky:'押金卡，申请前核对押金和年费。',
+ onepay:'原帖活动合计 $150。经指定邀请开户，45 天内月度合资格直存达 $500，可得平台 $50 和邀请人返还 $100。',
  pulse:'基础返现 4.4%，最高可达 15.4%。',
  gba:'返现 10%，每月一笔合资格消费可返 400 港币。',
  discover:'指定类别返现 5%，首年返现翻倍。',
  revolut:'开户奖励最高 150 美元。',
- nu:'消费返现 1.5%–2%。',
+ nu:'消费返现 1.5%–2%，已实测订阅 ChatGPT。',
  za:'消费可享 1.5% 股票回赠。'
 }
 const benefitNote='优惠可能限时或需报名，适用资格、消费门槛及回赠上限以发卡机构当期条款为准。'
@@ -403,6 +409,13 @@ return '<article class="post '+(credit?'credit':'')+'">'+(credit?'<div class="fa
 }
 // X post IDs and publication dates in Asia/Shanghai
 const revisions = {"hilton": ["2133774499678204245", "2026-12-18"], "pulse": ["2105860519420936211", "2026-10-02"], "gba": ["2106398937439772987", "2026-10-03"], "revolut": ["2130829562041024577", "2026-12-10"], "nu": ["2134204243112505369", "2026-12-19"], "platinum": ["2133896616113574024", "2026-12-18"], "discover": ["2135315716337471506", "2026-12-22"], "peanut": ["2132296559165575648", "2026-12-14"], "pnc": ["2123946166983516626", "2026-11-21"], "hangseng": ["2131369189193744432", "2026-12-11"], "wells": ["2134157596152221740", "2026-12-19"], "link": ["2133178259001229363", "2026-12-16"], "activate": ["2134814020352041441", "2026-12-21"], "hkapp": ["2107254450045981092", "2026-10-06"], "ship": ["2105476872884924483", "2026-10-01"], "atmb": ["2131961226356003263", "2026-12-13"], "premier": ["2134275398892732433", "2026-12-19"], "dpsofi": ["2135630801069117733", "2026-12-23"], "dppass": ["2135678532344762371", "2026-12-23"], "international": ["2110295236878758390", "2026-10-14"], "crs": ["2117446937268134375", "2026-11-03"]}
+Object.assign(revisions,{
+ cnapp:['2127602783235068181','2026-12-01'],cnprem:['2127602783235068181','2026-12-01'],
+ za:['2132407214455558220','2026-12-14'],onepay:['2128007321628647902','2026-12-02']
+})
+findGuide('onepay').answer='原帖为定向邀请活动。按截图，受邀人达标可获 5,000 积分，折合 50 美元。额外 100 美元由邀请人返还，申请前请确认邀请仍有效，并核对直接存款（DD）要求。'
+findGuide('onepay').keys+=' 奖励 DD 直存 500 150'
+findGuide('nu').keys+=' ChatGPT OpenAI AI订阅'
 checks.forEach((r,i)=>{if(r[5])revisions['pay'+i]=[r[4],r[5]]})
 for(const g of guides){
  const entry=revisions[g.id]
@@ -431,10 +444,10 @@ function jump(){if($('tabs').getBoundingClientRect().top>innerHeight*.45||$('tab
 function favorites(){if(savedOnly)return home();choose('all');savedOnly=true;render();jump()}
 function search(v){clearLocal();cat='all';filter='全部';savedOnly=false;stage.selectedIndex=0;q.value=v;render()}
 let filter='全部'
-const tested={pay1:['2026-12-20','原帖当日确认订阅成功'],hangseng:['2026-12-11','赴港开户'],hilton:['2026-12-15','获批'],pulse:['2026-07-08','获批']}
+const tested={nu:['2026-12-11','ChatGPT 扣款入账'],pay8:['2026-12-11','ChatGPT 扣款入账'],pay1:['2026-12-20','原帖当日确认订阅成功'],hangseng:['2026-12-11','赴港开户'],hilton:['2026-12-15','获批'],pulse:['2026-07-08','获批']}
 function alertBox(g){
  const test=tested[g.id],payment=g.section==='payment'
- let warn=payment?(g.id==='pay4'?'原帖报告购买资格变化，请在结账前复核。':g.id==='pay3'?'下单失败，原因未知。不要据此推断整家银行禁用。':'订阅、续费及 API 付款分开验证。'):g.section==='dp'?'个案处理方式可能变化，请以本人收到的补件通知为准。':g.section==='address'?'寄送范围、禁运清单和价格可能调整。':g.section==='sim'?'购买前复核设备兼容性、套餐和激活地区。':g.section==='cards'||g.section==='hkcards'?'申请资格、年费及回赠可能调整，提交前核对条款。':'办理入口、地区资格及证明材料可能变化。'
+ let warn=g.id==='onepay'?'定向邀请的返还条件和活动期限可能变化，请先确认资格。':payment?(g.id==='pay4'?'原帖报告购买资格变化，请在结账前复核。':g.id==='pay3'?'下单失败，原因未知。不要据此推断整家银行禁用。':'订阅、续费及 API 付款分开验证。'):g.section==='dp'?'个案处理方式可能变化，请以本人收到的补件通知为准。':g.section==='address'?'寄送范围、禁运清单和价格可能调整。':g.section==='sim'?'购买前复核设备兼容性、套餐和激活地区。':g.section==='cards'||g.section==='hkcards'?'申请资格、年费及回赠可能调整，提交前核对条款。':'办理入口、地区资格及证明材料可能变化。'
  const old=(test||g.updated)&&Date.now()-Date.parse(test?.[0]||g.updated)>90*86400000
  return '<div class="fresh"><b>最新实测有效日期　'+(test?test.join(' · '):'待核实')+'</b><div>暗改预警　'+(old?'记录已超过 90 天，建议复核。':'')+warn+'</div>'+(g.updated?'<small>X 发布 '+g.updated+' · 仅记录当时情况</small>':'')+'</div>'
 }
@@ -508,11 +521,19 @@ const caseNotes={
  wiserisk:'保留补件回执，留意后续通知。Wise 说明客服无法通过电话加快审核。'
 }
 const postImages={"2134204243112505369": "guide-assets/fab465d4c90719e6.jpeg", "2107254450045981092": "guide-assets/b9f91d03c3e57d58.jpeg", "2135630801069117733": "guide-assets/192e288a92911a3a.jpeg", "2133896616113574024": "guide-assets/7b33a5b1dcbc1eb1.jpeg", "2135678532344762371": "guide-assets/da50adf7a36e97d0.jpeg", "2134814020352041441": "guide-assets/a9694b002369f371.jpeg"}
+Object.assign(postImages,{"2127602783235068181": "guide-assets/HYbDck1bIAAKUcm.jpg", "2131560381038674296": "guide-assets/HZTS0NsbEAAkAId.png", "2132407214455558220": "guide-assets/HZfVDiAbwAA5A8Z.jpg", "2128007321628647902": "guide-assets/HYgzX8AaYAAhKUD.jpg"})
+snippets.cnapp=snippets.cnprem='汇丰中国开户成功，下一步计划同步香港卓越、申请美国账户。'
+snippets.za='众安银行 ZA Bank · 赴港手机开户与 Visa 扣账卡使用体验'
+snippets.onepay='OnePay 定向邀请活动 · 直存条件与奖励明细'
 function postPreview(g){
+ if(g.id==='nu')return postPreview(findGuide('pay8'))+singlePreview(g)
+ return singlePreview(g)
+}
+function singlePreview(g){
  const id=revisions[g.id]?.[0]
  const url=id?X+id:g.links.find(([,u])=>u.startsWith('https://'))?.[1]
  const label=id?'@RayAlwaysDay1 · '+g.updated:caseNotes[g.id]?g.id==='wiserisk'?'Wise 官方指引':'Reddit · 个案摘要':'教程要点'
- const excerpt=g.section==='payment'?g.title:additions.some(row=>row[0]===g.id)?g.summary:snippets[g.id]||caseNotes[g.id]||g.steps?.[0]?.[1]||g.answer||g.title
+ const excerpt=g.section==='payment'?g.title:snippets[g.id]||caseNotes[g.id]||g.steps?.[0]?.[1]||g.answer||g.title
  const content=(postImages[id]?'<img src="'+postImages[id]+'" alt="X 帖子原图">':'')+'<strong>'+safe(excerpt)+'</strong><span><b>'+label+'</b>'+(url?'<em>'+(id?'阅读 X 原帖':caseNotes[g.id]?'查看原文':'查看来源')+'</em>':'')+'</span>'
  return url?'<a class="longread postSource" target="_blank" rel="noopener noreferrer" href="'+safe(url)+'">'+content+'</a>':'<div class="longread postSource">'+content+'</div>'
 }
