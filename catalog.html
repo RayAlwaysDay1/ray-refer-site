@@ -78,7 +78,7 @@ dialog{border-radius:15px}dialog::backdrop{background:#0a100db0}.article p{color
 .face .hsPreferred{height:85%;flex:none}.article .hsPreferred{width:min(46%,180px);margin:16px auto 25px}
 .deal>strong{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
 .inviteTag{display:inline-flex;align-items:center;background:#fff0cd;color:#805414;font:600 13px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;padding:4px 10px;border-radius:7px;white-space:nowrap}
-</style>
+.inviteTag.direct{background:#e2f3e9;color:#21583d}</style>
 <link rel="icon" type="image/png" href="ray-collie.png"></head>
 <body>
 <header><div class="wrap row">
@@ -123,7 +123,7 @@ function icon(n,s=20){return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 
 document.querySelectorAll('[data-i]').forEach(i=>i.outerHTML=icon(i.dataset.i,({search:24,down:16,filter:17})[i.dataset.i]))
 const cats={deals:"羊毛",payment:'AI 订阅实测',all:'全部教程',us:'美卡',hk:'港卡',sim:'eSIM',uk:'英卡',cn:'内地银行',broker:'美股券商'}
 const X='https://x.com/RayAlwaysDay1/status/'
-const hk='https://www.hsbc.com.hk/zh-cn/ways-to-bank/mobile-apps/banking/account-opening/',cn='https://www.hsbc.com.cn/premier/',uk='https://www.hsbc.co.uk/current-accounts/products/bank-account/',docs='https://www.hsbc.co.uk/help/banking-made-easy/help-us-identify-you/',amex='https://www.americanexpress.com/us/customer-service/faq.card-application-required-information.html',tello='https://tello.com/help_center/esim/how-can-i-activate-my-tello-esim',check='https://tello.com/help_center/esim-install-activate/is-my-phone-esim-compatible',schwab='https://international.schwab.com/open-account-intro'
+const hk='https://www.hsbc.com.hk/zh-cn/ways-to-bank/mobile-apps/banking/account-opening/',cn='https://www.hsbc.com.cn/premier/',uk='https://www.hsbc.co.uk/current-accounts/products/bank-account/',docs='https://www.hsbc.co.uk/help/banking-made-easy/help-us-identify-you/',amex='https://www.americanexpress.com/us/customer-service/faq.card-application-required-information.html',tello='https://tello.com/help_center/esim/how-can-i-activate-my-tello-esim',schwab='https://international.schwab.com/open-account-intro'
 const guides=[]
 function guide(id,cat,brand,stage,title,summary,keys,source,answer,steps,links,next){guides.push({id,cat,brand,stage,title,summary,keys,source,answer,steps,links,next})}
 guide('hilton','us','amex','审核补件','Amex 小白卡补件，哪份账单过了？','用 ITIN 和三期信报申请希尔顿小白卡，换了一期账单，第三通电话终于等到批卡。','美国运通 美国信用卡 美国卡 申卡 信用记录 ssn itin 地址证明 小白卡 希尔顿 账单没过 小白卡被拒 被拒 拒卡 hilton honors c1 capital one 账单周期 首卡','Ray 手记','同一家银行的账单，第一期覆盖 22 天，第二期覆盖 31 天。Ray 这次补件用的是第二期。',[
@@ -136,11 +136,11 @@ guide('hkapp','hk','hsbc','开户申请','汇丰香港开户与到港激活指�
 ['保留结果通知','按照应用指引完成证件拍摄、身份核验和资料填写。保存申请参考编号。如果通知写明需在香港激活，安排在通知期限内前往。'],
 ['抵港后继续原申请','在香港打开 App，选择使用参考编号激活账户，按提示确认所在地、上传出入境记录。完成后注册流动理财，并检查账户是否已可用。'],
 ['别漏掉借记卡','账户激活与实体卡激活分开处理。收到卡后，再按 App 的卡片管理提示设置密码。原帖中的账户优惠有时间和资格限制。']], [['汇丰香港开户说明',hk],['来港激活指引（PDF）','https://www.hsbc.com.hk/content/dam/hsbc/hk/sc/docs/international/banking-in-hong-kong/video-transcript.pdf'],['Ray 的 X 原帖',X+'2107254450045981092']],['pulse','gba'])
-guide('activate','sim','tello','激活使用','Tello eSIM 开通与激活教程','从 My SIM 找到二维码，分 iPhone 和 Android 两条路径安装，最后检查服务。','美国手机号 美国号码 手机卡 电话卡 激活 扫码 esim开通 esim开户 tello激活 收短信 二维码','官方整理','先确认手机兼容、没有运营商锁，并连上稳定的 Wi-Fi。Tello 的激活二维码只能使用一次。',[
+guide('activate','sim','tello','激活使用','美国 eSIM Tello','从 My SIM 找到二维码，分 iPhone 和 Android 两条路径安装，最后检查服务。','美国手机号 美国号码 手机卡 电话卡 激活 扫码 esim开通 esim开户 tello激活 收短信 二维码','官方整理','先确认手机兼容、没有运营商锁，并连上稳定的 Wi-Fi。Tello 的激活二维码只能使用一次。',[
 ['找到 My SIM','下单后打开 Tello 账户里的 My SIM。用另一块屏幕显示二维码，按官方说明暂时关闭其他 SIM。请勿把二维码发给他人。'],
 ['iPhone 怎么装？','进入「设置」「蜂窝网络」「添加 eSIM」，选择使用二维码，扫描 My SIM 上的码，按系统提示完成添加。'],
 ['Android 怎么装？','三星通常在「连接」的 SIM 管理器内选择添加 eSIM。其他机型可在「网络和互联网」的 SIM 设置下找添加或下载 SIM 的选项。'],
-['安装后仍无服务？','重启，确认新线路已启用，再测试所需服务。如显示二维码已使用，先回 My SIM 核实状态。境外漫游和特定平台验证码能否收到，需另行确认。']], [['Tello 激活说明',tello],['兼容性检查',check]],['compatible'])
+['安装后仍无服务？','重启，确认新线路已启用，再测试所需服务。如显示二维码已使用，先回 My SIM 核实状态。境外漫游和特定平台验证码能否收到，需另行确认。']], [['Tello 激活说明',tello]],['lebara','dito'])
 guide('link','broker','schwab','激活使用','嘉信理财怎么绑定外部银行？','找到 Link External Bank 入口，分清即时验证、小额打款和正式入金。','嘉信绑卡 嘉信绑定 嘉信入金 嘉信验证 嘉信理财入金 绑定银行卡 外部账户 小额验证 打款 schwab charles moneylink ach 美股券商入金','官方整理','已有嘉信账户，想关联美国金融机构的外部账户，可以从网页版 Transfer & Pay 里的 Link External Bank 开始。',[
 ['找到要关联的账户','登录嘉信官网，进入 Transfer & Pay，打开 Link External Bank，选中希望关联的嘉信账户。先确认该账户有此功能，且外部银行符合 MoneyLink 要求。'],
 ['按页面提供的方式验证','如系统支持即时验证，按官方页面指示选择银行并授权。若要求 trial deposits，等外部银行流水显示验证款，再回到同一入口按页面提示核对金额。'],
@@ -161,10 +161,6 @@ guide('amex','us','amex','开户申请','申请美国运通个人卡要准备什
 ['核对身份与住址','对照证件核对姓名和出生日期。表格中的 Home street address 指住宅地址，另行区分收信地址。不要把代收点直接填成居住地。'],
 ['准备联系方式与收入资料','准备能使用的电子邮箱和电话号码，核实年收入和收入来源。如同时申办附属卡，查看持卡人信息要求。'],
 ['提交后留下什么？','从官网进入具体产品页，阅读费用、利率和条款。提交后保存确认页和申请编号。如提示人工审核，先查原申请状态再决定下一步。']], [['Amex 个人卡资料清单',amex]],['hilton','ship'])
-guide('compatible','sim','tello','准备材料','我的手机能用 Tello eSIM 吗？','下单前核对设备版本、IMEI 和运营商锁，避免买完套餐才发现无法安装。','tello esim 国内 国行 手机兼容 美国手机号 设备检查 锁机 电子卡 imei iphone 手机卡 号码','官方整理','查清手机具体型号和销售地区，再用 Tello 的设备检测工具确认。只看手机系列名称容易误判。',[
-['先查型号','在设备信息里找到完整型号，向厂商确认该地区版本是否内置 eSIM。Tello 的说明要求设备有内置 eSIM。'],
-['检查运营商锁','在 iPhone 的「设置」「通用」「关于本机」查看运营商锁一栏。其他设备可询问原运营商。仍在合约期的手机要特别确认。'],
-['用官方入口检测','通过 Tello 官网的兼容性检测输入 IMEI。只在官方工具内操作，避免公开设备识别码。确认支持 eSIM 后再选套餐。']], [['Tello 兼容性说明',check],['Tello eSIM 选购入口','https://tello.com/buy/esim']],['activate'])
 guide('international','broker','schwab','开户申请','嘉信国际账户开户，要准备什么？','从居住地选择器开始，核对税号、护照扫描范围和近期住址材料。','嘉信开户 嘉信理财开户 嘉信国际开户 嘉信证券 开美股账户 美股开户 美股券商开户 美国券商 证券账户 schwab charles 地址证明','官方整理','先在 Schwab International 官方页选择实际居住国家或地区。可申请范围和所需材料以跳转后的地区页面为准。',[
 ['从居住地开始','打开国际账户申请页面，选择当前居住地。若未列出所在地区或没有有效入口，先联系官方确认，切勿改填其他地区。'],
 ['准备身份与税务信息','按页面要求准备税务识别号或 SSN。使用护照时，核对资料页和签字页是否完整。某些地区还接受其他政府签发的身份证件。'],
@@ -265,7 +261,7 @@ findGuide('hilton').links.unshift(['Hilton Honors Card 官方页','https://www.a
 findGuide('gba').links.push(['信银官方用卡指南（PDF）','https://www.cncbinternational.com/_document/personal/credit-cards/sc/credit-card-service-guide.pdf'])
 function findGuide(id){return guides.find(g=>g.id===id)}
 const sections={cards:'美卡',hkcards:'港卡',payment:'AI 订阅实测',deals:'羊毛',accounts:'账户',sim:'eSIM',address:'地址转运',dp:'解封 DP',all:'全部教程'}
-const groups={cards:['全部','港卡','美卡'],accounts:['全部','美股券商','收付平台'],sim:['全部','准备材料','激活使用'],address:['全部','美国地址','转运寄送'],dp:['全部','社区案例','官方指引'],all:['全部','准备材料','开户申请','审核补件','激活使用']}
+const groups={cards:['全部','港卡','美卡'],accounts:['全部','美股券商','收付平台'],sim:['全部','美国','英国','菲律宾'],address:['全部','美国地址','转运寄送'],dp:['全部','社区案例','官方指引'],all:['全部','准备材料','开户申请','审核补件','激活使用']}
 note('platinum','us','c1','准备材料','Capital One Platinum 申请前怎么核对卡种？','对照产品全名，再看申请页面是否有押金要求。','C1 CapitalOne 美国白金卡 美卡 首卡',[
 ['确认产品全名','在 Capital One 信用卡目录中找到 Platinum，核对名称里是否还有 Secured。记录自己实际申请的版本。'],
 ['核对申请页面','查看费用表中的年费、利率以及押金说明，确认申请页面与所选版本一致。']], [['Capital One 信用卡目录','https://www.capitalone.com/credit-cards/']],['ship','hilton'],'卡片资料')
@@ -294,10 +290,15 @@ note('dpsofi','dp','disc','已恢复','Discover 还款后受限，SoFi 三方通
 note('dppass','dp','disc','已恢复','Discover 新卡受限，补交护照后恢复','一位持卡人反馈，新卡添加到 Capital One App 后显示 Restricted。','Discover 解封 风控 护照 新卡',[
 ['核验经过','当事人致电客服，转至 Discover 信用卡部门，按本人申请对应的官方流程完成身份验证及护照上传。'],
 ['处理结果','当事人称通话约 28 分钟后恢复使用。该案例无法说明所有申请都只需护照。']],[],['discover','dpsofi'],'社区自述')
-const accounts=accountGuides.filter(([id])=>['international','wise','paypal','peanut','ibkr'].includes(id))
+note('lebara','sim','lebara','开户申请','英国 eSIM Lebara','英国手机号申请记录，附 Lebara eSIM 订单确认邮件。','Lebra 英国电话卡 英区 手机号 电子卡',[['收到邮件后','核对订单和安装说明。原帖邮件提醒，安装后请勿随意删除 eSIM，否则可能需要重新签发。']],[],['activate','dito'],'原帖记录')
+note('dito','sim','dito','激活使用','菲律宾 eSIM DITO','DITO 注册成功短信和菲律宾手机号开通记录。','菲律宾区 esim 菲律宾电话卡 手机号 Maya',[['如何确认注册成功','原帖中的 DITO 短信确认 SIM 注册成功，并提示登录 DITO App 更新资料。Maya 开户记录可在下方查看。']],[],['maya'],'原帖记录')
+note('maya','ph','maya','开户申请','Maya · 菲律宾账户','菲律宾电子钱包开户记录与钱包界面。','菲律宾 Maya 电子钱包 数字银行 DITO Ria WorldRemit',[['本次记录','Ray 在同一次体验中开通 DITO eSIM 和 Maya 账户，合计约 30 分钟。原帖提到 Ria 和 WorldRemit，未展示具体汇款到账记录。']],[],['dito'],'原帖记录')
+cats.ph='菲律宾账户'
+accountGuides.push(['maya','Maya','收付平台','菲律宾电子钱包，与 DITO eSIM 一起开通。'])
+const accounts=accountGuides.filter(([id])=>['international','wise','paypal','peanut','ibkr','maya'].includes(id))
 const accountIntros=new Map(accountGuides.filter(([id])=>id!=='hangseng').flatMap(([id,name,group,desc,ids])=>(ids||[id]).map(key=>[key,desc])))
 const accountNote='开户资格及地址证明要求因地区而异。奖励为活动记录，DD 指直接存款，是否符合奖励条件以当期条款为准。'
-const fronts={sim:[['compatible','Tello 设备兼容性','准备材料','美国手机号'],['activate','Tello eSIM 激活','激活使用','美国手机号']],address:[['atmb','Anytime Mailbox','美国地址','美卡第一步，人在国内，怎么筛选一个干净的美国地址？'],['ship','Pirate Ship','转运寄送','5张美卡一周寄回国内只要31🔪？']],dp:[['dppass','Discover 新卡受限','社区案例','护照核验 · 已恢复'],['dpsofi','Discover 还款后受限','社区案例','三方通话 · 已恢复'],['revdp','Revolut 账户恢复','社区案例','限制逾 100 天 · 自述已恢复'],['ppdp','PayPal 收款限制解除','社区案例','数字服务 · 自述已恢复'],['wiserisk','Wise 账户受限','官方指引','补件与跟进渠道']]}
+const fronts={sim:[['activate','美国 eSIM Tello','美国','美国手机号'],['lebara','英国 eSIM Lebara','英国','英国手机号'],['dito','菲律宾 eSIM DITO','菲律宾','菲律宾手机号']],address:[['atmb','Anytime Mailbox','美国地址','美卡第一步，人在国内，怎么筛选一个干净的美国地址？'],['ship','Pirate Ship','转运寄送','5张美卡一周寄回国内只要31🔪？']],dp:[['dppass','Discover 新卡受限','社区案例','护照核验 · 已恢复'],['dpsofi','Discover 还款后受限','社区案例','三方通话 · 已恢复'],['revdp','Revolut 账户恢复','社区案例','限制逾 100 天 · 自述已恢复'],['ppdp','PayPal 收款限制解除','社区案例','数字服务 · 自述已恢复'],['wiserisk','Wise 账户受限','官方指引','补件与跟进渠道']]}
 Object.assign(extras.peanut,{id:'peanut',cat:'extra',stage:'开户申请',brand:'extra',summary:'美元收款资料、身份验证和实体卡资格，分三步检查。',keys:'peanut 美元收款账户 美元开户 账户 收款'})
 guides.push(extras.peanut)
 Object.assign(marks,{wise:'Wise',paypal:'PayPal',pnc:'PNC',wells:'WELLS<br>FARGO',hangseng:'恒生',revolut:'R',nu:'nu',za:'ZA',extra:'P'})
@@ -357,7 +358,8 @@ marks.kalshi='<img alt="" width="46" height="46" src="guide-assets/kalshi.jpg">'
 paths.deals='M3 8h18v4H3z M5 12v9h14v-9 M12 8v13 M12 8C1 8 6 -3 12 8C18 -3 23 8 12 8'
 groups.deals=['全部','邀请奖励','开户奖励']
 const inviteOnly=new Set(['kalshi','onepay','revolut'])
-function invitation(id){return inviteOnly.has(id)?'<span class="inviteTag">需要邀请</span>':''}
+for(const id of ['pnc','wells'])findGuide(id).keys+=' 无需邀请'
+function invitation(id){return ['pnc','wells'].includes(id)?'<span class="inviteTag direct">无需邀请</span>':inviteOnly.has(id)?'<span class="inviteTag">需要邀请</span>':''}
 for(const id of inviteOnly)findGuide(id).keys+=' 需要邀请'
 const deals=[
  ['kalshi','Kalshi','邀请奖励','活动条件和奖励形式待核实。','$37.50'],
@@ -418,6 +420,7 @@ function badges(g){
  if(!g.badges)return ''
  return '<div class="badges">'+g.badges.map(t=>'<span data-tag="'+t+'">'+t+'</span>').join('')+'</div>'
 }
+for(const name of ['onepay','lebara','dito','maya'])marks[name]='<img width="46" height="46" alt="" src="guide-assets/'+name+'-icon.jpg">'
 findGuide('atmb').brand='atmb';
 marks.atmb='<img alt="" width="46" height="46" src="guide-assets/6132f98f09b6f15f.jpeg">';
 marks.ship='<img alt="" width="46" height="46" src="guide-assets/a683d82ce0d80a3d.png">';
@@ -447,6 +450,9 @@ Object.assign(revisions,{
 findGuide('onepay').answer='原帖为定向邀请活动。按截图，受邀人达标可获 5,000 积分，折合 50 美元。额外 100 美元由邀请人返还，申请前请确认邀请仍有效，并核对直接存款（DD）要求。'
 findGuide('onepay').keys+=' 奖励 DD 直存 500 150'
 findGuide('nu').keys+=' ChatGPT OpenAI AI订阅'
+saved.delete('compatible')
+revisions.lebara=['2124468325476630995','2026-11-22']
+revisions.maya=revisions.dito=['2112196040589971967','2026-10-19']
 revisions.blue=['2131594441165271194','2026-12-12']
 revisions.paypal=['2130953152132448607','2026-12-10']
 findGuide('paypal').keys+=' Debit Mastercard 实体借记卡 AI 支付'
@@ -563,6 +569,10 @@ revisions.nuChat=['2131560381038674296','2026-12-12']
 snippets.nuChat='Nu Bank 订阅 ChatGPT 实测与返现记录'
 postImages['2131594441165271194']='guide-assets/blue-post.png'
 snippets.blue='我人生中的第一张万事达卡——汇丰蓝狮子银标🦁'
+const simPhotos={dito:'guide-assets/dito-post.jpg',maya:'guide-assets/maya-post.jpg',lebara:'guide-assets/lebara-post.jpg'}
+snippets.lebara='英国 Lebara 电话卡到手，附 eSIM 订单确认邮件。'
+snippets.dito='菲律宾 DITO eSIM 注册成功，收到运营商的确认短信。'
+snippets.maya='菲律宾 Maya 账户开通后的钱包首页。'
 function postPreview(g){
  if(g.id==='nu')return singlePreview({id:'nuChat',updated:'2026-12-12'})+singlePreview(g)
  return singlePreview(g)
@@ -572,7 +582,8 @@ function singlePreview(g){
  const url=id?X+id:g.links.find(([,u])=>u.startsWith('https://'))?.[1]
  const label=id?'@RayAlwaysDay1 · '+g.updated:caseNotes[g.id]?g.id==='wiserisk'?'Wise 官方指引':'Reddit · 个案摘要':'教程要点'
  const excerpt=g.section==='payment'?g.title:snippets[g.id]||caseNotes[g.id]||g.steps?.[0]?.[1]||g.answer||g.title
- const content=(postImages[id]?'<img src="'+postImages[id]+'" alt="X 帖子原图">':'')+'<strong>'+safe(excerpt)+'</strong><span><b>'+label+'</b>'+(url?'<em>'+(id?'阅读 X 原帖':caseNotes[g.id]?'查看原文':'查看来源')+'</em>':'')+'</span>'
+ const photo=simPhotos[g.id]||postImages[id]
+ const content=(photo?'<img src="'+photo+'" alt="X 帖子原图">':'')+'<strong>'+safe(excerpt)+'</strong><span><b>'+label+'</b>'+(url?'<em>'+(id?'阅读 X 原帖':caseNotes[g.id]?'查看原文':'查看来源')+'</em>':'')+'</span>'
  return url?'<a class="longread postSource" target="_blank" rel="noopener noreferrer" href="'+safe(url)+'">'+content+'</a>':'<div class="longread postSource">'+content+'</div>'
 }
 function reading(g){
@@ -594,7 +605,7 @@ if(location.hash==='#ukapp'){location.hash='cnapp';return}
 let id=location.hash.slice(1),g=find(id),title,body,head
 if(id==='tools'){
 title='实用工具';head='Ray · 云居民实验室'
-body='<div class="links"><a href="archive.html#refer" target="_blank" rel="noopener">推荐与邀请</a><a href="credit-map/">美国信用地图</a></div><h3>开户前自查</h3><p>这里只记录勾选状态，关闭窗口后重置。请勿输入证件号码或上传账单。</p>'+['核实居住地与申请渠道是否符合要求','检查身份证件有效期和所需页面','核对地址证明的姓名、现住址和出具日期','确认手机号和邮箱能接收验证信息','阅读账户费用、减免条件和使用限制'].map(s=>'<label class="check"><input type="checkbox">'+s+'</label>').join('')+'<h3>入金与收款</h3>'+links([['嘉信入金路径比较器','https://schwab-paths-20261019.briskgem1.chatgpt.site']])+'<a class="rec" href="#peanut">Peanut 身份验证通过后，美元账户在哪？</a><h3>开户资料速查</h3>'+links([['汇丰香港',hk],['汇丰中国',cn],['Tello 设备兼容性',check],['嘉信国际',schwab]])
+body='<div class="links"><a href="archive.html#refer" target="_blank" rel="noopener">推荐与邀请</a><a href="credit-map/">美国信用地图</a></div><h3>开户前自查</h3><p>这里只记录勾选状态，关闭窗口后重置。请勿输入证件号码或上传账单。</p>'+['核实居住地与申请渠道是否符合要求','检查身份证件有效期和所需页面','核对地址证明的姓名、现住址和出具日期','确认手机号和邮箱能接收验证信息','阅读账户费用、减免条件和使用限制'].map(s=>'<label class="check"><input type="checkbox">'+s+'</label>').join('')+'<h3>入金与收款</h3>'+links([['嘉信入金路径比较器','https://schwab-paths-20261019.briskgem1.chatgpt.site']])+'<a class="rec" href="#peanut">Peanut 身份验证通过后，美元账户在哪？</a><h3>开户资料速查</h3>'+links([['汇丰香港',hk],['汇丰中国',cn],['嘉信国际',schwab]])
 }else if(id==='about'){
 head='Ray · 云居民实验室';title='关于 Ray'
 body='<img src="ray-collie.png" width="74" height="74" alt="Ray 的头像"><p>我是 Ray，00 后产品经理。这里记录我申请港美信用卡、使用海外手机号和处理跨境账户时遇到的问题。</p><h3>怎么看这些教程？</h3><p>「Ray 实测」来自我的申请记录或 X 原帖。「官方指南」根据机构公开材料整理。「社区自述」保留原始讨论链接，个人处理结果无法独立验证。</p><h3>联系我</h3>'+links([['TG 群', 'https://t.me/+FaP3zSAmVzwyYTQ0'],['X', 'https://x.com/RayAlwaysDay1'],['小红书', 'https://xhslink.com/o/1glezB6IpNj'],['完整自我介绍',X+'2109098959553896902']])
@@ -621,6 +632,7 @@ stage.onchange=render
 document.querySelectorAll('.quick button').forEach(b=>b.onclick=()=>{search(b.textContent);jump()})
 addEventListener('keydown',e=>{if(e.key==='/'&&!detail.open&&e.target!==q&&e.target!==term){e.preventDefault();q.focus()}})
 if(/^#pay[0-8]$/.test(location.hash))location.replace('catalog.html?tab=payment')
+if(location.hash==='#compatible')location.replace('catalog.html?tab=sim#activate')
 const landing=new URLSearchParams(location.search).get('tab')||find(location.hash.slice(1))?.section
 if(landing==='cards'&&find(location.hash.slice(1))?.section==='cards')pathUS=routesUS[3].includes(location.hash.slice(1))?'remote':'itin'
 if(landing==='saved')favorites()
