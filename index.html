@@ -12,7 +12,7 @@ if(/^#[a-z][a-z0-9-]*$/i.test(location.hash)&&!['#latest','#top'].includes(locat
 header,nav,.row,.logo,.actions,.btn,.section,footer,.profile{display:flex;align-items:center}
 header{height:80px;position:relative;z-index:1;border-bottom:1px solid #fff2;gap:60px}.logo{gap:16px;white-space:nowrap}.logo b{font:italic bold 36px Georgia,serif;color:#efd49d;letter-spacing:-2px}.logo span{font-size:15px;border-left:1px solid #ffffff42;padding-left:16px;letter-spacing:2px}
 nav{gap:34px;font-size:15px;color:#c9cfc9}nav a:first-child,nav a:hover{color:#f0d6a2}.profile{margin-left:auto;gap:10px;font-size:14px}.profile img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:1px solid #efdbb480}
-.hero{min-height:clamp(440px,39vw,555px);position:relative;display:flex;align-items:center}.copy{position:relative;z-index:1;padding:64px 0;animation:in .8s ease-out both}.kicker{display:flex;align-items:center;gap:14px;font:12px ui-monospace,monospace;letter-spacing:3px;color:#e6cd98}.kicker:before{content:"";width:36px;height:1px;background:currentColor}h1{font-size:clamp(52px,5.45vw,84px);letter-spacing:-.04em;line-height:1.19;margin:24px 0 20px;font-weight:650}.copy p{font-size:clamp(16px,1.3vw,19px);line-height:1.9;color:#becac1;margin:0}.actions{margin-top:34px;gap:14px}.btn{justify-content:center;gap:12px;height:50px;border-radius:9px;padding:0 24px;font-size:15px;font-weight:550;border:1px solid #fff4;transition:.25s}.btn:first-child{background:#efdaa9;color:#17221d;border-color:transparent}.btn:hover{transform:translateY(-3px);border-color:#efdaa9}.art{position:absolute;right:0;width:min(50%,clamp(440px,39vw,555px),72svh);aspect-ratio:1;pointer-events:none}canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.pause{position:absolute;bottom:24px;right:0;cursor:pointer;background:#ffffff06;color:#e5d4b1;border:1px solid #ffffff36;width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
+.hero{min-height:clamp(440px,39vw,555px);position:relative;display:flex;align-items:center}.copy{position:relative;z-index:1;padding:64px 0;animation:in .8s ease-out both}.kicker{display:flex;align-items:center;gap:14px;font:12px ui-monospace,monospace;letter-spacing:3px;color:#e6cd98}.kicker:before{content:"";width:36px;height:1px;background:currentColor}h1{font-size:clamp(52px,5.45vw,84px);letter-spacing:-.04em;line-height:1.19;margin:24px 0 20px;font-weight:650}.copy p{font-size:clamp(16px,1.3vw,19px);line-height:1.9;color:#becac1;margin:0}.actions{margin-top:34px;gap:14px}.btn{justify-content:center;gap:12px;height:50px;border-radius:9px;padding:0 24px;font-size:15px;font-weight:550;border:1px solid #fff4;transition:.25s}.btn:first-child{background:#efdaa9;color:#17221d;border-color:transparent}.btn:hover{transform:translateY(-3px);border-color:#efdaa9}.art{position:absolute;right:0;width:min(50%,clamp(440px,39vw,555px),72svh);aspect-ratio:1;touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;-webkit-user-select:none}canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.pause{position:absolute;bottom:24px;right:0;cursor:pointer;background:#ffffff06;color:#e5d4b1;border:1px solid #ffffff36;width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
 .section,footer{justify-content:space-between}.section{margin:48px 0 24px}h2{font-size:30px;margin:0;letter-spacing:-1px}.section a{font-size:15px;color:#725a35}.stories{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}.story div{border-radius:13px;overflow:hidden;background:#e8e5dc;border:1px solid #2221}.story img{display:block;width:100%;aspect-ratio:2.5;object-fit:cover;transition:transform .45s}.story:hover img{transform:scale(1.04)}.story:hover h3{color:#926c2b}small{display:block;font-size:13px;color:#786745;margin:18px 0 9px}h3{font-size:20px;line-height:1.5;margin:0;text-wrap:pretty}footer{margin-top:60px;border-top:1px solid #deded5;padding:24px 0 36px;font-size:14px;color:#646a61}
 @keyframes in{from{transform:translateY(6px)}}
 @media(max-width:950px){header{gap:32px}nav{gap:22px}.logo span{display:none}.hero{min-height:415px}.copy p{font-size:15px}.art{width:48%}.copy{max-width:51%}.stories{gap:16px}h3{font-size:17px}.btn{padding:0 18px}}
@@ -25,14 +25,16 @@ nav{gap:34px;font-size:15px;color:#c9cfc9}nav a:first-child,nav a:hover{color:#f
 .ray-contact a{display:inline-flex;margin:0;padding:9px 15px;border:1px solid #93876755;border-radius:9px;font-size:14px;white-space:nowrap;color:inherit;text-decoration:none}
 .ray-contact a:hover{background:#dec08630;border-color:#b69964}
 @media(max-width:650px){.ray-contact>div{width:100%;margin:0;gap:7px}.ray-contact a{flex:1;justify-content:center;padding:9px 4px;font-size:13px}}
-.ray-contact{margin-top:48px;padding:24px 0;border-top:1px solid #deded5}footer{margin-top:0}.profile img{width:38px;height:38px}</style><link rel="icon" type="image/png" href="ray-collie.png"></head>
+.ray-contact{margin-top:48px;padding:24px 0;border-top:1px solid #deded5}footer{margin-top:0}.profile img{width:38px;height:38px}.art.dragging,.dragging .city{cursor:grabbing}.city{position:absolute;transform:translate(-50%,-50%);padding:5px 10px;color:#f7e5b9;font:500 13px/1.35 -apple-system,"PingFang SC",sans-serif;background:#11241ff2;border:1px solid #ecd19c88;border-radius:24px;white-space:nowrap;box-shadow:0 3px 14px #04110c55}.city:hover,.city:focus-visible{color:#10261d;background:#efdaa9}.city:before{content:"";position:absolute;inset:-8px -3px}.globeTip{position:absolute;bottom:1%;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:1px;color:#dbcba7;background:#102019db;padding:4px 9px;border-radius:20px;white-space:nowrap;pointer-events:none}.art:focus-visible{outline:1px solid #efd7a8;outline-offset:-3px;border-radius:50%}
+@media(max-width:740px){.city{font-size:12px;padding:5px 8px}.globeTip{bottom:-5px;font-size:11px;letter-spacing:0}.art{margin-bottom:20px}}
+</style><link rel="icon" type="image/png" href="ray-collie.png"></head>
 <body id="top"><div class="dark"><div class="wrap">
 <header><a class="logo" href="./"><b>Ray</b><span>云居民实验室</span></a><nav><a href="./" aria-current="page">首页</a><a href="catalog.html">产品目录</a><a href="catalog.html#tools">实用工具</a><a href="catalog.html#about">关于 Ray</a></nav>
 <a class="profile" href="https://x.com/RayAlwaysDay1" target="_blank" rel="noopener" aria-label="Ray 的 X 主页"><img src="ray-collie.png" alt="Ray 的边牧头像"><span>@RayAlwaysDay1 ↗</span></a></header>
 <section class="hero"><div class="copy"><div class="kicker">RAY’S FIELD GUIDE</div><h1>云居民实验室</h1>
 <p>我是 Ray，分享海外开户和办卡的亲身经历。<br>从第一张美卡，到第一次给美股账户入金。</p>
 <div class="actions"><a class="btn" href="catalog.html">进入目录 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="btn" href="https://x.com/RayAlwaysDay1" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.3 8.4L23.3 22h-6.7l-5.3-7L5 22H2l7.8-8.9L1.5 2h6.8l4.8 6.4ZM17.6 20h1.9L7.2 3.9H5.1Z"/></svg>关注我</a></div></div>
-<div class="art"><canvas aria-hidden="true"></canvas></div><button class="pause" aria-label="暂停地球动画">Ⅱ</button></section></div></div>
+<div class="art" role="group" aria-label="互动地球，方向键旋转，Home 键复位，Tab 选择城市" tabindex="0"><canvas aria-hidden="true"></canvas><span class="globeTip">左右拖动 · 点击城市看攻略</span></div><button class="pause" aria-label="暂停地球动画">Ⅱ</button></section></div></div>
 <main class="wrap" id="latest"><div class="section"><h2>近期长文</h2><a href="catalog.html?tab=all">全部教程 →</a></div><div class="stories"><a class="story" href="catalog.html#wells"><div><img src="guide-assets/32c8fdeb127fc15c.jpeg" alt=""></div><small>美区账户　·　<time datetime="2026-12-19">2026.12.19</time></small><h3>富国银行 $500 开户奖励，从获批到关户的完整复盘</h3></a><a class="story" href="catalog.html#hilton"><div><img src="guide-assets/a53cb091b806ae8f.jpeg" alt=""></div><small>美国信用卡　·　<time datetime="2026-12-18">2026.12.18</time></small><h3>被拒后三通电话，拿下我的第一张 Amex 希尔顿小白卡</h3></a><a class="story" href="catalog.html#link"><div><img src="guide-assets/aead4c92d9676367.jpeg" alt=""></div><small>美股券商　·　<time datetime="2026-12-16">2026.12.16</time></small><h3>嘉信理财如何用 ACH 入金？以 Peanut 美元账户为例</h3></a></div>
 <div class="ray-contact"><img width="44" height="44" src="ray-collie.png" alt="Ray 的边牧头像"><strong>联系我</strong><div><a href="https://t.me/+FaP3zSAmVzwyYTQ0" target="_blank" rel="noopener noreferrer">TG 群 ↗</a><a href="https://x.com/RayAlwaysDay1" target="_blank" rel="noopener noreferrer">X ↗</a><a href="https://xhslink.com/o/1glezB6IpNj" target="_blank" rel="noopener noreferrer">小红书 ↗</a></div></div><footer><span>© Ray · 云居民实验室</span><a href="#top">返回顶部 ↑</a></footer></main>
 <script>
@@ -46,8 +48,8 @@ for(let i=0;i<land.length;i+=5){
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),pause=document.querySelector('.pause')
 let theta=0,c=1,s=0,tilt=.39,ct=Math.cos(tilt),st=Math.sin(tilt)
 function project([x,y,z]){let w=x*s+z*c;return [(x*c-z*s)*213,(w*st-y*ct)*213,w*ct+y*st]}
-const cities=[[114,22],[139,36],[104,1],[0,51],[-122,38],[151,-34],[55,25],[121,31],[-74,41]].map(a=>point(...a))
-const routes=[[0,1],[0,2],[0,3],[1,4],[2,5],[0,6],[7,5],[3,8],[4,8],[6,3],[2,6]].map(([a,b])=>Array.from({length:101},(_,i)=>{
+const cities=[[114,22],[139,36],[104,1],[0,51],[-122,38],[151,-34],[55,25],[121,31],[-74,41],[121,14.6]].map(a=>point(...a))
+const routes=[[0,1],[0,2],[0,3],[1,4],[2,5],[0,6],[7,5],[3,8],[4,8],[6,3],[2,6],[9,0]].map(([a,b])=>Array.from({length:101},(_,i)=>{
  const f=i/100,v=cities[a].map((x,j)=>x*(1-f)+cities[b][j]*f),r=(1+.24*Math.sin(Math.PI*f))/Math.hypot(...v)
  return v.map(x=>x*r)
 }))
@@ -61,7 +63,7 @@ const grid=[]
 for(let i=-75;i<=75;i+=15)grid.push(Array.from({length:181},(_,j)=>point(j*2,i,.999)))
 for(let i=0;i<360;i+=15)grid.push(Array.from({length:91},(_,j)=>point(i,j*2-90,.999)))
 function draw(t){
- ctx.clearRect(-340,-340,680,680);theta=1.85+t*.046;c=Math.cos(theta);s=Math.sin(theta)
+ ctx.clearRect(-340,-340,680,680);theta=longitude;c=Math.cos(theta);s=Math.sin(theta)
  for(let i=1;i<142;i++)dot(273*Math.cos(i*412.7)*Math.sin(i),273*Math.sin(i*317.89),i%3*.32+.26,'#ffe3ab66')
  const glow=ctx.createRadialGradient(0,0,195,0,0,300);glow.addColorStop(0,'#97cca327');glow.addColorStop(1,'#86eaae00');dot(0,0,300,glow)
  for(const r of [235,264]){ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.strokeStyle='#e9d39a28';ctx.lineWidth=.75;ctx.stroke()}
@@ -76,11 +78,100 @@ function draw(t){
  if(z>0){line(path.slice(Math.max(0,j-9),j+1),'#fff3cf',1.8);dot(x,y,5,'#ffda8350');dot(x,y,2,'#fffbe6')}
  })
  cities.forEach((p,i)=>{let [x,y,z]=project(p);if(z<0)return;let f=(t*.64+i*.4)%1;dot(x,y,4+f*14,'rgba(255,215,129,'+(.42*(1-f))+')');dot(x,y,3.1,'#fff7d7')})
+ labels()
 }
 let elapsed=0,last=0,frame=0,visible=true,paused=matchMedia('(prefers-reduced-motion: reduce)').matches
-function tick(now){if(!last||now-last>32){elapsed+=last?Math.min(70,now-last)*.001:0;last=now;draw(elapsed)}frame=requestAnimationFrame(tick)}
+const art=canvas.parentElement
+const places=[
+ [0,'香港','港卡','?tab=hkcards',-1],
+ [9,'马尼拉','菲律宾 eSIM','?tab=sim#dito',1],
+ [3,'伦敦','英国 eSIM','?tab=sim#lebara',-1],
+ [4,'旧金山','美卡','?tab=cards',-1],
+ [8,'纽约','账户','?tab=accounts',1]
+].map(([index,name,topic,path,side])=>{
+ const a=document.createElement('a')
+ a.href='catalog.html'+path;a.className='city';a.draggable=false
+ a.textContent=name+' ↗';a.setAttribute('aria-label',name+' · '+topic);a.title=topic
+ art.append(a)
+ return {a,index,side}
+})
+let longitude=1.85,drag=null,speed=0,resume=0,hover=false,focusPin=false,blockedUntil=0
+function labels(){
+ const width=art.clientWidth,scale=width/564,used=[]
+ for(const {a,index,side} of places){
+  const [x,y,z]=project(cities[index])
+  const left=Math.max(41,Math.min(width-41,width/2+x*scale))
+  let top=Math.max(17,Math.min(width-43,width/2+y*scale+side*22))
+  const fits=v=>v>=17&&v<=width-43&&!used.some(([u,w])=>Math.abs(left-u)<81&&Math.abs(v-w)<43)
+  if(!fits(top))top=[top+44,top-44].find(fits)
+  a.hidden=z<.09||top===undefined
+  if(a.hidden)continue
+  used.push([left,top])
+  a.style.left=left+'px'
+  a.style.top=top+'px'
+ }
+}
+function turn(dx,dy){
+ longitude-=dx
+ tilt=Math.max(-1.24,Math.min(1.24,tilt+dy))
+ ct=Math.cos(tilt);st=Math.sin(tilt)
+ draw(elapsed)
+}
+function begin(e){
+ if(drag||e.button!==0||!e.isPrimary)return
+ speed=0
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,time:performance.now(),moved:false}
+}
+function move(e){
+ if(!drag||drag.id!==e.pointerId)return
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y
+ if(!drag.moved){
+  if(Math.hypot(dx,dy)<6)return
+  drag.moved=true
+  if(e.isTrusted&&!art.hasPointerCapture(e.pointerId))art.setPointerCapture(e.pointerId)
+  art.classList.add('dragging')
+ }
+ const now=performance.now(),k=3.2/art.clientWidth
+ speed=Math.max(-3,Math.min(3,-dx*k*1000/Math.max(12,now-drag.time)))
+ turn(dx*k,e.pointerType==='touch'?0:dy*k)
+ drag.x=e.clientX;drag.y=e.clientY;drag.time=now
+}
+function finish(e){
+ if(!drag||drag.id!==e.pointerId)return
+ const now=performance.now()
+ if(drag.moved)blockedUntil=now+280
+ if(paused||now-drag.time>90||e.type==='pointercancel')speed=0
+ drag=null;resume=now+2400;art.classList.remove('dragging')
+ hover=false;focusPin=false
+ if(e.type==='pointercancel')blockedUntil=0
+}
+art.addEventListener('pointerdown',begin)
+art.addEventListener('pointermove',move)
+for(const evt of ['pointerup','pointercancel','lostpointercapture'])art.addEventListener(evt,finish)
+art.addEventListener('click',e=>{if(e.detail&&performance.now()<blockedUntil)e.preventDefault()},true)
+art.addEventListener('pointerover',e=>{if(e.pointerType==='mouse'&&!drag&&e.target.closest('.city')){hover=true;speed=0}})
+art.addEventListener('pointerout',e=>{if(e.target.closest('.city'))hover=false})
+art.addEventListener('focusin',e=>{focusPin=e.target.matches('.city')})
+art.addEventListener('focusout',()=>{focusPin=false})
+art.addEventListener('keydown',e=>{
+ const delta={ArrowLeft:[.24,0],ArrowRight:[-.24,0],ArrowUp:[0,-.17],ArrowDown:[0,.17],Home:[longitude-1.85,.39-tilt]}[e.key]
+ if(!delta)return
+ e.preventDefault();speed=0;resume=performance.now()+3500;turn(...delta)
+})
+function tick(now){
+ if(!last||now-last>32){
+  const dt=last?Math.min(70,now-last)*.001:0
+  elapsed+=dt;last=now
+  if(!drag&&!hover&&!focusPin){
+   longitude+=dt*(speed+(now>resume ? .046 : 0))
+   speed*=Math.exp(-4.5*dt)
+  }
+  draw(elapsed)
+ }
+ frame=requestAnimationFrame(tick)
+}
 function sync(){cancelAnimationFrame(frame);last=0;pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',paused?'播放地球动画':'暂停地球动画');if(!paused&&visible&&!document.hidden)frame=requestAnimationFrame(tick)}
 function size(){let n=Math.round(canvas.clientWidth*Math.min(2,devicePixelRatio));canvas.width=canvas.height=n;ctx.setTransform(n/564,0,0,n/564,n/2,n/2);draw(elapsed)}
-size();sync();addEventListener('resize',size);document.addEventListener('visibilitychange',sync);pause.onclick=()=>{paused=!paused;sync()}
+size();sync();addEventListener('resize',size);document.addEventListener('visibilitychange',sync);pause.onclick=()=>{paused=!paused;speed=0;resume=0;sync()}
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(canvas)
 </script></body></html>
