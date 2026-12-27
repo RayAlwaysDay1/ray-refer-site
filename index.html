@@ -34,7 +34,7 @@ nav{gap:34px;font-size:15px;color:#c9cfc9}nav a:first-child,nav a:hover{color:#f
 .journeyBar span{gap:7px;font-size:13px;color:#646a61}
 .journeyBar div{margin-left:auto;display:flex;gap:8px}
 .journeyBar i{width:10px;height:10px;border-radius:50%;background:#174433}
-.journeyBar span+span i{background:#b08b50;width:8px;height:8px}
+.journeyBar span+span i{background:#b08b50;width:2px;height:16px;border-radius:0}
 .journeyBar button{width:36px;height:36px;background:transparent;color:#254434;border:1px solid #c4cbbe;border-radius:50%;cursor:pointer;font-size:19px}
 .journeyBar button:disabled{opacity:.32;cursor:default}
 .journeyBar button:enabled:hover{background:#163a30;color:white}
@@ -49,8 +49,8 @@ nav{gap:34px;font-size:15px;color:#c9cfc9}nav a:first-child,nav a:hover{color:#f
 #rail li:after{content:'';position:absolute;left:50%;top:0;transform:translate(-50%,-50%);width:10px;height:10px;border-radius:50%;background:#b08b50;box-shadow:0 0 0 4px #f7f6f1}
 #rail li.major:after{width:15px;height:15px;background:#184335}
 #rail li:is(:hover,.current,:focus-within):after{box-shadow:0 0 0 4px #f7f6f1,0 0 0 6px #bb9c66}
-#rail a{position:absolute;bottom:22px;width:100%;display:flex;align-items:center;flex-direction:column;gap:5px;line-height:1.35;padding:6px;cursor:pointer}
-#rail li:nth-child(even) a{bottom:auto;top:22px}
+#rail .point{position:absolute;bottom:22px;width:100%}#rail a{display:flex;align-items:center;flex-direction:column;gap:5px;line-height:1.35;padding:6px;cursor:pointer}
+#rail li:nth-child(even) .point{bottom:auto;top:22px}
 #rail img,.tin{height:55px;width:auto;border-radius:6px;box-shadow:0 4px 9px #14251e23;transition:transform .2s}
 .tin{display:grid;place-items:center;background:#183c30;color:#efd7a6;width:55px;font:italic bold 17px Georgia}
 #rail a:hover :is(img,.tin){transform:translateY(-3px)}
@@ -66,6 +66,19 @@ nav{gap:34px;font-size:15px;color:#c9cfc9}nav a:first-child,nav a:hover{color:#f
 .roadHint{line-height:1.7;margin:12px 0 0}
 @media(max-width:1100px){.journeyNav{display:none}}
 @media(max-width:640px){.scrub{display:block;padding:12px 19px}.scrub output{display:block;width:auto;margin-bottom:7px}.journeyBar{gap:10px}#rail{height:366px}#rail li{top:183px}#rail:before{top:182px}#rail img,.tin{height:48px}.tin{width:48px}}
+
+#rail{height:456px}
+#rail li{top:201px}
+#rail:before,#rail:after{top:200px}
+#rail:before{right:160px;background:linear-gradient(90deg,transparent,#9cae9f 5%)}
+#rail:after{content:'';position:absolute;right:0;width:160px;height:2px;background:repeating-linear-gradient(90deg,#829989 0 7px,transparent 7px 13px);mask-image:linear-gradient(90deg,black,transparent)}
+#rail li.bill:after{display:none}
+#rail li.bill:before{height:38px;bottom:-12px;background:#ae874c;width:2px}
+#rail li.bill:nth-child(even):before{top:-12px}
+#rail .bill a{gap:1px;font-size:12px;color:#806237}
+#rail .bill.current a{font-weight:bold;text-decoration:underline}
+#rail a.sub{border-top:1px solid #d7dcd4;margin:auto;width:max-content;text-align:left;font-size:12px;line-height:1.55;color:#33584a;padding:4px}
+#rail a.sub:hover{text-decoration:underline}
 </style><link rel="icon" type="image/png" href="ray-collie.png"></head>
 <body id="top"><div class="dark"><div class="wrap">
 <header><a class="logo" href="./"><b>Ray</b><span>云居民实验室</span></a><nav><a href="./" aria-current="page">首页</a><a href="catalog.html">产品目录</a><a class="journeyNav" href="#journey">美卡历程</a><a href="catalog.html#tools">实用工具</a><a href="catalog.html#about">关于 Ray</a></nav>
@@ -76,7 +89,7 @@ nav{gap:34px;font-size:15px;color:#c9cfc9}nav a:first-child,nav a:hover{color:#f
 <div class="art" role="group" aria-label="互动地球，方向键旋转，Home 键复位，Tab 选择城市" tabindex="0"><canvas aria-hidden="true"></canvas><span class="globeTip">左右拖动 · 点击城市看攻略</span></div><button class="pause" aria-label="暂停地球动画">Ⅱ</button></section></div></div>
 <main class="wrap"><section id="journey" aria-labelledby="journeyTitle">
 <div class="section"><h2 id="journeyTitle">我的美卡历程</h2><a href="catalog.html?tab=cards">美卡目录 →</a></div>
-<div class="journeyBar"><span><i></i>里程碑</span><span><i></i>账单与进度</span><div><button type="button" id="prevStep" aria-label="上一个节点">←</button><button type="button" id="nextStep" aria-label="下一个节点">→</button></div></div>
+<div class="journeyBar"><span><i></i>里程碑</span><span><i></i>Capital One 账单</span><div><button type="button" id="prevStep" aria-label="上一个节点">←</button><button type="button" id="nextStep" aria-label="下一个节点">→</button></div></div>
 <div id="road" tabindex="0" aria-label="美卡时间线，左右拖动或使用方向键浏览"><ol id="rail"></ol></div>
 <div class="scrub"><output id="roadDate" for="calendar"></output><div><input id="calendar" aria-label="按日期定位时间线" type="range" min="0" value="0"><div id="months"></div></div></div>
 <p class="roadHint">左右拖动查看经历，点击节点阅读详情。下方按日期定位，上方节点间距随内容调整。</p>
@@ -85,24 +98,23 @@ nav{gap:34px;font-size:15px;color:#c9cfc9}nav a:first-child,nav a:hover{color:#f
 (()=>{
 const get=id=>document.getElementById(id),road=get('road'),rail=get('rail'),slider=get('calendar'),date=get('roadDate')
 const year=2026,day=86400000
+const statements=['10-02','11-02','12-03'].map((d,i)=>[d,'Capital One','第'+(i+1)+'期账单','platinum','bill'])
+const progress={
+ pnc:['2134113837993594971','11.27　完成 $500 直存'],
+ hilton:['2135516491625988338','12.18　实体卡寄出','12.21　确认开卡礼','12.22　美国地址签收']
+}
 const events=[
  ['05-29','申请 ITIN','提交申请','2132660420620218878','',true],
+ ['07','租用美国地址','ATMB · Anytime Mailbox','atmb','6132f98f09b6f15f.jpeg'],
+ ['08-31','Tello','开通美国 eSIM','activate','80bcf4e47a8c6c5e.jpeg'],
  ['09-10','拿到 ITIN','美国个人报税识别号','2132660420620218878','itin',true],
- [null,'租用美国地址','Anytime Mailbox','atmb','6132f98f09b6f15f.jpeg'],
  ['09-11','Capital One','首卡 · Platinum','platinum','a57a79e7a1b15a38.png'],
- ['10-02','Capital One','首期账期截止','hilton'],
- ['10-07','Capital One','第一期账单','platinum'],
- [null,'Discover','第二张信用卡','discover','e80b1ce4ed403f4e.png'],
- ['11-02','Capital One','第二期账期截止','hilton'],
+ ...statements.slice(0,2),
  ['11-08','PNC','开通支票账户','pnc','71060e0daee7c29e.jpeg'],
  ['11-19','Revolut','美区账户获批','2123344024262279423','a2a32cf1b74d913d.png'],
  ['11-20','OnePay','开通账户','onepay','onepay.png'],
- ['11-23','PNC','首期账期截止','hilton'],
- ['11-27','PNC','完成 $500 直存','2134113837993594971'],
- ['12-15','Amex Hilton','第三张信用卡 · 希尔顿小白卡','hilton','13f65ffb523501e9.png'],
- ['12-18','Amex','实体卡寄出','2135516491625988338'],
- ['12-21','Amex','客服确认开卡礼','2135516491625988338'],
- ['12-22','Amex','美国地址签收','2135516491625988338']
+ statements[2],
+ ['12-15','Amex Hilton','三卡 · 希尔顿小白卡','hilton','13f65ffb523501e9.png'],
 ].map(([d,title,desc,link,img,approx])=>({d,title,desc,link,img,approx,time:d?Date.parse(year+'-'+d):null}))
 const dated=events.filter(e=>e.time),first=dated[0].time,end=dated.at(-1).time
 slider.max=(end-first)/day
@@ -115,8 +127,10 @@ for(let month=startMonth;month<=lastMonth;month++){
 }
 rail.innerHTML=events.map(({d,title,desc,link,img,approx},i)=>{
  const href=/^\d+$/.test(link)?'https://x.com/RayAlwaysDay1/status/'+link:'catalog.html#'+link
- const picture=img==='itin'?'<b class="tin">ITIN</b>':img?'<img draggable="false" loading="lazy" src="guide-assets/'+img+'" alt="">':''
- return '<li class="'+(img?'major':'minor')+'"><a draggable="false" href="'+href+'" '+(href.startsWith('https')?'target="_blank" rel="noopener"':'')+'><span class="when">'+(d?(approx?'约 ':'')+d.replace('-','.'):'日期待确认')+'</span>'+picture+'<b>'+title+'</b><span class="desc">'+desc+'</span></a></li>'
+ const extra=progress[link]
+ const details=extra?'<a class="sub" target="_blank" rel="noopener" href="https://x.com/RayAlwaysDay1/status/'+extra[0]+'">'+extra.slice(1).join('<br>')+' ↗</a>':''
+ const picture=img==='bill'?'':img==='itin'?'<b class="tin">ITIN</b>':img?'<img draggable="false" loading="lazy" src="guide-assets/'+img+'" alt="">':''
+ return '<li class="'+(img==='bill'?'bill':'major')+'"><div class="point"><a draggable="false" href="'+href+'" '+(href.startsWith('https')?'target="_blank" rel="noopener"':'')+'><span class="when">'+(d?(approx?'约 ':'')+(d==='07'?'7 月':d.replace('-','.')):'日期待确认')+'</span>'+picture+'<b>'+title+'</b><span class="desc">'+desc+'</span></a>'+details+'</div></li>'
 }).join('')
 const nodes=[...rail.children]
 function layout(){
@@ -125,12 +139,12 @@ function layout(){
  if(i){const prev=events[i-1],gap=e.time&&prev.time?(e.time-prev.time)/day:0;x+=Math.min(road.clientWidth<500?134:232,115+Math.sqrt(gap)*15)}
  nodes[i].style.left=x+'px';coords[i]=x
  })
- rail.style.width=x+(road.clientWidth<500?82:100)+'px'
+ rail.style.width=x+160+'px'
  refresh()
 }
 function paint(i){
  active=i;const e=events[i]
- date.value=year+' · '+(e.d?(e.approx?'约 ':'')+e.d.replace('-','.'):'待确认')
+ date.value=year+' · '+(e.d?(e.approx?'约 ':'')+(e.d==='07'?'7 月':e.d.replace('-','.')):'待确认')
  if(!scrubbing)slider.value=((e.time||events[i-1].time)-first)/day
  slider.setAttribute('aria-valuetext',date.value+' '+e.title)
  get('prevStep').disabled=i===0;get('nextStep').disabled=i===nodes.length-1
