@@ -28,34 +28,44 @@ nav{gap:34px;font-size:15px;color:#c9cfc9}nav a:first-child,nav a:hover{color:#f
 .ray-contact{margin-top:48px;padding:24px 0;border-top:1px solid #deded5}footer{margin-top:0}.profile img{width:38px;height:38px}.art.dragging,.dragging .city{cursor:grabbing}.city{position:absolute;transform:translate(-50%,-50%);padding:5px 10px;color:#f7e5b9;font:500 13px/1.35 -apple-system,"PingFang SC",sans-serif;background:#11241ff2;border:1px solid #ecd19c88;border-radius:24px;white-space:nowrap;box-shadow:0 3px 14px #04110c55}.city:hover,.city:focus-visible{color:#10261d;background:#efdaa9}.city:before{content:"";position:absolute;inset:-8px -3px}.globeTip{position:absolute;bottom:1%;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:1px;color:#dbcba7;background:#102019db;padding:4px 9px;border-radius:20px;white-space:nowrap;pointer-events:none}.art:focus-visible{outline:1px solid #efd7a8;outline-offset:-3px;border-radius:50%}
 @media(max-width:740px){.city{font-size:12px;padding:5px 8px}.globeTip{bottom:-5px;font-size:11px;letter-spacing:0}.art{margin-bottom:20px}}
 
-#journey{scroll-margin-top:24px;padding-bottom:35px;border-bottom:1px solid #dadbd2}
-#journey .section{margin-bottom:10px}
-#journey>p{font-size:15px;color:#646a61;line-height:1.7;margin:0 0 28px}
-.milestones{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);position:relative;isolation:isolate}
-.milestones:before{content:'';position:absolute;top:105px;left:7.14%;right:7.14%;height:2px;background:linear-gradient(90deg,#b69a62,#295549 55%,#b69a62);z-index:-1;transform-origin:left}
-.milestones li{min-width:0}
-.milestones a{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:0 5px;height:100%}
-.token{height:78px;display:grid;place-items:center;width:100%;transition:transform .25s}
-.token img,.token svg{display:block;max-width:95%;width:114px;height:auto;border-radius:7px;box-shadow:0 4px 9px #15261b20}
-.token .appIcon,.token svg{width:59px;border-radius:14px}
-.stepNo{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;background:#18372e;color:#f4e0b8;box-shadow:0 0 0 5px #f7f6f1;font:500 13px ui-monospace,monospace}
-.milestones li:last-child .stepNo{background:#e3c58c;color:#172a22}
-.milestones b{display:block;font-size:16px;line-height:1.4}
-.milestones small{font-size:13px;color:#746445;line-height:1.55;margin:6px 0 0}
-.milestones a:is(:hover,:focus-visible) .token{transform:translateY(-5px) rotate(-3deg)}
-.milestones a:is(:hover,:focus-visible) b{color:#916720}
-.milestones a:is(:hover,:focus-visible) .stepNo{background:#af803e;color:white}
-@media(max-width:1100px){.journeyNav{display:none}.milestones b{font-size:14px}.milestones small{font-size:12px}}
-@media(max-width:860px){
- #journey{padding-bottom:22px}#journey>p{margin-bottom:12px;font-size:14px}
- .milestones{display:block}.milestones:before{left:15px;right:auto;top:42px;bottom:42px;height:auto;width:2px}
- .milestones a{display:grid;grid-template-columns:32px 78px 1fr 13px;text-align:left;gap:12px;padding:10px 0;min-height:84px}
- .milestones a:after{content:'›';color:#8a7859;font-size:22px}
- .stepNo{grid-area:1/1}.token{height:auto;grid-area:1/2}
- .token img{max-width:100%;border-radius:5px}.token .appIcon,.token svg{width:44px;border-radius:11px}
- .milestones b{font-size:16px}.milestones small{font-size:13px;margin-top:3px}
-}
-@media(max-width:380px){.milestones a{grid-template-columns:32px 61px 1fr 10px;gap:9px}.milestones b{font-size:15px}}
+#journey{scroll-margin-top:22px;padding-bottom:28px;border-bottom:1px solid #dcded4}
+#journey .section{margin-bottom:12px}
+.journeyBar,.journeyBar span,.scrub{display:flex;align-items:center;gap:16px}
+.journeyBar span{gap:7px;font-size:13px;color:#646a61}
+.journeyBar div{margin-left:auto;display:flex;gap:8px}
+.journeyBar i{width:10px;height:10px;border-radius:50%;background:#174433}
+.journeyBar span+span i{background:#b08b50;width:8px;height:8px}
+.journeyBar button{width:36px;height:36px;background:transparent;color:#254434;border:1px solid #c4cbbe;border-radius:50%;cursor:pointer;font-size:19px}
+.journeyBar button:disabled{opacity:.32;cursor:default}
+.journeyBar button:enabled:hover{background:#163a30;color:white}
+#road{overflow-x:auto;scrollbar-width:none;cursor:grab;user-select:none;overscroll-behavior-x:contain;-webkit-user-select:none}
+#road::-webkit-scrollbar{display:none}
+#road:active,#road:active a{cursor:grabbing}
+#rail{height:388px;position:relative;list-style:none;margin:0;padding:0}
+#rail:before{content:'';position:absolute;left:0;right:0;top:193px;height:2px;background:linear-gradient(90deg,transparent,#9cae9f 4%,#9cae9f 96%,transparent)}
+#rail li{position:absolute;top:194px;width:184px;transform:translateX(-50%);text-align:center}
+#rail li:before{content:'';position:absolute;left:50%;height:20px;bottom:0;width:1px;background:#b5bcae}
+#rail li:nth-child(even):before{top:0}
+#rail li:after{content:'';position:absolute;left:50%;top:0;transform:translate(-50%,-50%);width:10px;height:10px;border-radius:50%;background:#b08b50;box-shadow:0 0 0 4px #f7f6f1}
+#rail li.major:after{width:15px;height:15px;background:#184335}
+#rail li:is(:hover,.current,:focus-within):after{box-shadow:0 0 0 4px #f7f6f1,0 0 0 6px #bb9c66}
+#rail a{position:absolute;bottom:22px;width:100%;display:flex;align-items:center;flex-direction:column;gap:5px;line-height:1.35;padding:6px;cursor:pointer}
+#rail li:nth-child(even) a{bottom:auto;top:22px}
+#rail img,.tin{height:55px;width:auto;border-radius:6px;box-shadow:0 4px 9px #14251e23;transition:transform .2s}
+.tin{display:grid;place-items:center;background:#183c30;color:#efd7a6;width:55px;font:italic bold 17px Georgia}
+#rail a:hover :is(img,.tin){transform:translateY(-3px)}
+#rail .when{font:600 13px ui-monospace,monospace;color:#876433}
+#rail .major .when{background:#174433;color:#ffedc9;padding:3px 9px;border-radius:6px}
+#rail .desc,.roadHint{font-size:13px;color:#696e64}
+#rail .minor b{font-size:15px}
+.scrub{background:#e9ede4;padding:16px 25px;border-radius:12px;gap:24px}
+.scrub output{width:136px;color:#234034;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.scrub>div{flex:1;min-width:0}.scrub input{width:100%;margin:0;display:block;accent-color:#214636;cursor:ew-resize}
+#months{position:relative;height:24px}
+#months button{position:absolute;transform:translateX(-50%);background:none;border:0;cursor:pointer;color:#4c6255;white-space:nowrap;padding:5px 0;font-size:12px}
+.roadHint{line-height:1.7;margin:12px 0 0}
+@media(max-width:1100px){.journeyNav{display:none}}
+@media(max-width:640px){.scrub{display:block;padding:12px 19px}.scrub output{display:block;width:auto;margin-bottom:7px}.journeyBar{gap:10px}#rail{height:366px}#rail li{top:183px}#rail:before{top:182px}#rail img,.tin{height:48px}.tin{width:48px}}
 </style><link rel="icon" type="image/png" href="ray-collie.png"></head>
 <body id="top"><div class="dark"><div class="wrap">
 <header><a class="logo" href="./"><b>Ray</b><span>云居民实验室</span></a><nav><a href="./" aria-current="page">首页</a><a href="catalog.html">产品目录</a><a class="journeyNav" href="#journey">美卡历程</a><a href="catalog.html#tools">实用工具</a><a href="catalog.html#about">关于 Ray</a></nav>
@@ -64,14 +74,104 @@ nav{gap:34px;font-size:15px;color:#c9cfc9}nav a:first-child,nav a:hover{color:#f
 <p>我是 Ray，分享海外开户和办卡的亲身经历。<br>从第一张美卡，到第一次给美股账户入金。</p>
 <div class="actions"><a class="btn" href="catalog.html">进入目录 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="btn" href="https://x.com/RayAlwaysDay1" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.3 8.4L23.3 22h-6.7l-5.3-7L5 22H2l7.8-8.9L1.5 2h6.8l4.8 6.4ZM17.6 20h1.9L7.2 3.9H5.1Z"/></svg>关注我</a></div></div>
 <div class="art" role="group" aria-label="互动地球，方向键旋转，Home 键复位，Tab 选择城市" tabindex="0"><canvas aria-hidden="true"></canvas><span class="globeTip">左右拖动 · 点击城市看攻略</span></div><button class="pause" aria-label="暂停地球动画">Ⅱ</button></section></div></div>
-<main class="wrap"><section id="journey" aria-labelledby="journeyTitle"><div class="section"><h2 id="journeyTitle">我的美卡历程</h2><a href="catalog.html?tab=cards">美卡目录 →</a></div><p>从申请 ITIN 到拿下第三张信用卡。点击任一步，查看我的经历或相关攻略。</p><ol class="milestones"><li><a href="https://x.com/RayAlwaysDay1/status/2132660420620218878" target="_blank" rel="noopener"><span class="token"><svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="#1f4035"/><path d="M18 10h16l9 9v30H18z M34 10v10h9 M24 39h12" stroke="#efdaad" stroke-width="1.6" fill="none"/><text x="30" y="33" text-anchor="middle" fill="#efdaad" font-size="10" font-weight="bold">ITIN</text></svg></span><span class="stepNo">01</span><span><b>申请 ITIN</b><small>美国个人报税识别号</small></span></a></li>
-<li><a href="catalog.html#atmb"><span class="token"><img class="appIcon" src="guide-assets/6132f98f09b6f15f.jpeg" alt="" loading="lazy"></span><span class="stepNo">02</span><span><b>租用美国地址</b><small>Anytime Mailbox</small></span></a></li>
-<li><a href="catalog.html#platinum"><span class="token"><img class="cardImg" src="guide-assets/a57a79e7a1b15a38.png" alt="" loading="lazy"></span><span class="stepNo">03</span><span><b>Capital One</b><small>首卡 · Platinum</small></span></a></li>
-<li><a href="catalog.html#discover"><span class="token"><img class="cardImg" src="guide-assets/e80b1ce4ed403f4e.png" alt="" loading="lazy"></span><span class="stepNo">04</span><span><b>Discover</b><small>第二张信用卡</small></span></a></li>
-<li><a href="catalog.html#pnc"><span class="token"><img class="appIcon" src="guide-assets/71060e0daee7c29e.jpeg" alt="" loading="lazy"></span><span class="stepNo">05</span><span><b>开通 PNC</b><small>11月8日开户</small></span></a></li>
-<li><a href="catalog.html#revolut"><span class="token"><img class="cardImg" src="guide-assets/a2a32cf1b74d913d.png" alt="" loading="lazy"></span><span class="stepNo">06</span><span><b>开通 Revolut</b><small>美区账户与借记卡</small></span></a></li>
-<li><a href="catalog.html#hilton"><span class="token"><img class="cardImg" src="guide-assets/13f65ffb523501e9.png" alt="" loading="lazy"></span><span class="stepNo">07</span><span><b>Amex 希尔顿</b><small>三卡 · 12月15日获批</small></span></a></li>
-</ol></section><div class="section" id="latest"><h2>近期长文</h2><a href="catalog.html?tab=all">全部教程 →</a></div><div class="stories"><a class="story" href="catalog.html#wells"><div><img src="guide-assets/32c8fdeb127fc15c.jpeg" alt=""></div><small>美区账户　·　<time datetime="2026-12-19">2026.12.19</time></small><h3>富国银行 $500 开户奖励，从获批到关户的完整复盘</h3></a><a class="story" href="catalog.html#hilton"><div><img src="guide-assets/a53cb091b806ae8f.jpeg" alt=""></div><small>美国信用卡　·　<time datetime="2026-12-18">2026.12.18</time></small><h3>被拒后三通电话，拿下我的第一张 Amex 希尔顿小白卡</h3></a><a class="story" href="catalog.html#link"><div><img src="guide-assets/aead4c92d9676367.jpeg" alt=""></div><small>美股券商　·　<time datetime="2026-12-16">2026.12.16</time></small><h3>嘉信理财如何用 ACH 入金？以 Peanut 美元账户为例</h3></a></div>
+<main class="wrap"><section id="journey" aria-labelledby="journeyTitle">
+<div class="section"><h2 id="journeyTitle">我的美卡历程</h2><a href="catalog.html?tab=cards">美卡目录 →</a></div>
+<div class="journeyBar"><span><i></i>里程碑</span><span><i></i>账单与进度</span><div><button type="button" id="prevStep" aria-label="上一个节点">←</button><button type="button" id="nextStep" aria-label="下一个节点">→</button></div></div>
+<div id="road" tabindex="0" aria-label="美卡时间线，左右拖动或使用方向键浏览"><ol id="rail"></ol></div>
+<div class="scrub"><output id="roadDate" for="calendar"></output><div><input id="calendar" aria-label="按日期定位时间线" type="range" min="0" value="0"><div id="months"></div></div></div>
+<p class="roadHint">左右拖动查看经历，点击节点阅读详情。下方按日期定位，上方节点间距随内容调整。</p>
+</section>
+<script>
+(()=>{
+const get=id=>document.getElementById(id),road=get('road'),rail=get('rail'),slider=get('calendar'),date=get('roadDate')
+const year=2026,day=86400000
+const events=[
+ ['05-29','申请 ITIN','提交申请','2132660420620218878','',true],
+ ['09-10','拿到 ITIN','美国个人报税识别号','2132660420620218878','itin',true],
+ [null,'租用美国地址','Anytime Mailbox','atmb','6132f98f09b6f15f.jpeg'],
+ ['09-11','Capital One','首卡 · Platinum','platinum','a57a79e7a1b15a38.png'],
+ ['10-02','Capital One','首期账期截止','hilton'],
+ ['10-07','Capital One','第一期账单','platinum'],
+ [null,'Discover','第二张信用卡','discover','e80b1ce4ed403f4e.png'],
+ ['11-02','Capital One','第二期账期截止','hilton'],
+ ['11-08','PNC','开通支票账户','pnc','71060e0daee7c29e.jpeg'],
+ ['11-19','Revolut','美区账户获批','2123344024262279423','a2a32cf1b74d913d.png'],
+ ['11-20','OnePay','开通账户','onepay','onepay.png'],
+ ['11-23','PNC','首期账期截止','hilton'],
+ ['11-27','PNC','完成 $500 直存','2134113837993594971'],
+ ['12-15','Amex Hilton','第三张信用卡 · 希尔顿小白卡','hilton','13f65ffb523501e9.png'],
+ ['12-18','Amex','实体卡寄出','2135516491625988338'],
+ ['12-21','Amex','客服确认开卡礼','2135516491625988338'],
+ ['12-22','Amex','美国地址签收','2135516491625988338']
+].map(([d,title,desc,link,img,approx])=>({d,title,desc,link,img,approx,time:d?Date.parse(year+'-'+d):null}))
+const dated=events.filter(e=>e.time),first=dated[0].time,end=dated.at(-1).time
+slider.max=(end-first)/day
+let scrubbing=false,active=0,coords=[],drag,block=0
+const lastMonth=new Date(end).getUTCMonth(),startMonth=new Date(first).getUTCMonth()
+for(let month=startMonth;month<=lastMonth;month++){
+ const t=Math.max(first,Date.UTC(year,month,1))
+ if(month===startMonth&&Date.UTC(year,month+1,1)-t<10*day)continue
+ let b=document.createElement('button');b.type='button';b.style.left=(t-first)/(end-first)*100+'%';b.textContent=month+1+'月';b.onclick=()=>seek(t);get('months').append(b)
+}
+rail.innerHTML=events.map(({d,title,desc,link,img,approx},i)=>{
+ const href=/^\d+$/.test(link)?'https://x.com/RayAlwaysDay1/status/'+link:'catalog.html#'+link
+ const picture=img==='itin'?'<b class="tin">ITIN</b>':img?'<img draggable="false" loading="lazy" src="guide-assets/'+img+'" alt="">':''
+ return '<li class="'+(img?'major':'minor')+'"><a draggable="false" href="'+href+'" '+(href.startsWith('https')?'target="_blank" rel="noopener"':'')+'><span class="when">'+(d?(approx?'约 ':'')+d.replace('-','.'):'日期待确认')+'</span>'+picture+'<b>'+title+'</b><span class="desc">'+desc+'</span></a></li>'
+}).join('')
+const nodes=[...rail.children]
+function layout(){
+ let x=road.clientWidth<500?82:100
+ events.forEach((e,i)=>{
+ if(i){const prev=events[i-1],gap=e.time&&prev.time?(e.time-prev.time)/day:0;x+=Math.min(road.clientWidth<500?134:232,115+Math.sqrt(gap)*15)}
+ nodes[i].style.left=x+'px';coords[i]=x
+ })
+ rail.style.width=x+(road.clientWidth<500?82:100)+'px'
+ refresh()
+}
+function paint(i){
+ active=i;const e=events[i]
+ date.value=year+' · '+(e.d?(e.approx?'约 ':'')+e.d.replace('-','.'):'待确认')
+ if(!scrubbing)slider.value=((e.time||events[i-1].time)-first)/day
+ slider.setAttribute('aria-valuetext',date.value+' '+e.title)
+ get('prevStep').disabled=i===0;get('nextStep').disabled=i===nodes.length-1
+ nodes.forEach((el,j)=>el.classList.toggle('current',i===j))
+}
+function go(i){
+ i=Math.max(0,Math.min(i,nodes.length-1))
+ road.scrollLeft=coords[i]-road.clientWidth/2
+ paint(i)
+}
+function seek(t){
+ let e=dated.reduce((a,b)=>Math.abs(a.time-t)<=Math.abs(b.time-t)?a:b)
+ go(events.indexOf(e))
+}
+function refresh(){
+ let x=road.scrollLeft+road.clientWidth/2
+ if(road.scrollLeft<1)x=0
+ else if(road.scrollLeft+road.clientWidth>=road.scrollWidth-1)x=Infinity
+ paint(x===Infinity?nodes.length-1:coords.reduce((a,b,i)=>Math.abs(coords[a]-x)<=Math.abs(b-x)?a:i,0))
+}
+slider.onpointerdown=()=>{scrubbing=true};window.addEventListener('pointerup',()=>{if(scrubbing){scrubbing=false;paint(active)}});slider.oninput=()=>{const t=first+Number(slider.value)*day;seek(t);if(scrubbing)date.value=year+' · '+new Date(t).toISOString().slice(5,10).replace('-','.')}
+slider.onkeydown=e=>{if(['ArrowRight','ArrowUp','ArrowDown','ArrowLeft'].includes(e.key)){e.preventDefault();go(active+(['ArrowRight','ArrowUp'].includes(e.key)?1:-1))}}
+slider.onpointercancel=()=>{scrubbing=false;paint(active)}
+get('prevStep').onclick=()=>go(active-1);get('nextStep').onclick=()=>go(active+1)
+road.addEventListener('scroll',()=>{if(!drag&&Math.abs(road.scrollLeft-Math.max(0,Math.min(road.scrollWidth-road.clientWidth,coords[active]-road.clientWidth/2)))>1)refresh()})
+road.onkeydown=e=>{let n={ArrowRight:active+1,ArrowLeft:active-1,Home:0,End:nodes.length-1}[e.key];if(typeof n==='number'){e.preventDefault();go(n)}}
+road.onpointerdown=e=>{if(e.button===0&&e.pointerType!=='touch')drag={x:e.clientX,start:road.scrollLeft,id:e.pointerId}}
+road.onpointermove=e=>{
+ if(!drag||drag.id!==e.pointerId)return
+ let dx=e.clientX-drag.x
+ if(!drag.moved&&Math.abs(dx)<5)return
+ if(!drag.moved){drag.moved=true;if(e.isTrusted)road.setPointerCapture(e.pointerId)}
+ road.scrollLeft=drag.start-dx;refresh()
+}
+function finishDrag(){if(drag?.moved)block=performance.now()+250;drag=null}
+for(let evt of ['pointerup','pointercancel','lostpointercapture'])window.addEventListener(evt,finishDrag)
+road.addEventListener('click',e=>{if(e.detail&&performance.now()<block)e.preventDefault()},true)
+layout();window.addEventListener('resize',()=>{const i=active;layout();go(i)})
+})()
+</script>
+<div class="section" id="latest"><h2>近期长文</h2><a href="catalog.html?tab=all">全部教程 →</a></div><div class="stories"><a class="story" href="catalog.html#wells"><div><img src="guide-assets/32c8fdeb127fc15c.jpeg" alt=""></div><small>美区账户　·　<time datetime="2026-12-19">2026.12.19</time></small><h3>富国银行 $500 开户奖励，从获批到关户的完整复盘</h3></a><a class="story" href="catalog.html#hilton"><div><img src="guide-assets/a53cb091b806ae8f.jpeg" alt=""></div><small>美国信用卡　·　<time datetime="2026-12-18">2026.12.18</time></small><h3>被拒后三通电话，拿下我的第一张 Amex 希尔顿小白卡</h3></a><a class="story" href="catalog.html#link"><div><img src="guide-assets/aead4c92d9676367.jpeg" alt=""></div><small>美股券商　·　<time datetime="2026-12-16">2026.12.16</time></small><h3>嘉信理财如何用 ACH 入金？以 Peanut 美元账户为例</h3></a></div>
 <div class="ray-contact"><img width="44" height="44" src="ray-collie.png" alt="Ray 的边牧头像"><strong>联系我</strong><div><a href="https://t.me/+FaP3zSAmVzwyYTQ0" target="_blank" rel="noopener noreferrer">TG 群 ↗</a><a href="https://x.com/RayAlwaysDay1" target="_blank" rel="noopener noreferrer">X ↗</a><a href="https://xhslink.com/o/1glezB6IpNj" target="_blank" rel="noopener noreferrer">小红书 ↗</a></div></div><footer><span>© Ray · 云居民实验室</span><a href="#top">返回顶部 ↑</a></footer></main>
 <script>
 // Natural Earth, 1:110m land polygons sampled by latitude.
