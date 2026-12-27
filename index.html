@@ -39,14 +39,14 @@ nav{gap:34px;font-size:15px;color:#c9cfc9}nav a:first-child,nav a:hover{color:#f
 .ukSteps li:first-child:before{left:50%;width:50%}
 .ukSteps li:last-child:before{background:linear-gradient(90deg,#a1b5a5,transparent)}
 .ukSteps li:after{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:#174433;box-shadow:0 0 0 4px #f7f6f1}
-#ukPanel .ukSteps li:last-child:after{background:#f7f6f1;outline:2px solid #799988}
+
 .ukSteps li>*{display:grid;justify-items:center;gap:12px;padding-top:38px;color:inherit}
 .ukSteps img,.ukSteps svg{width:54px;height:54px;border-radius:22%;box-shadow:0 4px 10px #15281d14}
 .ukSteps svg{padding:12px;background:#e6ece4;color:#174433;box-sizing:border-box}
 .ukSteps b{display:block;color:#17392f;margin:4px 0;font-size:18px}
 .ukSteps small{color:#826332;font-size:13px}
 .ukSteps a:hover b{text-decoration:underline}
-#hkPanel{--steps:7}#phPanel{--steps:3}
+#hkPanel{--steps:8}#phPanel{--steps:3}
 .ukSteps img.cardFace{width:86px;height:54px;object-fit:contain;border-radius:5px}
 #hkPanel .ukSteps b{font-size:16px}
 @media(max-width:720px){
@@ -74,8 +74,8 @@ nav{gap:34px;font-size:15px;color:#c9cfc9}nav a:first-child,nav a:hover{color:#f
 .essentials li>.kitLabel{left:50%;top:-12px}
 .essentials li:nth-child(3)>*{padding-top:24px}
 }
-#start{display:grid;grid-template-columns: .85fr 1.45fr;gap:7%;padding:52px 0;border-bottom:1px solid #dcded4;align-items:center}
-.origin p{font-size:16px;line-height:1.95;color:#48594f;margin:18px 0 0}
+#start{display:grid;grid-template-columns: 1fr 1.15fr;gap:6%;padding:52px 0;border-bottom:1px solid #dcded4;align-items:center}
+.origin p{font-size:16px;line-height:1.8;color:#48594f;margin:12px 0 0}.origin strong{color:#174433}
 .readingList a{display:grid;grid-template-columns:31% 1fr auto;align-items:center;gap:18px;padding:14px 0;color:#566359;font-size:14px;line-height:1.55}
 .readingList a+a{border-top:1px solid #deded5}
 .readingList b{display:block;color:#17392f;font-size:18px;margin-bottom:3px}
@@ -174,9 +174,14 @@ nav{gap:34px;font-size:15px;color:#c9cfc9}nav a:first-child,nav a:hover{color:#f
 <div class="art" role="group" aria-label="互动地球，方向键旋转，Home 键复位，Tab 选择城市" tabindex="0"><canvas aria-hidden="true"></canvas><span class="globeTip">左右拖动 · 点击城市看攻略</span></div><button class="pause" aria-label="暂停地球动画">Ⅱ</button></section></div></div>
 <main class="wrap">
 <section id="start" aria-labelledby="startTitle">
-<div class="origin"><h2 id="startTitle">我为什么做这个账号</h2>
-<p>起初，我只是想给 AI 订阅续费。为了解决付款问题，我办了第一张港卡，后来又开始研究美卡、券商和海外账户。</p>
-<p>有朋友说，翻了半天 X 也找不到之前的教程。我把走过的路和踩过的坑整理在这里，方便你先算清成本，再决定哪些账户值得办。</p>
+<div class="origin"><h2 id="startTitle">我为什么想做这个账号</h2>
+<p>你好，我是 Ray 👋</p>
+<p>一切都始于一次失败的 AI 订阅付款。</p>
+<p>为了解决支付问题，我办了人生中的第一张港卡。从港卡到美卡，从海外银行账户到美股券商，一路摸索，也踩了不少坑。</p>
+<p>后来，越来越多的朋友告诉我，X 上的教程太分散，想找一篇之前看过的攻略，往往要翻上半天。</p>
+<p>于是便有了这个网站。</p>
+<p>我把自己的开户经历、实测记录和踩坑经验整理在这里，希望能帮你少走一些弯路，算清每一笔成本，找到真正适合自己的账户。</p>
+<p><strong>从一张卡开始，探索更大的世界。</strong></p>
 </div><div class="readingList"><a href="https://x.com/RayAlwaysDay1/status/2134951958997827776" target="_blank" rel="noopener noreferrer"><img src="guide-assets/HaDfCC0akAA2HFL.jpg" alt=""><span><b>AI 订阅</b>美区 Apple 礼品卡，四种购买渠道怎么选？</span><i aria-hidden="true">↗</i></a>
 <a href="https://x.com/RayAlwaysDay1/status/2117446937268134375" target="_blank" rel="noopener noreferrer"><img src="guide-assets/HYm__8AaoAAl1rF.jpg" alt=""><span><b>CRS</b>账户不到 100 万美元，和 CRS 有什么关系？</span><i aria-hidden="true">↗</i></a>
 <a href="https://x.com/RayAlwaysDay1/status/2132660420620218878" target="_blank" rel="noopener noreferrer"><img src="guide-assets/HZbNjUAaoAAVDNj.jpg" alt=""><span><b>为什么玩美卡</b>办不办 ITIN？两条路线分别要花多少钱？</span><i aria-hidden="true">↗</i></a>
@@ -197,16 +202,17 @@ nav{gap:34px;font-size:15px;color:#c9cfc9}nav a:first-child,nav a:hover{color:#f
 <li><strong class="kitLabel">英区必备</strong><a href="catalog.html?tab=sim#lebara"><img src="guide-assets/lebara-icon.jpg" alt=""><span><small>01　·　11.22</small><b>Lebara</b>英国电话卡 · eSIM ↗</span></a></li>
 <li><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 10Q20 15 12 22Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span><small>02　·　准备</small><b>英国地址</b>准备地址资料</span></div></li>
 <li><a href="https://x.com/RayAlwaysDay1/status/2124468325476630995" target="_blank" rel="noopener"><img src="guide-assets/monzo.jpg" alt=""><span><small>03　·　11.22</small><b>Monzo</b>成功开户 ↗</span></a></li>
-<li><div><img src="guide-assets/lloyds.jpg" alt=""><span><small>04　·　银行账户</small><b>Lloyds</b>开户进度待更新</span></div></li>
+<li><div><img src="guide-assets/lloyds.jpg" alt=""><span><small>04　·　11.22</small><b>Lloyds</b>英国银行账户</span></div></li>
 </ol></div>
 <div id="hkPanel" hidden><a class="regionLink" href="catalog.html?tab=hkcards">港卡目录 →</a>
 <ol class="ukSteps"><li><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18h4"/></svg><span><small>01　·　非必备</small><b>香港手机号</b></span></div></li>
 <li><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5 16q3-5 6 0m2-6h6m-6 4h5"/></svg><span><small>02　·　证件</small><b>港澳通行证</b></span></div></li>
-<li><a href="catalog.html?tab=hkcards#blue"><img class="cardFace" src="guide-assets/hsbc-blue.png" alt=""><span><small>03　·　港卡 ↗</small><b>汇丰</b></span></a></li>
-<li><a href="catalog.html?tab=hkcards#bochk"><img class="cardFace" src="guide-assets/bochk.png" alt=""><span><small>04　·　港卡 ↗</small><b>中银香港</b></span></a></li>
-<li><a href="catalog.html?tab=hkcards#za"><img class="cardFace" src="guide-assets/d7dcf516cf89bf2b.png" alt=""><span><small>05　·　港卡 ↗</small><b>众安银行</b></span></a></li>
-<li><a href="catalog.html?tab=hkcards#elephant"><img class="cardFace" src="guide-assets/elephant.png" alt=""><span><small>06　·　港卡 ↗</small><b>大象银行</b></span></a></li>
-<li><a href="catalog.html?tab=hkcards#gba"><img class="cardFace" src="guide-assets/0fd5f3e7c5065422.png" alt=""><span><small>07　·　港卡 ↗</small><b>中信银行国际</b></span></a></li>
+<li><a href="catalog.html?tab=hkcards#blue"><img class="cardFace" src="guide-assets/hsbc-blue.png" alt=""><span><small>03　·　港卡 ↗</small><b>汇丰扣账卡</b></span></a></li>
+<li><a href="catalog.html?tab=hkcards#pulse"><img class="cardFace" src="guide-assets/e9bc5836ea9aff80.png" alt=""><span><small>04　·　港卡 ↗</small><b>汇丰 Pulse</b></span></a></li>
+<li><a href="catalog.html?tab=hkcards#bochk"><img class="cardFace" src="guide-assets/bochk.png" alt=""><span><small>05　·　港卡 ↗</small><b>中银香港</b></span></a></li>
+<li><a href="catalog.html?tab=hkcards#za"><img class="cardFace" src="guide-assets/d7dcf516cf89bf2b.png" alt=""><span><small>06　·　港卡 ↗</small><b>众安银行</b></span></a></li>
+<li><a href="catalog.html?tab=hkcards#elephant"><img class="cardFace" src="guide-assets/elephant.png" alt=""><span><small>07　·　港卡 ↗</small><b>大象银行</b></span></a></li>
+<li><a href="catalog.html?tab=hkcards#gba"><img class="cardFace" src="guide-assets/0fd5f3e7c5065422.png" alt=""><span><small>08　·　港卡 ↗</small><b>中信银行国际</b></span></a></li>
 </ol></div>
 <div id="phPanel" hidden><a class="regionLink" href="https://x.com/RayAlwaysDay1/status/2112196040589971967" target="_blank" rel="noopener">阅读菲律宾开户原帖 ↗</a>
 <ol class="ukSteps essentials"><li><strong class="kitLabel">菲律宾必备</strong><a href="catalog.html?tab=sim#dito"><img class="" src="guide-assets/dito-icon.jpg" alt=""><span><small>01　·　菲律宾手机号 ↗</small><b>DITO</b></span></a></li>
