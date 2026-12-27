@@ -67,6 +67,11 @@ nav{gap:34px;font-size:15px;color:#c9cfc9}nav a:first-child,nav a:hover{color:#f
 @media(max-width:1100px){.journeyNav{display:none}}
 @media(max-width:640px){.scrub{display:block;padding:12px 19px}.scrub output{display:block;width:auto;margin-bottom:7px}.journeyBar{gap:10px}#rail{height:366px}#rail li{top:183px}#rail:before{top:182px}#rail img,.tin{height:48px}.tin{width:48px}}
 
+#road{position:relative}
+#kit{position:absolute;left:2px;top:54px;bottom:9px;border:1px dashed #729482;border-radius:20px;background:#1c604609;pointer-events:none;text-align:center}
+#kit strong{display:inline-block;transform:translateY(-50%);border-radius:20px;background:#174433;color:#ffedc9;font-size:13px;line-height:30px;padding:0 17px;letter-spacing:.04em}
+#rail li:nth-child(-n+3){width:146px}
+@media(max-width:540px){#rail li:nth-child(-n+3){width:120px}#rail li:nth-child(2) .desc{font-size:12px}}
 #rail{height:456px}
 #rail li{top:255px}
 #rail:before,#rail:after{top:254px}
@@ -90,7 +95,7 @@ nav{gap:34px;font-size:15px;color:#c9cfc9}nav a:first-child,nav a:hover{color:#f
 <main class="wrap"><section id="journey" aria-labelledby="journeyTitle">
 <div class="section"><h2 id="journeyTitle">我的美卡历程</h2><a href="catalog.html?tab=cards">美卡目录 →</a></div>
 <div class="journeyBar"><span><i></i>里程碑</span><span><i></i>Capital One 账单</span><div><button type="button" id="prevStep" aria-label="上一个节点">←</button><button type="button" id="nextStep" aria-label="下一个节点">→</button></div></div>
-<div id="road" tabindex="0" aria-label="美卡时间线，左右拖动或使用方向键浏览"><ol id="rail"></ol></div>
+<div id="road" tabindex="0" aria-label="美卡时间线，左右拖动或使用方向键浏览"><div id="kit"><strong>ITIN玩家美卡必备三件套</strong></div><ol id="rail"></ol></div>
 <div class="scrub"><output id="roadDate" for="calendar"></output><div><input id="calendar" aria-label="按日期定位时间线" type="range" min="0" value="0"><div id="months"></div></div></div>
 <p class="roadHint">左右拖动查看经历，点击节点阅读详情。下方按日期定位，上方节点间距随内容调整。</p>
 </section>
@@ -136,9 +141,13 @@ rail.innerHTML=events.map(({d,title,desc,link,img,approx},i)=>{
 }).join('')
 const nodes=[...rail.children]
 function layout(){
- let x=road.clientWidth<500?82:100
+ const groupWidth=Math.min(620,Math.max(320,road.clientWidth-4))
+ get('kit').style.width=groupWidth+'px'
+ let x=0
  events.forEach((e,i)=>{
- if(i){const prev=events[i-1],gap=e.time&&prev.time?(e.time-prev.time)/day:0;x+=Math.min(road.clientWidth<500?134:232,115+Math.sqrt(gap)*15)}
+ if(i<3)x=2+groupWidth*(i+.5)/3
+ else if(i===3)x=groupWidth+102
+ else {const prev=events[i-1],gap=e.time&&prev.time?(e.time-prev.time)/day:0;x+=Math.min(road.clientWidth<500?134:232,115+Math.sqrt(gap)*15)}
  nodes[i].style.left=x+'px';coords[i]=x
  })
  rail.style.width=x+160+'px'
