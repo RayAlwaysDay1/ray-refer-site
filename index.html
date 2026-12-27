@@ -4,7 +4,7 @@
 <title>Ray · 云居民实验室</title>
 <meta name="description" content="Ray 的跨境金融实测笔记。美卡、港卡、海外账户、美股券商、eSIM 与转运指南。">
 <script>
-if(/^#[a-z][a-z0-9-]*$/i.test(location.hash)&&!['#latest','#top','#journey','#uk-journey'].includes(location.hash))location.replace('catalog.html'+location.hash)
+if(/^#[a-z][a-z0-9-]*$/i.test(location.hash)&&!['#latest','#top','#journey','#uk-journey','#hk-journey','#ph-journey'].includes(location.hash))location.replace('catalog.html'+location.hash)
 </script>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f7f6f1;color:#18221e;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}a{text-decoration:none;color:inherit}a:focus-visible,button:focus-visible{outline:3px solid #b68e4d;outline-offset:4px}
@@ -33,21 +33,29 @@ nav{gap:34px;font-size:15px;color:#c9cfc9}nav a:first-child,nav a:hover{color:#f
 #journey .countries [aria-current]{background:#174433;color:#fff}
 .regionLink{color:#725a35;font-size:14px}
 #ukPanel p{color:#53635a;font-size:15px;line-height:1.8}
-.ukSteps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);padding:0;margin:30px 0}
+.ukSteps{list-style:none;display:grid;grid-template-columns:repeat(var(--steps,4),minmax(0,1fr));padding:0;margin:30px 0}
 .ukSteps li{position:relative;text-align:center;color:#57665b;font-size:14px}
 .ukSteps li:before{content:'';position:absolute;top:6px;left:0;width:100%;height:2px;background:#a1b5a5}
 .ukSteps li:first-child:before{left:50%;width:50%}
 .ukSteps li:last-child:before{background:linear-gradient(90deg,#a1b5a5,transparent)}
 .ukSteps li:after{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:#174433;box-shadow:0 0 0 4px #f7f6f1}
-.ukSteps li:last-child:after{background:#f7f6f1;outline:2px solid #799988}
+#ukPanel .ukSteps li:last-child:after{background:#f7f6f1;outline:2px solid #799988}
 .ukSteps li>*{display:grid;justify-items:center;gap:12px;padding-top:38px;color:inherit}
 .ukSteps img,.ukSteps svg{width:54px;height:54px;border-radius:22%;box-shadow:0 4px 10px #15281d14}
 .ukSteps svg{padding:12px;background:#e6ece4;color:#174433;box-sizing:border-box}
 .ukSteps b{display:block;color:#17392f;margin:4px 0;font-size:18px}
 .ukSteps small{color:#826332;font-size:13px}
 .ukSteps a:hover b{text-decoration:underline}
-@media(max-width:640px){
-#journeyTitle{font-size:21px}#journey .countries a{padding:5px 12px}
+#hkPanel{--steps:7}#phPanel{--steps:3}
+.ukSteps img.cardFace{width:86px;height:54px;object-fit:contain;border-radius:5px}
+#hkPanel .ukSteps b{font-size:16px}
+@media(max-width:720px){
+#journey .section{flex-direction:column;align-items:stretch;gap:14px}
+.countries a{flex:1;text-align:center;white-space:nowrap}
+#journey .countries a{padding:6px 2px}
+}
+@media(max-width:900px){
+#journeyTitle{font-size:22px}#hkPanel .ukSteps li>*{grid-template-columns:86px 1fr;display:grid}#hkPanel .ukSteps span{justify-self:start}
 .ukSteps{grid-template-columns:1fr;margin:12px 0}
 .ukSteps li{text-align:left}
 .ukSteps li>*{display:flex;align-items:center;gap:18px;padding:12px 0 12px 40px}
@@ -133,7 +141,7 @@ nav{gap:34px;font-size:15px;color:#c9cfc9}nav a:first-child,nav a:hover{color:#f
 <div class="actions"><a class="btn" href="catalog.html">进入目录 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="btn" href="https://x.com/RayAlwaysDay1" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.3 8.4L23.3 22h-6.7l-5.3-7L5 22H2l7.8-8.9L1.5 2h6.8l4.8 6.4ZM17.6 20h1.9L7.2 3.9H5.1Z"/></svg>关注我</a></div></div>
 <div class="art" role="group" aria-label="互动地球，方向键旋转，Home 键复位，Tab 选择城市" tabindex="0"><canvas aria-hidden="true"></canvas><span class="globeTip">左右拖动 · 点击城市看攻略</span></div><button class="pause" aria-label="暂停地球动画">Ⅱ</button></section></div></div>
 <main class="wrap"><section id="journey" aria-labelledby="journeyTitle">
-<div class="section"><h2 id="journeyTitle">我的开户历程</h2><div class="countries"><a href="#journey" aria-current="true">美国</a><a href="#uk-journey">英国</a></div></div>
+<div class="section"><h2 id="journeyTitle">我的开户历程</h2><div class="countries"><a href="#journey" aria-current="true">美国</a><a href="#uk-journey">英国</a><a href="#hk-journey">香港</a><a href="#ph-journey">菲律宾</a></div></div>
 <div id="usPanel"><a class="regionLink" href="catalog.html?tab=cards">美卡目录 →</a>
 <div class="journeyBar"><span><i></i>里程碑</span><span><i></i>Capital One 账单</span><div><button type="button" id="prevStep" aria-label="上一个节点">←</button><button type="button" id="nextStep" aria-label="下一个节点">→</button></div></div>
 <div id="road" tabindex="0" aria-label="美卡时间线，左右拖动或使用方向键浏览"><div id="kit"><strong>ITIN玩家美卡必备三件套</strong></div><ol id="rail"></ol></div>
@@ -148,6 +156,20 @@ nav{gap:34px;font-size:15px;color:#c9cfc9}nav a:first-child,nav a:hover{color:#f
 <li><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 10Q20 15 12 22Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span><small>02　·　准备</small><b>英国地址</b>准备地址资料</span></div></li>
 <li><a href="https://x.com/RayAlwaysDay1/status/2124468325476630995" target="_blank" rel="noopener"><img src="guide-assets/monzo.jpg" alt=""><span><small>03　·　11.22</small><b>Monzo</b>成功开户 ↗</span></a></li>
 <li><div><img src="guide-assets/lloyds.jpg" alt=""><span><small>04　·　银行账户</small><b>Lloyds</b>开户进度待更新</span></div></li>
+</ol></div>
+<div id="hkPanel" hidden><a class="regionLink" href="catalog.html?tab=hkcards">港卡目录 →</a>
+<ol class="ukSteps"><li><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18h4"/></svg><span><small>01　·　准备</small><b>香港手机号</b></span></div></li>
+<li><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5 16q3-5 6 0m2-6h6m-6 4h5"/></svg><span><small>02　·　证件</small><b>港澳通行证</b></span></div></li>
+<li><a href="catalog.html?tab=hkcards#blue"><img class="cardFace" src="guide-assets/hsbc-blue.png" alt=""><span><small>03　·　港卡 ↗</small><b>汇丰</b></span></a></li>
+<li><a href="catalog.html?tab=hkcards#bochk"><img class="cardFace" src="guide-assets/bochk.png" alt=""><span><small>04　·　港卡 ↗</small><b>中银香港</b></span></a></li>
+<li><a href="catalog.html?tab=hkcards#za"><img class="cardFace" src="guide-assets/d7dcf516cf89bf2b.png" alt=""><span><small>05　·　港卡 ↗</small><b>众安银行</b></span></a></li>
+<li><a href="catalog.html?tab=hkcards#elephant"><img class="cardFace" src="guide-assets/elephant.png" alt=""><span><small>06　·　港卡 ↗</small><b>大象银行</b></span></a></li>
+<li><a href="catalog.html?tab=hkcards#gba"><img class="cardFace" src="guide-assets/0fd5f3e7c5065422.png" alt=""><span><small>07　·　港卡 ↗</small><b>中信银行国际</b></span></a></li>
+</ol></div>
+<div id="phPanel" hidden><a class="regionLink" href="https://x.com/RayAlwaysDay1/status/2112196040589971967" target="_blank" rel="noopener">阅读菲律宾开户原帖 ↗</a>
+<ol class="ukSteps"><li><a href="catalog.html?tab=sim#dito"><img class="" src="guide-assets/dito-icon.jpg" alt=""><span><small>01　·　菲律宾手机号 ↗</small><b>DITO</b></span></a></li>
+<li><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 10Q20 15 12 22Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span><small>02　·　准备</small><b>菲律宾地址</b></span></div></li>
+<li><a href="catalog.html?tab=accounts#maya"><img class="" src="guide-assets/maya-icon.jpg" alt=""><span><small>03　·　电子钱包 ↗</small><b>Maya</b></span></a></li>
 </ol></div>
 </section>
 <script>
@@ -247,14 +269,14 @@ function finishDrag(){if(drag?.moved)block=performance.now()+250;drag=null}
 for(let evt of ['pointerup','pointercancel','lostpointercapture'])window.addEventListener(evt,finishDrag)
 road.addEventListener('click',e=>{if(e.detail&&performance.now()<block)e.preventDefault()},true)
 function region(){
- const uk=location.hash==='#uk-journey'
- get('usPanel').hidden=uk
- get('ukPanel').hidden=!uk
+ const panels={'#journey':'usPanel','#uk-journey':'ukPanel','#hk-journey':'hkPanel','#ph-journey':'phPanel'}
+ const selected=panels[location.hash]?location.hash:'#journey'
+ for(const [hash,id] of Object.entries(panels))get(id).hidden=hash!==selected
  document.querySelectorAll('.countries a').forEach(a=>{
- if(a.hash===(uk?'#uk-journey':'#journey'))a.setAttribute('aria-current','true')
+ if(a.hash===selected)a.setAttribute('aria-current','true')
  else a.removeAttribute('aria-current')
  })
- if(uk)get('journey').scrollIntoView()
+ if(selected!=='#journey')get('journey').scrollIntoView()
  else {const i=active;layout();go(i)}
 }
 region()
