@@ -68,8 +68,8 @@ nav{gap:34px;font-size:15px;color:#c9cfc9}nav a:first-child,nav a:hover{color:#f
 @media(max-width:640px){.scrub{display:block;padding:12px 19px}.scrub output{display:block;width:auto;margin-bottom:7px}.journeyBar{gap:10px}#rail{height:366px}#rail li{top:183px}#rail:before{top:182px}#rail img,.tin{height:48px}.tin{width:48px}}
 
 #rail{height:456px}
-#rail li{top:201px}
-#rail:before,#rail:after{top:200px}
+#rail li{top:255px}
+#rail:before,#rail:after{top:254px}
 #rail:before{right:160px;background:linear-gradient(90deg,transparent,#9cae9f 5%)}
 #rail:after{content:'';position:absolute;right:0;width:160px;height:2px;background:repeating-linear-gradient(90deg,#829989 0 7px,transparent 7px 13px);mask-image:linear-gradient(90deg,black,transparent)}
 #rail li.bill:after{display:none}
@@ -109,7 +109,9 @@ const events=[
  ['08-31','Tello','开通美国 eSIM','activate','80bcf4e47a8c6c5e.jpeg'],
  ['09-10','拿到 ITIN','美国个人报税识别号','2132660420620218878','itin',true],
  ['09-11','Capital One','首卡 · Platinum','platinum','a57a79e7a1b15a38.png'],
- ...statements.slice(0,2),
+ statements[0],
+ ['10-15','Discover','第二张信用卡','discover','e80b1ce4ed403f4e.png'],
+ statements[1],
  ['11-08','PNC','开通支票账户','pnc','71060e0daee7c29e.jpeg'],
  ['11-19','Revolut','美区账户获批','2123344024262279423','a2a32cf1b74d913d.png'],
  ['11-20','OnePay','开通账户','onepay','onepay.png'],
