@@ -68,7 +68,7 @@ nav{gap:34px;font-size:15px;color:#c9cfc9}nav a:first-child,nav a:hover{color:#f
 @media(max-width:640px){.scrub{display:block;padding:12px 19px}.scrub output{display:block;width:auto;margin-bottom:7px}.journeyBar{gap:10px}#rail{height:366px}#rail li{top:183px}#rail:before{top:182px}#rail img,.tin{height:48px}.tin{width:48px}}
 
 #road{position:relative}
-#kit{position:absolute;left:2px;top:54px;bottom:59px;border:1px dashed #729482;border-radius:20px;background:#1c604609;pointer-events:none;text-align:center}
+#kit{position:absolute;left:2px;top:54px;bottom:83px;border:1px dashed #729482;border-radius:20px;background:#1c604609;pointer-events:none;text-align:center}
 #kit strong{display:inline-block;transform:translateY(-50%);border-radius:20px;background:#174433;color:#ffedc9;font-size:13px;line-height:30px;padding:0 17px;letter-spacing:.04em}
 #rail li:nth-child(-n+3){width:146px}
 @media(max-width:540px){#rail li:nth-child(-n+3){width:120px}#rail li:nth-child(2) .desc{font-size:12px}}
@@ -76,7 +76,7 @@ nav{gap:34px;font-size:15px;color:#c9cfc9}nav a:first-child,nav a:hover{color:#f
 #rail .history span{display:block;padding-left:46px;text-indent:-46px}
 #rail li:has(.history){width:212px}
 #rail li:nth-child(3) .desc{border-top:1px solid #d7dcd4;padding-top:4px;color:#33584a}
-#rail{height:506px}
+#rail{height:530px}
 #rail a:not([href]){cursor:inherit}
 #rail li{top:255px}
 #rail:before,#rail:after{top:254px}
@@ -133,7 +133,7 @@ const events=[
  ['11-08','PNC','支票账户开户成功','pnc','71060e0daee7c29e.jpeg'],
  ['11-19','Revolut','美区账户获批','2123344024262279423','a2a32cf1b74d913d.png'],
  ['11-20','OnePay','账户开通成功','onepay','onepay.png'],
- ['11-23','富国银行','开户成功，喜提美卡','wells',''],
+ ['11-23','富国银行','开户成功，喜提美卡','wells','wells-icon.jpg'],
  statements[2],
  ['12-15','Amex Hilton','第三张信用卡 · 小白卡','hilton','13f65ffb523501e9.png'],
 ].map(([d,title,desc,link,img,approx])=>({d,title,desc,link,img,approx,time:d?Date.parse(year+'-'+d):null}))
