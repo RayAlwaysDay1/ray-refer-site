@@ -88,6 +88,13 @@ nav{gap:34px;font-size:15px;color:#c9cfc9}nav a:first-child,nav a:hover{color:#f
 #rail .bill a{gap:1px;font-size:12px;color:#806237}
 #rail .bill.current a{font-weight:bold;text-decoration:underline}
 #rail a.sub{border-top:1px solid #d7dcd4;margin:auto;width:max-content;text-align:left;font-size:12px;line-height:1.55;color:#33584a;padding:4px}
+#rail .point b:not(.tin){font-size:15px;line-height:1.35}
+#rail .bill .point b{font-size:12px}
+#rail img[src$=".jpg"],#rail img[src$=".jpeg"],#rail img[src$="onepay.png"]{border-radius:22%}
+#rail .point .when,#rail .history,#rail .sub{font-variant-numeric:tabular-nums}
+#rail .point .history span+span{margin-top:3px}
+#rail .point .history span:last-child{color:#945038}
+#rail .point .sub{line-height:1.75}
 #rail a.sub:hover{text-decoration:underline}
 </style><link rel="icon" type="image/png" href="ray-collie.png"></head>
 <body id="top"><div class="dark"><div class="wrap">
@@ -102,7 +109,7 @@ nav{gap:34px;font-size:15px;color:#c9cfc9}nav a:first-child,nav a:hover{color:#f
 <div class="journeyBar"><span><i></i>里程碑</span><span><i></i>Capital One 账单</span><div><button type="button" id="prevStep" aria-label="上一个节点">←</button><button type="button" id="nextStep" aria-label="下一个节点">→</button></div></div>
 <div id="road" tabindex="0" aria-label="美卡时间线，左右拖动或使用方向键浏览"><div id="kit"><strong>ITIN玩家美卡必备三件套</strong></div><ol id="rail"></ol></div>
 <div class="scrub"><output id="roadDate" for="calendar"></output><div><input id="calendar" aria-label="按日期定位时间线" type="range" min="0" value="0"><div id="months"></div></div></div>
-<p class="roadHint">左右拖动查看经历，点击节点阅读详情。下方按日期定位，上方节点间距随内容调整。</p>
+<p class="roadHint">左右拖动浏览历程，点击节点查看详情，或用下方滑块定位日期。</p>
 </section>
 <script>
 (()=>{
@@ -115,20 +122,20 @@ const progress={
  hilton:['2135516491625988338','12.18　实体卡寄出','12.21　确认开卡礼','12.22　美国地址签收']
 }
 const events=[
- ['07-31','租用美国地址','ATMB · Anytime Mailbox','atmb','6132f98f09b6f15f.jpeg'],
- ['08-31','Tello','开通美国 eSIM','activate','80bcf4e47a8c6c5e.jpeg'],
+ ['07-31','租用美国地址','Anytime Mailbox','atmb','6132f98f09b6f15f.jpeg'],
+ ['08-31','Tello','美国 eSIM 开通','activate','80bcf4e47a8c6c5e.jpeg'],
  ['09-10','ITIN 下号','05.29 注册','2132660420620218878','itin'],
- ['09-11','Capital One','首卡 · Platinum','platinum','a57a79e7a1b15a38.png'],
+ ['09-11','Capital One Platinum','第一张信用卡','platinum','a57a79e7a1b15a38.png'],
  statements[0],
  ['10-15','Discover','第二张信用卡','discover','e80b1ce4ed403f4e.png'],
  statements[1],
- ['11-06','美区 Kraken','注册成功',null,''],
- ['11-08','PNC','开通支票账户','pnc','71060e0daee7c29e.jpeg'],
+ ['11-06','Kraken','美区账户注册成功','kraken','kraken-icon.jpg'],
+ ['11-08','PNC','支票账户开户成功','pnc','71060e0daee7c29e.jpeg'],
  ['11-19','Revolut','美区账户获批','2123344024262279423','a2a32cf1b74d913d.png'],
- ['11-20','OnePay','开通账户','onepay','onepay.png'],
+ ['11-20','OnePay','账户开通成功','onepay','onepay.png'],
  ['11-23','富国银行','开户成功，喜提美卡','wells',''],
  statements[2],
- ['12-15','Amex Hilton','三卡 · 希尔顿小白卡','hilton','13f65ffb523501e9.png'],
+ ['12-15','Amex Hilton','第三张信用卡 · 小白卡','hilton','13f65ffb523501e9.png'],
 ].map(([d,title,desc,link,img,approx])=>({d,title,desc,link,img,approx,time:d?Date.parse(year+'-'+d):null}))
 const dated=events.filter(e=>e.time),first=dated[0].time,end=dated.at(-1).time
 slider.max=(end-first)/day

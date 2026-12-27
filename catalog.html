@@ -268,7 +268,7 @@ findGuide('hilton').links.unshift(['Hilton Honors Card 官方页','https://www.a
 findGuide('gba').links.push(['信银官方用卡指南（PDF）','https://www.cncbinternational.com/_document/personal/credit-cards/sc/credit-card-service-guide.pdf'])
 function findGuide(id){return guides.find(g=>g.id===id)}
 const sections={cards:'美卡',hkcards:'港卡',payment:'AI 订阅实测',deals:'羊毛',accounts:'账户',sim:'eSIM',address:'地址转运',dp:'解封 DP',all:'全部教程'}
-const groups={cards:['全部','港卡','美卡'],accounts:['全部','美股券商','收付平台'],sim:['全部','美国','英国','菲律宾'],address:['全部','美国地址','转运寄送'],dp:['全部','社区案例','官方指引'],all:['全部','准备材料','开户申请','审核补件','激活使用']}
+const groups={cards:['全部','港卡','美卡'],accounts:['全部','美股券商','收付平台','加密资产'],sim:['全部','美国','英国','菲律宾'],address:['全部','美国地址','转运寄送'],dp:['全部','社区案例','官方指引'],all:['全部','准备材料','开户申请','审核补件','激活使用']}
 note('platinum','us','c1','准备材料','Capital One Platinum 申请前怎么核对卡种？','对照产品全名，再看申请页面是否有押金要求。','C1 CapitalOne 美国白金卡 美卡 首卡',[
 ['确认产品全名','在 Capital One 信用卡目录中找到 Platinum，核对名称里是否还有 Secured。记录自己实际申请的版本。'],
 ['核对申请页面','查看费用表中的年费、利率以及押金说明，确认申请页面与所选版本一致。']], [['Capital One 信用卡目录','https://www.capitalone.com/credit-cards/']],['ship','hilton'],'卡片资料')
@@ -302,7 +302,9 @@ note('dito','sim','dito','激活使用','菲律宾 eSIM DITO','DITO 注册成功
 note('maya','ph','maya','开户申请','Maya · 菲律宾账户','菲律宾电子钱包开户记录与钱包界面。','菲律宾 Maya 电子钱包 数字银行 DITO Ria WorldRemit',[['本次记录','Ray 在同一次体验中开通 DITO eSIM 和 Maya 账户，合计约 30 分钟。原帖提到 Ria 和 WorldRemit，未展示具体汇款到账记录。']],[],['dito'],'原帖记录')
 cats.ph='菲律宾账户'
 accountGuides.push(['maya','Maya','收付平台','菲律宾电子钱包，与 DITO eSIM 一起开通。'])
-const accounts=accountGuides.filter(([id])=>['international','wise','paypal','peanut','ibkr','maya'].includes(id))
+note('kraken','us','kraken','开户申请','Kraken · 美区账户','2026 年 11 月 6 日，我成功注册了美区 Kraken 账户。','Kraken 海妖 加密资产 加密货币 交易所 美国 美区 注册',[['注册记录','这次记录的是账户注册成功。身份验证、入金和交易没有单独的实测记录。']],[['Kraken · 美区 App Store','https://apps.apple.com/us/app/kraken-buy-crypto-stocks/id1481947260']],[],'Ray 手记')
+accountGuides.push(['kraken','Kraken','加密资产','美区账户 · 11 月 6 日注册成功'])
+const accounts=accountGuides.filter(([id])=>['international','wise','paypal','peanut','ibkr','maya','kraken'].includes(id))
 const accountIntros=new Map(accountGuides.filter(([id])=>id!=='hangseng').flatMap(([id,name,group,desc,ids])=>(ids||[id]).map(key=>[key,desc])))
 const accountNote='开户资格及地址证明要求因地区而异。奖励为活动记录，DD 指直接存款，是否符合奖励条件以当期条款为准。'
 const fronts={sim:[['activate','美国 eSIM Tello','美国','美国手机号'],['lebara','英国 eSIM Lebara','英国','英国手机号'],['dito','菲律宾 eSIM DITO','菲律宾','菲律宾手机号']],address:[['atmb','Anytime Mailbox','美国地址','美卡第一步，人在国内，怎么筛选一个干净的美国地址？'],['ship','Pirate Ship','转运寄送','5张美卡一周寄回国内只要31🔪？']],dp:[['dppass','Discover 新卡受限','社区案例','护照核验 · 已恢复'],['dpsofi','Discover 还款后受限','社区案例','三方通话 · 已恢复'],['revdp','Revolut 账户恢复','社区案例','限制逾 100 天 · 自述已恢复'],['ppdp','PayPal 收款限制解除','社区案例','数字服务 · 自述已恢复'],['wiserisk','Wise 账户受限','官方指引','补件与跟进渠道']]}
@@ -429,7 +431,7 @@ function badges(g){
  if(!g.badges)return ''
  return '<div class="badges">'+g.badges.map(t=>'<span data-tag="'+t+'">'+t+'</span>').join('')+'</div>'
 }
-for(const name of ['onepay','lebara','dito','maya'])marks[name]='<img width="46" height="46" alt="" src="guide-assets/'+name+'-icon.jpg">'
+for(const name of ['onepay','lebara','dito','maya','kraken'])marks[name]='<img width="46" height="46" alt="" src="guide-assets/'+name+'-icon.jpg">'
 findGuide('atmb').brand='atmb';
 marks.atmb='<img alt="" width="46" height="46" src="guide-assets/6132f98f09b6f15f.jpeg">';
 marks.ship='<img alt="" width="46" height="46" src="guide-assets/a683d82ce0d80a3d.png">';
@@ -597,6 +599,7 @@ snippets.lebara='英国 Lebara 电话卡到手，附 eSIM 订单确认邮件。'
 snippets.dito='菲律宾 DITO eSIM 注册成功，收到运营商的确认短信。'
 snippets.maya='菲律宾 Maya 账户开通后的钱包首页。'
 function postPreview(g){
+ if(g.id==='kraken')return '<a class="rec" href="index.html#journey">回到我的美卡历程 →</a>'
  if(g.id==='nu')return singlePreview({id:'nuChat',updated:'2026-12-12'})+singlePreview(g)
  return singlePreview(g)
 }
