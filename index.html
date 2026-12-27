@@ -72,6 +72,10 @@ nav{gap:34px;font-size:15px;color:#c9cfc9}nav a:first-child,nav a:hover{color:#f
 #kit strong{display:inline-block;transform:translateY(-50%);border-radius:20px;background:#174433;color:#ffedc9;font-size:13px;line-height:30px;padding:0 17px;letter-spacing:.04em}
 #rail li:nth-child(-n+3){width:146px}
 @media(max-width:540px){#rail li:nth-child(-n+3){width:120px}#rail li:nth-child(2) .desc{font-size:12px}}
+#rail .history{border-top:1px solid #d7dcd4;padding:6px 0;text-align:left;font-size:12px;line-height:1.6;color:#33584a}
+#rail .history span{display:block;padding-left:46px;text-indent:-46px}
+#rail li:has(.history){width:212px}
+#rail li:nth-child(3) .desc{border-top:1px solid #d7dcd4;padding-top:4px;color:#33584a}
 #rail{height:456px}
 #rail li{top:255px}
 #rail:before,#rail:after{top:254px}
@@ -105,14 +109,14 @@ const get=id=>document.getElementById(id),road=get('road'),rail=get('rail'),slid
 const year=2026,day=86400000
 const statements=['10-02','11-02','12-03'].map((d,i)=>[d,'Capital One','第'+(i+1)+'期账单','platinum','bill'])
 const progress={
+ wells:[null,'11.24　惨遭风控，成功解封','11.25　再次被封，电话申诉无果，<br>放弃挣扎','12.10　账户彻底关闭，正式入土'],
  pnc:['2134113837993594971','11.27　完成 $500 直存'],
  hilton:['2135516491625988338','12.18　实体卡寄出','12.21　确认开卡礼','12.22　美国地址签收']
 }
 const events=[
- ['05-29','申请 ITIN','提交申请','2132660420620218878','',true],
  ['07-31','租用美国地址','ATMB · Anytime Mailbox','atmb','6132f98f09b6f15f.jpeg'],
  ['08-31','Tello','开通美国 eSIM','activate','80bcf4e47a8c6c5e.jpeg'],
- ['09-10','拿到 ITIN','美国个人报税识别号','2132660420620218878','itin',true],
+ ['09-10','ITIN 下号','05.29 注册','2132660420620218878','itin'],
  ['09-11','Capital One','首卡 · Platinum','platinum','a57a79e7a1b15a38.png'],
  statements[0],
  ['10-15','Discover','第二张信用卡','discover','e80b1ce4ed403f4e.png'],
@@ -120,6 +124,7 @@ const events=[
  ['11-08','PNC','开通支票账户','pnc','71060e0daee7c29e.jpeg'],
  ['11-19','Revolut','美区账户获批','2123344024262279423','a2a32cf1b74d913d.png'],
  ['11-20','OnePay','开通账户','onepay','onepay.png'],
+ ['11-23','富国银行','开户成功，喜提美卡','wells',''],
  statements[2],
  ['12-15','Amex Hilton','三卡 · 希尔顿小白卡','hilton','13f65ffb523501e9.png'],
 ].map(([d,title,desc,link,img,approx])=>({d,title,desc,link,img,approx,time:d?Date.parse(year+'-'+d):null}))
@@ -135,7 +140,7 @@ for(let month=startMonth;month<=lastMonth;month++){
 rail.innerHTML=events.map(({d,title,desc,link,img,approx},i)=>{
  const href=/^\d+$/.test(link)?'https://x.com/RayAlwaysDay1/status/'+link:'catalog.html#'+link
  const extra=progress[link]
- const details=extra?'<a class="sub" target="_blank" rel="noopener" href="https://x.com/RayAlwaysDay1/status/'+extra[0]+'">'+extra.slice(1).join('<br>')+' ↗</a>':''
+ const details=link==='wells'?'<div class="history">'+extra.slice(1).map(line=>'<span>'+line+'</span>').join('')+'</div>':extra?'<a class="sub" target="_blank" rel="noopener" href="https://x.com/RayAlwaysDay1/status/'+extra[0]+'">'+extra.slice(1).join('<br>')+' ↗</a>':''
  const picture=img==='bill'?'':img==='itin'?'<b class="tin">ITIN</b>':img?'<img draggable="false" loading="lazy" src="guide-assets/'+img+'" alt="">':''
  return '<li class="'+(img==='bill'?'bill':'major')+'"><div class="point"><a draggable="false" href="'+href+'" '+(href.startsWith('https')?'target="_blank" rel="noopener"':'')+'><span class="when">'+(d?(approx?'约 ':'')+(d==='07'?'7 月':d.replace('-','.')):'日期待确认')+'</span>'+picture+'<b>'+title+'</b><span class="desc">'+desc+'</span></a>'+details+'</div></li>'
 }).join('')
@@ -147,7 +152,7 @@ function layout(){
  events.forEach((e,i)=>{
  if(i<3)x=2+groupWidth*(i+.5)/3
  else if(i===3)x=groupWidth+102
- else {const prev=events[i-1],gap=e.time&&prev.time?(e.time-prev.time)/day:0;x+=Math.min(road.clientWidth<500?134:232,115+Math.sqrt(gap)*15)}
+ else {const prev=events[i-1],gap=e.time&&prev.time?(e.time-prev.time)/day:0;x+=e.link==='wells'||prev.link==='wells'?162:Math.min(road.clientWidth<500?134:232,115+Math.sqrt(gap)*15)}
  nodes[i].style.left=x+'px';coords[i]=x
  })
  rail.style.width=x+160+'px'
